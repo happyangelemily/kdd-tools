@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no,viewport-fit=cover">
+<title>/ɪ/ · schwi | 自然拼读</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}body{font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei','Segoe UI',system-ui,sans-serif;background:#0a0a1a;color:#e0e0e0;min-height:100vh;overflow-x:hidden}
+.stars{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0}.star{position:absolute;background:#fff;border-radius:50%;animation:twinkle var(--dur) ease-in-out infinite;animation-delay:var(--delay)}@keyframes twinkle{0%,100%{opacity:.3}50%{opacity:1}}@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}@keyframes slideIn{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.15)}}@keyframes sparkle{0%,100%{filter:brightness(1)}50%{filter:brightness(1.6) drop-shadow(0 0 8px #ffd200)}}@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.speak-btn{background:rgba(255,210,0,.15);border:1px solid rgba(255,210,0,.25);border-radius:50%;width:26px;height:26px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;font-size:.7em;transition:all .2s;flex-shrink:0;color:#ffd200}.speak-btn:hover{background:rgba(255,210,0,.3);transform:scale(1.2)}.speak-btn.speaking{animation:pulse .3s ease-in-out;background:rgba(255,210,0,.4)}
+.sort-spk{width:22px!important;height:22px!important;font-size:.6em!important}
+.container{position:relative;z-index:1;max-width:850px;margin:0 auto;padding:20px}.glass{background:rgba(255,255,255,.04);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.1);border-radius:20px;padding:28px 24px;margin:20px 0;animation:slideIn .6s ease-out both}
+h1{font-size:2em;text-align:center;background:linear-gradient(135deg,#ff8a65,#ffd200,#81c784);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:6px}h2{color:#ff8a65;font-size:1.3em;margin-bottom:16px;display:flex;align-items:center;gap:8px}h3{color:#ffd200;font-size:1.1em;margin:16px 0 8px}.subtitle{text-align:center;color:#aaa;margin-bottom:12px;font-size:.9em}
+.nav{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:12px 0}.nav-btn{padding:8px 16px;border-radius:20px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.05);color:#ccc;cursor:pointer;font-size:.9em;transition:all .3s}.nav-btn:hover,.nav-btn.active{background:rgba(255,210,0,.12);border-color:#ffd200;color:#ffd200}
+.btn{padding:10px 24px;border-radius:25px;border:none;cursor:pointer;font-size:1em;font-weight:600;transition:all .3s}.btn-gold{background:linear-gradient(135deg,#ff8a65,#ffd200);color:#1a1a2e}.btn-gold:hover{transform:scale(1.05);box-shadow:0 0 20px rgba(255,138,101,.4)}.btn-outline{background:transparent;color:#ccc;border:1px solid rgba(255,255,255,.3)}.btn-outline:hover{border-color:#ffd200;color:#ffd200}.btn-outline:disabled{opacity:.35;cursor:default}
+.section{display:none}.section.active{display:block}
+.story-speech{background:rgba(255,210,0,.06);border-left:3px solid #ffd200;border-radius:0 12px 12px 0;padding:14px 20px;margin:14px 0;font-size:1.05em;line-height:1.7}
+.u-v{color:#ffd200;font-weight:bold}.se-c{color:#888}.cn-c{color:#81c784}.vw{color:#ffd200;text-decoration:underline;text-underline-offset:4px}
+.magic-rule{background:rgba(255,210,0,.08);border:2px dashed rgba(255,210,0,.3);border-radius:16px;padding:16px 20px;margin:16px 0;text-align:center;font-size:1.05em;line-height:1.8}
+
+/* Lab */
+.lab-grid{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}.lab-card{background:rgba(0,0,0,.3);border:2px solid rgba(255,255,255,.1);border-radius:14px;padding:14px 10px;text-align:center;width:120px;cursor:pointer;transition:all .4s}.lab-card:hover{border-color:rgba(255,210,0,.5);transform:translateY(-3px)}.lab-card .word{font-size:1.7em;font-weight:bold;letter-spacing:3px;overflow-wrap:break-word;word-break:break-word}.lab-card .hint{font-size:.7em;color:#888;margin-top:3px}.lab-card.flipped{animation:sparkle 1.5s ease-in-out infinite;border-color:#ffd200}.lab-tabs{display:flex;gap:6px;justify-content:center;margin-bottom:14px;flex-wrap:wrap}.lab-tab{padding:8px 14px;border-radius:20px;border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.3);color:#ccc;cursor:pointer;font-size:.88em;font-weight:bold;transition:all .3s}.lab-tab:hover,.lab-tab.active{border-color:#ffd200;color:#ffd200;background:rgba(255,210,0,.1)}
+
+/* Sort */
+.sort-hint{text-align:center;color:#888;font-size:.8em;margin-bottom:8px}.sort-pool{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:10px;min-height:44px}.sort-bins{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}.sort-bin{flex:1;min-width:90px;min-height:100px;border-radius:14px;padding:6px;border:2px dashed rgba(255,255,255,.15);display:flex;flex-direction:column;align-items:center;transition:all .3s}.sort-bin-label{font-size:.82em;font-weight:bold;margin-bottom:6px;text-align:center}.sort-item{display:inline-flex;align-items:center;gap:4px;padding:7px 12px;border-radius:14px;font-size:.85em;font-weight:bold;cursor:grab;transition:all .3s;user-select:none;margin:2px;letter-spacing:1px;touch-action:none}.sort-item:active{cursor:grabbing}.sort-item.unplaced{background:rgba(255,210,0,.08);border:1px solid rgba(255,210,0,.35);color:#ccc}.sort-item.placed{cursor:default;opacity:.3;pointer-events:none}.sort-bin .sort-item{opacity:1!important}.sort-item.selected{border-color:#ff8a65!important;box-shadow:0 0 12px rgba(255,138,101,.5)}.sort-item.wrong{animation:shake .5s}.sort-feedback{text-align:center;margin-top:8px;font-size:.9em;min-height:22px}.sort-item.dragging{opacity:.4;transform:scale(.85)}
+
+/* Quiz */
+.quiz-container{max-width:600px;margin:0 auto}.quiz-progress{display:flex;gap:3px;justify-content:center;margin-bottom:12px;flex-wrap:wrap}.quiz-dot{width:14px;height:14px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.06);transition:all .3s}.quiz-dot.correct{background:#69f0ae;border-color:#69f0ae}.quiz-dot.wrong{background:#ff5252;border-color:#ff5252}.quiz-dot.current{border-color:#ffd200;box-shadow:0 0 8px rgba(255,210,0,.5)}.quiz-card{margin:12px 0;padding:16px;background:rgba(0,0,0,.2);border-radius:14px}.quiz-q-num{color:#ff8a65;font-size:.85em;margin-bottom:4px}.quiz-q{font-size:1.05em;margin-bottom:4px;line-height:1.6}.quiz-word{font-size:1.8em;font-weight:bold;color:#ffd200;text-align:center;margin:8px 0;letter-spacing:3px}.quiz-opts{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:10px}.quiz-opt{padding:9px 18px;border-radius:22px;border:1px solid rgba(255,255,255,.3);background:rgba(0,0,0,.3);color:#ccc;cursor:pointer;font-size:.9em;transition:all .3s}.quiz-opt:hover:not(.locked){border-color:#ffd200}.quiz-opt.correct{background:rgba(105,240,174,.2)!important;border-color:#69f0ae!important;color:#69f0ae!important}.quiz-opt.wrong{background:rgba(255,82,82,.2)!important;border-color:#ff5252!important;color:#ff5252!important}.quiz-opt.locked{pointer-events:none}.quiz-explain{margin-top:8px;min-height:28px;text-align:center;font-size:.9em;line-height:1.5}.quiz-nav{display:flex;gap:10px;justify-content:center;margin-top:10px;align-items:center}.quiz-nav .qi{color:#888;font-size:.9em}.quiz-final{text-align:center;padding:18px;border-radius:18px}.quiz-final.perfect{background:rgba(255,210,0,.06);border:1px solid rgba(255,210,0,.2)}
+
+/* Book */
+.book-page{background:rgba(255,255,255,.03);border-radius:20px;padding:22px;text-align:center;min-height:280px;display:flex;flex-direction:column;align-items:center;justify-content:center}.book-scene{font-size:4em;margin:12px 0;animation:float 4s ease-in-out infinite;filter:drop-shadow(0 0 15px rgba(255,210,0,.3))}.book-title{font-size:1.4em;color:#ffd200;font-weight:bold;margin:6px 0}.book-text{font-size:1.1em;line-height:2.1;color:#e0e0e0;max-width:500px}.book-text .dg-hl{color:#ffd200;font-weight:bold}.book-nav{display:flex;gap:10px;align-items:center;margin-top:14px}.book-page-num{color:#888;font-size:.9em}.book-pron{display:flex;gap:8px;justify-content:center;margin-top:10px}.pron-btn{padding:7px 16px;border-radius:20px;border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.3);color:#ccc;cursor:pointer;font-size:.85em;transition:all .3s}.pron-btn.uk{border-color:rgba(79,195,247,.4)}.pron-btn.us{border-color:rgba(255,138,101,.4)}.pron-btn.playing{animation:pulse .3s;pointer-events:none}.glossary-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(95px,1fr));gap:6px;max-width:500px;margin:12px auto 0;text-align:left}.gi{background:rgba(0,0,0,.2);border-radius:10px;padding:8px 10px}.gi .gw{font-weight:bold;color:#ffd200}.gi .gm{font-size:.8em;color:#aaa}.gz{font-size:.68em;color:#888;margin-top:2px}
+
+@media(max-width:768px){
+  body{font-size:16px;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+  .container{padding:6px;max-width:480px}
+  h1{font-size:1.2em}h2{font-size:.95em}h3{font-size:.85em}
+  .glass{padding:14px 8px;margin:8px 0;border-radius:12px}
+  .subtitle{font-size:.78em;padding:0 4px}
+  .nav{display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px;margin:6px 0}
+  .nav-btn{padding:11px 4px;font-size:.72em;border-radius:14px;min-height:44px;text-align:center;white-space:nowrap}
+  .nav-btn:active{transform:scale(.94)}
+  .nav-btn.active{background:rgba(255,210,0,.15);border-color:#ffd200;color:#ffd200}
+  .btn{padding:13px 18px;font-size:.88em;border-radius:22px;min-height:44px}
+  .btn-gold:active{transform:scale(.95);box-shadow:0 0 20px rgba(255,138,101,.4)}
+  .btn-outline:active{border-color:#ffd200;color:#ffd200}
+  .btn-outline:disabled{opacity:.35}
+  .speak-btn{width:44px!important;height:44px!important;font-size:.9em!important;border-radius:50%;min-width:44px;min-height:44px}
+  .speak-btn:active{background:rgba(255,210,0,.4);transform:scale(1.15)}
+  .story-speech{padding:10px 12px;font-size:.88em;line-height:1.65}
+  .story-speech+.story-speech{margin-top:10px}
+  .lab-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+  .lab-card{width:auto;min-width:0;padding:12px 6px;border-radius:12px;min-height:80px;display:flex;flex-direction:column;justify-content:center}
+  .lab-card:active{border-color:rgba(255,210,0,.5);transform:scale(.96)}
+  .lab-card .word{font-size:1.2em!important}
+  .lab-card .hint{font-size:.68em}
+  .lab-tabs{gap:3px;margin-bottom:8px;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;justify-content:flex-start}
+  .lab-tab{padding:9px 6px;font-size:.7em;border-radius:14px;min-height:40px;white-space:nowrap;flex-shrink:0}
+  .lab-tab:active,.lab-tab.active{border-color:#ffd200;color:#ffd200;background:rgba(255,210,0,.1)}
+  .sort-hint{font-size:.75em;margin-bottom:6px}
+  .sort-pool{gap:5px;margin-bottom:8px;min-height:38px}
+  .sort-item{padding:9px 10px;font-size:.8em;border-radius:12px;min-height:44px;display:inline-flex;align-items:center}
+  .sort-item[draggable=true]{cursor:grab;min-height:44px}
+  .sort-spk{width:36px!important;height:36px!important;font-size:.7em!important}
+  .sort-bins{gap:5px}
+  .sort-bin{min-width:0;min-height:80px;padding:4px;border-radius:10px}
+  .sort-bin-label{font-size:.72em;margin-bottom:3px}
+  .sort-feedback{font-size:.82em;min-height:20px}
+  .sort-bin.drag-over{border-color:#ffd200!important;background:rgba(255,210,0,.15)!important;box-shadow:0 0 14px rgba(255,210,0,.3)}
+  .quiz-container{max-width:100%}
+  .quiz-card{padding:10px}
+  .quiz-q{font-size:.88em}
+  .quiz-word{font-size:1.3em;letter-spacing:2px}
+  .quiz-opts{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  .quiz-opt{padding:12px 10px;font-size:.85em;border-radius:18px;min-height:44px;width:auto}
+  .quiz-opt:active:not(.locked){border-color:#ffd200}
+  .quiz-opt.correct{background:rgba(105,240,174,.2)!important;border-color:#69f0ae!important;color:#69f0ae!important}
+  .quiz-opt.wrong{background:rgba(255,82,82,.2)!important;border-color:#ff5252!important;color:#ff5252!important}
+  .quiz-nav{gap:6px;flex-wrap:wrap;justify-content:center}
+  .quiz-nav .qi{font-size:.8em}
+  .quiz-progress{gap:2px}
+  .quiz-dot{width:12px;height:12px}
+  .quiz-explain{font-size:.82em}
+  .quiz-final{padding:14px}
+  .quiz-final.perfect .btn{margin:4px}
+  .book-page{padding:12px;min-height:200px;border-radius:12px}
+  .book-scene{font-size:2.5em;margin:6px 0}
+  .book-title{font-size:1em;margin:4px 0}
+  .book-text{font-size:.9em;line-height:1.8;padding:0 4px}
+  .book-nav{gap:6px;margin-top:8px}
+  .book-pron{gap:5px;margin-top:8px}
+  .pron-btn{padding:9px 12px;font-size:.78em;min-height:40px;border-radius:16px}
+  .book-page-num{font-size:.8em}
+  .glossary-grid{grid-template-columns:repeat(auto-fit,minmax(75px,1fr));gap:4px}
+  .gi{padding:5px 6px}
+  .gi .gw{font-size:.8em}
+  .gi .gm{font-size:.68em}
+}
+
+@media(max-width:480px){
+  .container{padding:4px}
+  .glass{padding:12px 6px;margin:6px 0;border-radius:10px}
+  h1{font-size:1.1em}h2{font-size:.9em}
+  .nav{gap:4px}
+  .nav-btn{padding:10px 3px;font-size:.68em;min-height:44px;border-radius:12px}
+  .lab-tabs{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;justify-content:flex-start;padding:0 2px}
+  .lab-tab{flex-shrink:0;font-size:.68em;padding:7px 8px}
+  .sort-bins{flex-direction:column}
+  .sort-bin{min-height:60px;width:100%}
+  .sort-bin-label{font-size:.78em;text-align:left;padding-left:6px}
+  .quiz-opts{grid-template-columns:1fr}
+  .quiz-opt{font-size:.82em;min-height:44px}
+  .book-scene{font-size:2em}
+  .book-text{font-size:.85em;line-height:1.7}
+  .speak-btn{width:44px!important;height:44px!important}
+  body{padding-bottom:env(safe-area-inset-bottom,12px)}
+}
+
+input,select,textarea{font-size:16px}
+</style>
+<body><div class="stars" id="stars"></div><div class="container">
+<h1>😴 /ɪ/ · 英语第二懒的声音</h1><p class="subtitle">弱拍的 i、y、融合前缀 e 和词尾 -et 的 e，弱读成松 i /ɪ/（schwi）</p>
+<div class="nav"><button class="nav-btn active" onclick="showS('story')">📖 故事</button><button class="nav-btn" onclick="showS('lab')">🧪 实验室</button><button class="nav-btn" onclick="showS('sort')">🎯 分拣</button><button class="nav-btn" onclick="showS('quiz')">🏆 闯关</button><button class="nav-btn" onclick="showS('book')">📚 绘本</button><button class="nav-btn" onclick="showS('easter')">🥚 彩蛋</button></div>
+
+<!-- ===== STORY ===== -->
+<div class="section active" id="sec-story"><div class="glass">
+<h2>📖 英语第二懒的声音 —— /ɪ/（schwi）</h2>
+
+<div class="story-speech"><p>上一页 schwa 讲了：弱拍的 <b>a、o、u、e</b> 都塌成懒洋洋的 <b style="color:#ffd200">/ə/</b>。但弱拍的 <b style="color:#4fc3f7">i</b> 和 <b style="color:#4fc3f7">y</b> 不塌 /ə/——它们走<b>另一条路</b>，落成一个「半懒」的松 i：<b style="color:#4fc3f7">/ɪ/</b>（嘴巴比 /iː/ 松一点，像 sit 里的 i）。它叫 <b style="color:#4fc3f7">schwi</b>。</p></div>
+
+<div class="magic-rule">⭐ <b style="color:#4fc3f7">铁律：弱拍的 i、y 弱读成 /ɪ/（schwi），不是 /ə/！还有两个「特殊的 e」也走 /ɪ/——融合前缀的 e（return）、词尾 -et 的 e（carpet）。</b><br><span style="font-size:.82em;color:#aaa">记住分岔：a/o/u（和普通 e）弱读 → /ə/（schwa）；i/y（和特殊 e）弱读 → /ɪ/（schwi）。</span></div>
+
+<h3>1️⃣ 词尾 -y → /ɪ/</h3>
+<div class="story-speech"><p>词尾的 <b style="color:#4fc3f7">y</b> 在弱拍上发松 i /ɪ/（现代音标也写成 /i/）：</p></div>
+<div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:12px 0">
+<div style="background:rgba(79,195,247,.06);border:1px solid rgba(79,195,247,.2);border-radius:12px;padding:10px 14px;text-align:center"><div style="font-weight:bold;font-size:1.1em;color:#e0e0e0">happ<span style="color:#4fc3f7">y</span> 😊</div><div style="font-size:.72em;color:#aaa;margin-top:2px">/ˈhæpi/</div><span class="speak-btn" onclick="spk('happy')" style="display:inline-block;margin-top:5px;width:22px;height:22px;font-size:.6em">🔊</span></div>
+<div style="background:rgba(79,195,247,.06);border:1px solid rgba(79,195,247,.2);border-radius:12px;padding:10px 14px;text-align:center"><div style="font-weight:bold;font-size:1.1em;color:#e0e0e0">cit<span style="color:#4fc3f7">y</span> 🏙️</div><div style="font-size:.72em;color:#aaa;margin-top:2px">/ˈsɪti/</div><span class="speak-btn" onclick="spk('city')" style="display:inline-block;margin-top:5px;width:22px;height:22px;font-size:.6em">🔊</span></div>
+<div style="background:rgba(79,195,247,.06);border:1px solid rgba(79,195,247,.2);border-radius:12px;padding:10px 14px;text-align:center"><div style="font-weight:bold;font-size:1.1em;color:#e0e0e0">bab<span style="color:#4fc3f7">y</span> 👶</div><div style="font-size:.72em;color:#aaa;margin-top:2px">/ˈbeɪbi/</div><span class="speak-btn" onclick="spk('baby')" style="display:inline-block;margin-top:5px;width:22px;height:22px;font-size:.6em">🔊</span></div>
+<div style="background:rgba(79,195,247,.06);border:1px solid rgba(79,195,247,.2);border-radius:12px;padding:10px 14px;text-align:center"><div style="font-weight:bold;font-size:1.1em;color:#e0e0e0">funn<span style="color:#4fc3f7">y</span> 😂</div><div style="font-size:.72em;color:#aaa;margin-top:2px">/ˈfʌni/</div><span class="speak-btn" onclick="spk('funny')" style="display:inline-block;margin-top:5px;width:22px;height:22px;font-size:.6em">🔊</span></div>
+<div style="background:rgba(79,195,247,.06);border:1px solid rgba(79,195,247,.2);border-radius:12px;padding:10px 14px;text-align:center"><div style="font-weight:bold;font-size:1.1em;color:#e0e0e0">man<span style="color:#4fc3f7">y</span> 🔢</div><div style="font-size:.72em;color:#aaa;margin-top:2px">/ˈmeni/</div><span class="speak-btn" onclick="spk('many')" style="display:inline-block;margin-top:5px;width:22px;height:22px;font-size:.6em">🔊</span></div>
+<div style="background:rgba(79,195,247,.06);border:1px solid rgba(79,195,247,.2);border-radius:12px;padding:10px 14px;text-align:center"><div style="font-weight:bold;font-size:1.1em;color:#e0e0e0">lad<span style="color:#4fc3f7">y</span> 👩</div><div style="font-size:.72em;color:#aaa;margin-top:2px">/ˈleɪdi/</div><span class="speak-btn" onclick="spk('lady')" style="display:inline-block;margin-top:5px;width:22px;height:22px;font-size:.6em">🔊</span></div>
+</div>
+
+
+<h3>2️⃣ 词尾 e（-et）→ /ɪ/</h3>
+<div class="story-speech"><p>词尾 <b style="color:#4fc3f7">-et</b> 里的 e，也弱读成 /ɪ/（不是 /ə/）。记住小尾巴：词尾 e 后面跟 <b>t</b> 读 /ɪ/，跟 n/l/m 读 /ə/（seven、camel 回 43 页）：</p></div>
+<div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:12px 0">
+<div style="background:rgba(79,195,247,.06);border:1px solid rgba(79,195,247,.2);border-radius:12px;padding:10px 14px;text-align:center"><div style="font-weight:bold;font-size:1.1em;color:#e0e0e0">carp<span style="color:#4fc3f7">e</span>t 🧶</div><div style="font-size:.72em;color:#aaa;margin-top:2px">/ˈkɑːpɪt/</div><span class="speak-btn" onclick="spk('carpet')" style="display:inline-block;margin-top:5px;width:22px;height:22px;font-size:.6em">🔊</span></div>
+<div style="background:rgba(79,195,247,.06);border:1px solid rgba(79,195,247,.2);border-radius:12px;padding:10px 14px;text-align:center"><div style="font-weight:bold;font-size:1.1em;color:#e0e0e0">pock<span style="color:#4fc3f7">e</span>t 👖</div><div style="font-size:.72em;color:#aaa;margin-top:2px">/ˈpɒkɪt/</div><span class="speak-btn" onclick="spk('pocket')" style="display:inline-block;margin-top:5px;width:22px;height:22px;font-size:.6em">🔊</span></div>
+<div style="background:rgba(79,195,247,.06);border:1px solid rgba(79,195,247,.2);border-radius:12px;padding:10px 14px;text-align:center"><div style="font-weight:bold;font-size:1.1em;color:#e0e0e0">rock<span style="color:#4fc3f7">e</span>t 🚀</div><div style="font-size:.72em;color:#aaa;margin-top:2px">/ˈrɒkɪt/</div><span class="speak-btn" onclick="spk('rocket')" style="display:inline-block;margin-top:5px;width:22px;height:22px;font-size:.6em">🔊</span></div>
+</div>
+
+<h3>3️⃣ 词中 i（后缀前）→ /ɪ/</h3>
+<div class="story-speech"><p>弱拍的 <b style="color:#4fc3f7">i</b> 在各种后缀前（-ive / -ist / -it / -ic / -id / -ish）也读 /ɪ/：</p></div>
+<div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:12px 0">
+<div style="background:rgba(79,195,247,.06);border:1px solid rgba(79,195,247,.2);border-radius:12px;padding:10px 14px;text-align:center"><div style="font-weight:bold;font-size:1.1em;color:#e0e0e0">fin<span style="color:#4fc3f7">i</span>sh ✅</div><div style="font-size:.72em;color:#aaa;margin-top:2px">/ˈfɪnɪʃ/</div><span class="speak-btn" onclick="spk('finish')" style="display:inline-block;margin-top:5px;width:22px;height:22px;font-size:.6em">🔊</span></div>
+<div style="background:rgba(79,195,247,.06);border:1px solid rgba(79,195,247,.2);border-radius:12px;padding:10px 14px;text-align:center"><div style="font-weight:bold;font-size:1.1em;color:#e0e0e0">act<span style="color:#4fc3f7">i</span>ve 🏃</div><div style="font-size:.72em;color:#aaa;margin-top:2px">/ˈæktɪv/</div><span class="speak-btn" onclick="spk('active')" style="display:inline-block;margin-top:5px;width:22px;height:22px;font-size:.6em">🔊</span></div>
+<div style="background:rgba(79,195,247,.06);border:1px solid rgba(79,195,247,.2);border-radius:12px;padding:10px 14px;text-align:center"><div style="font-weight:bold;font-size:1.1em;color:#e0e0e0">art<span style="color:#4fc3f7">i</span>st 🎨</div><div style="font-size:.72em;color:#aaa;margin-top:2px">/ˈɑːtɪst/</div><span class="speak-btn" onclick="spk('artist')" style="display:inline-block;margin-top:5px;width:22px;height:22px;font-size:.6em">🔊</span></div>
+<div style="background:rgba(79,195,247,.06);border:1px solid rgba(79,195,247,.2);border-radius:12px;padding:10px 14px;text-align:center"><div style="font-weight:bold;font-size:1.1em;color:#e0e0e0">vis<span style="color:#4fc3f7">i</span>t 🚪</div><div style="font-size:.72em;color:#aaa;margin-top:2px">/ˈvɪzɪt/</div><span class="speak-btn" onclick="spk('visit')" style="display:inline-block;margin-top:5px;width:22px;height:22px;font-size:.6em">🔊</span></div>
+<div style="background:rgba(79,195,247,.06);border:1px solid rgba(79,195,247,.2);border-radius:12px;padding:10px 14px;text-align:center"><div style="font-weight:bold;font-size:1.1em;color:#e0e0e0">log<span style="color:#4fc3f7">i</span>c 🧠</div><div style="font-size:.72em;color:#aaa;margin-top:2px">/ˈlɒdʒɪk/</div><span class="speak-btn" onclick="spk('logic')" style="display:inline-block;margin-top:5px;width:22px;height:22px;font-size:.6em">🔊</span></div>
+<div style="background:rgba(79,195,247,.06);border:1px solid rgba(79,195,247,.2);border-radius:12px;padding:10px 14px;text-align:center"><div style="font-weight:bold;font-size:1.1em;color:#e0e0e0">sol<span style="color:#4fc3f7">i</span>d 🧊</div><div style="font-size:.72em;color:#aaa;margin-top:2px">/ˈsɒlɪd/</div><span class="speak-btn" onclick="spk('solid')" style="display:inline-block;margin-top:5px;width:22px;height:22px;font-size:.6em">🔊</span></div>
+</div>
+
+<h3>4️⃣ 融合前缀 e → /ɪ/</h3>
+<div class="story-speech"><p>前缀 re- / de- / be- / pre- 一旦「融进词里」（不再表示「再次/去除/预先」、没有次重音），里面的 e 就弱读成 <b style="color:#4fc3f7">/ɪ/</b>：</p></div>
+<div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:12px 0">
+<div style="background:rgba(79,195,247,.06);border:1px solid rgba(79,195,247,.2);border-radius:12px;padding:10px 14px;text-align:center"><div style="font-weight:bold;font-size:1.1em;color:#e0e0e0">r<span style="color:#4fc3f7">e</span>turn ↩️</div><div style="font-size:.72em;color:#aaa;margin-top:2px">/rɪˈtɜːn/</div><span class="speak-btn" onclick="spk('return')" style="display:inline-block;margin-top:5px;width:22px;height:22px;font-size:.6em">🔊</span></div>
+<div style="background:rgba(79,195,247,.06);border:1px solid rgba(79,195,247,.2);border-radius:12px;padding:10px 14px;text-align:center"><div style="font-weight:bold;font-size:1.1em;color:#e0e0e0">d<span style="color:#4fc3f7">e</span>cide 🤔</div><div style="font-size:.72em;color:#aaa;margin-top:2px">/dɪˈsaɪd/</div><span class="speak-btn" onclick="spk('decide')" style="display:inline-block;margin-top:5px;width:22px;height:22px;font-size:.6em">🔊</span></div>
+<div style="background:rgba(79,195,247,.06);border:1px solid rgba(79,195,247,.2);border-radius:12px;padding:10px 14px;text-align:center"><div style="font-weight:bold;font-size:1.1em;color:#e0e0e0">b<span style="color:#4fc3f7">e</span>gin 🚀</div><div style="font-size:.72em;color:#aaa;margin-top:2px">/bɪˈɡɪn/</div><span class="speak-btn" onclick="spk('begin')" style="display:inline-block;margin-top:5px;width:22px;height:22px;font-size:.6em">🔊</span></div>
+<div style="background:rgba(79,195,247,.06);border:1px solid rgba(79,195,247,.2);border-radius:12px;padding:10px 14px;text-align:center"><div style="font-weight:bold;font-size:1.1em;color:#e0e0e0">pr<span style="color:#4fc3f7">e</span>fer ❤️</div><div style="font-size:.72em;color:#aaa;margin-top:2px">/prɪˈfɜː/</div><span class="speak-btn" onclick="spk('prefer')" style="display:inline-block;margin-top:5px;width:22px;height:22px;font-size:.6em">🔊</span></div>
+<div style="background:rgba(79,195,247,.06);border:1px solid rgba(79,195,247,.2);border-radius:12px;padding:10px 14px;text-align:center"><div style="font-weight:bold;font-size:1.1em;color:#e0e0e0">s<span style="color:#4fc3f7">e</span>cure 🔒</div><div style="font-size:.72em;color:#aaa;margin-top:2px">/sɪˈkjʊə/</div><span class="speak-btn" onclick="spk('secure')" style="display:inline-block;margin-top:5px;width:22px;height:22px;font-size:.6em">🔊</span></div>
+<div style="background:rgba(79,195,247,.06);border:1px solid rgba(79,195,247,.2);border-radius:12px;padding:10px 14px;text-align:center"><div style="font-weight:bold;font-size:1.1em;color:#e0e0e0">r<span style="color:#4fc3f7">e</span>member 🧠</div><div style="font-size:.72em;color:#aaa;margin-top:2px">/rɪˈmembə/</div><span class="speak-btn" onclick="spk('remember')" style="display:inline-block;margin-top:5px;width:22px;height:22px;font-size:.6em">🔊</span></div>
+</div>
+
+<div class="story-speech"><p>🔗 <b>指向：</b>这些「融合前缀」和「活性前缀」正好相反——活性前缀（re = 再次、带次重音）读 <b>/iː/</b>（见 60 页），融合前缀（re 融进词里、无次重音）弱读 <b>/ɪ/</b>（本页）。</p></div>
+
+<div class="magic-rule">🎯 口诀：弱拍 i/y → /ɪ/，融合前缀 e、词尾 -et 的 e 也 → /ɪ/！只有 a/o/u 和普通 e 才塌 /ə/（上一页 schwa）。</div>
+</div></div>
+
+<!-- ===== LAB ===== -->
+<div class="section" id="sec-lab"><div class="glass"><h2>🧪 /ɪ/ 拼读实验室</h2><p style="color:#aaa;margin-bottom:8px">弱拍的 i、y、融合前缀 e 和词尾 -et 的 e，弱读成 /ɪ/。点击卡片听发音！<span style="color:#4fc3f7">蓝色</span>字母就是弱读成 /ɪ/ 的部分</p>
+<div class="lab-tabs" id="labTabs"></div>
+<div class="lab-grid" id="labGrid"></div></div></div>
+
+<!-- ===== SORT ===== -->
+<div class="section" id="sec-sort"><div class="glass">
+<h2>🎯 分拣：这个 /ɪ/ 藏在哪种拼写里？</h2>
+<p class="sort-hint">读单词，把弱读 /ɪ/ 的部分拖进对应篮子（<span style="color:#4fc3f7">词尾 -y</span> · <span style="color:#4fc3f7">词尾 e</span> · <span style="color:#4fc3f7">词中 i</span> · <span style="color:#4fc3f7">融合前缀 e</span>）</p>
+<div class="sort-pool" id="sortPool"></div>
+<div class="sort-bins">
+<div class="sort-bin" id="binY" onclick="clickToBin(&#39;y&#39;)"><div class="sort-bin-label" style="color:#4fc3f7">词尾 -y</div><div id="binYItems"></div></div>
+<div class="sort-bin" id="binET" onclick="clickToBin(&#39;et&#39;)"><div class="sort-bin-label" style="color:#4fc3f7">词尾 e（-et）</div><div id="binETItems"></div></div>
+<div class="sort-bin" id="binI" onclick="clickToBin(&#39;i&#39;)"><div class="sort-bin-label" style="color:#4fc3f7">词中 i</div><div id="binIItems"></div></div>
+<div class="sort-bin" id="binE" onclick="clickToBin(&#39;e&#39;)"><div class="sort-bin-label" style="color:#4fc3f7">融合前缀 e</div><div id="binEItems"></div></div>
+</div>
+<div class="sort-feedback" id="sortFeedback"></div>
+<div style="text-align:center;margin-top:8px"><button class="btn btn-outline" onclick="resetSort()">🔄 重来</button></div>
+</div></div>
+
+<div class="section" id="sec-quiz"><div class="glass"><h2>🏆 闯关挑战（10题）</h2><p style="color:#aaa;margin-bottom:8px">听音 · 辨结构 · 选拼写</p><div class="quiz-container"><div class="quiz-progress" id="qd"></div><div id="qc"></div><div class="quiz-nav" id="qn"></div><div id="qf" style="display:none"></div></div></div></div>
+
+<!-- ===== BOOK ===== -->
+<div class="section" id="sec-book"><div class="glass"><h2>📚 A Happy City Day</h2><p style="color:#aaa;margin-bottom:8px;text-align:center">一本 schwi 绘本 😊</p><div class="book-page" id="bookPage"><div class="book-scene" id="bs"></div><div class="book-title" id="bt"></div><div class="book-text" id="bx"></div><div class="book-pron" id="bookPron"></div><div class="book-nav"><button class="btn btn-outline" onclick="prevP()" id="bp">⬅</button><span class="book-page-num" id="pn"></span><button class="btn btn-outline" onclick="nextP()" id="bn">➡</button></div></div></div></div>
+
+<!-- ===== EASTER EGG ===== -->
+<div class="section" id="sec-easter"><div class="glass"><h2>🥚 彩蛋：词尾 -ue / -u 弱读成松 u /u/</h2>
+<div class="story-speech"><p>除了 /ə/ 和 /ɪ/，还有一个更懒的弱读——词尾 <b style="color:#80deea">-ue / -u</b> 弱读成松 u <b style="color:#80deea">/u/</b>（比 /uː/ 松、比 /ʊ/ 紧），叫 <b style="color:#80deea">schwu</b>。很少见，认识就好：</p></div>
+<div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:12px 0"><div style="background:rgba(128,222,234,.06);border:1px solid rgba(128,222,234,.25);border-radius:10px;padding:10px 14px;text-align:center"><div style="font-size:1.2em;font-weight:bold"><span class="cn-c">sit</span><span class="u-v">u</span><span class="cn-c">ation</span></div><div style="color:#888;font-size:.7em;margin-top:2px">/ˌsɪtʃuˈeɪʃən/ 情况 📋</div><span class="speak-btn" onclick="spk(&#39;situation&#39;)" style="display:inline-block;margin-top:4px">🔊</span></div><div style="background:rgba(128,222,234,.06);border:1px solid rgba(128,222,234,.25);border-radius:10px;padding:10px 14px;text-align:center"><div style="font-size:1.2em;font-weight:bold"><span class="cn-c">infl</span><span class="u-v">u</span><span class="cn-c">ence</span></div><div style="color:#888;font-size:.7em;margin-top:2px">/ˈɪnfluəns/ 影响 🌟</div><span class="speak-btn" onclick="spk(&#39;influence&#39;)" style="display:inline-block;margin-top:4px">🔊</span></div><div style="background:rgba(128,222,234,.06);border:1px solid rgba(128,222,234,.25);border-radius:10px;padding:10px 14px;text-align:center"><div style="font-size:1.2em;font-weight:bold"><span class="cn-c">grad</span><span class="u-v">u</span><span class="cn-c">ate</span></div><div style="color:#888;font-size:.7em;margin-top:2px">/ˈɡrædʒuət/ 毕业 🎓</div><span class="speak-btn" onclick="spk(&#39;graduate&#39;)" style="display:inline-block;margin-top:4px">🔊</span></div></div>
+<div class="story-speech"><p>🔗 <b>指向：</b>融合前缀 e 弱读 /ɪ/ 是「固化」；活性前缀（re = 再次）带次重音读 /iː/——两者对比见 60 页彩蛋。</p></div>
+<div style="display:flex;align-items:center;gap:8px;margin:16px 0 8px"><span style="font-size:1.05em;font-weight:bold;color:#80deea">外来词词尾 -i 也读 /i/</span></div>
+<div class="story-speech"><p>还有几个「外来词」词尾是 <b style="color:#80deea">-i</b>（不是 -y），也读松 i /i/，见一个认一个：</p></div>
+<div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:12px 0"><div style="background:rgba(128,222,234,.06);border:1px solid rgba(128,222,234,.25);border-radius:10px;padding:10px 14px;text-align:center"><div style="font-size:1.2em;font-weight:bold"><span class="cn-c">tax</span><span class="u-v">i</span></div><div style="color:#888;font-size:.7em;margin-top:2px">/ˈtæksi/ 出租车 🚕</div><span class="speak-btn" onclick="spk(&#39;taxi&#39;)" style="display:inline-block;margin-top:4px">🔊</span></div><div style="background:rgba(128,222,234,.06);border:1px solid rgba(128,222,234,.25);border-radius:10px;padding:10px 14px;text-align:center"><div style="font-size:1.2em;font-weight:bold"><span class="cn-c">sush</span><span class="u-v">i</span></div><div style="color:#888;font-size:.7em;margin-top:2px">/ˈsuːʃi/ 寿司 🍣</div><span class="speak-btn" onclick="spk(&#39;sushi&#39;)" style="display:inline-block;margin-top:4px">🔊</span></div><div style="background:rgba(128,222,234,.06);border:1px solid rgba(128,222,234,.25);border-radius:10px;padding:10px 14px;text-align:center"><div style="font-size:1.2em;font-weight:bold"><span class="cn-c">spaghett</span><span class="u-v">i</span></div><div style="color:#888;font-size:.7em;margin-top:2px">/spəˈɡeti/ 意大利面 🍝</div><span class="speak-btn" onclick="spk(&#39;spaghetti&#39;)" style="display:inline-block;margin-top:4px">🔊</span></div></div>
+
+</div></div>
+
+</div>
+
+<script>
+// === Stars ===
+(function(){const c=document.getElementById('stars');for(let i=0;i<80;i++){const s=document.createElement('div');s.className='star';s.style.cssText=`left:${Math.random()*100}%;top:${Math.random()*100}%;width:${1+Math.random()*2}px;height:${1+Math.random()*2}px;--dur:${2+Math.random()*4}s;--delay:${Math.random()*5}s;`;c.appendChild(s)}})();
+
+// ═══ CAMBRIDGE AUDIO SYSTEM ═══
+var AUDIO_BASE='audio/';
+var spT=null,voiceRetries=0,voiceQ=[];
+function loadVoices(){const v=speechSynthesis.getVoices();if(v.length>0){while(voiceQ.length)speakNow(voiceQ.shift());return true}voiceRetries++;if(voiceRetries<30)setTimeout(loadVoices,400);return false}
+speechSynthesis.onvoiceschanged=()=>{loadVoices()};loadVoices();setTimeout(()=>{try{const d=new SpeechSynthesisUtterance('');d.volume=0;speechSynthesis.speak(d)}catch(e){}},800);
+var audioCache={};
+function getAudio(path){var pl=audioCache[path];if(!pl){pl=new Audio(AUDIO_BASE+path);pl.preload='auto';audioCache[path]=pl;}return pl;}
+var PHONEMES={
+  '/iː/':'phonemes/sheep.mp3','/ɪ/':'phonemes/ship.mp3','/ɑː/':'phonemes/father.mp3',
+  '/æ/':'phonemes/hat.mp3','/ʌ/':'phonemes/cup.mp3','/ɔː/':'phonemes/horse.mp3',
+  '/ɒ/':'phonemes/sock.mp3','/uː/':'phonemes/blue.mp3','/ʊ/':'phonemes/foot.mp3',
+  '/e/':'phonemes/head.mp3','/ɜː/':'phonemes/bird.mp3','/ə/':'phonemes/above.mp3',
+  '/eɪ/':'phonemes/day_ei.mp3','/aɪ/':'phonemes/eye.mp3','/ɔɪ/':'phonemes/boy.mp3',
+  '/əʊ/':'phonemes/nose.mp3','/aʊ/':'phonemes/mouth.mp3','/ɪə/':'phonemes/ear.mp3',
+  '/eə/':'phonemes/hair.mp3','/ʊə/':'phonemes/pure.mp3',
+  '/p/':'phonemes/pen.mp3','/b/':'phonemes/book.mp3','/t/':'phonemes/town.mp3',
+  '/d/':'phonemes/day.mp3','/k/':'phonemes/cat.mp3','/g/':'phonemes/give.mp3',
+  '/f/':'phonemes/fish.mp3','/v/':'phonemes/very.mp3','/θ/':'phonemes/think.mp3',
+  '/ð/':'phonemes/this.mp3','/s/':'phonemes/say.mp3','/z/':'phonemes/zoo.mp3',
+  '/ʃ/':'phonemes/she.mp3','/ʒ/':'phonemes/vision.mp3','/h/':'phonemes/hand.mp3',
+  '/tʃ/':'phonemes/cheese.mp3','/dʒ/':'phonemes/jump.mp3',
+  '/m/':'phonemes/moon.mp3','/n/':'phonemes/name.mp3','/ŋ/':'phonemes/sing.mp3',
+  '/l/':'phonemes/look.mp3','/r/':'phonemes/run.mp3','/w/':'phonemes/we.mp3',
+  '/j/':'phonemes/yes.mp3',
+  '/i/':'phonemes/happy.mp3','/u/':'phonemes/situation.mp3',
+  '/juː/':'words/you.mp3','/kw/':'phonemes/kw.mp3','/ks/':'phonemes/ks.mp3'
+};
+var WORDS={
+  'above':'words/above.mp3','act':'words/act.mp3','actor':'words/actor.mp3','apple':'words/apple.mp3','apt':'words/apt.mp3','back':'words/back.mp3','bag':'words/bag.mp3','bang':'words/bang.mp3',
+  'bank':'words/bank.mp3','bar':'words/bar.mp3','bask':'words/bask.mp3','bat':'words/bat.mp3','bath':'words/bath.mp3','beach':'words/beach.mp3','bed':'words/bed.mp3','bee':'words/bee.mp3',
+  'before':'words/before.mp3','belch':'words/belch.mp3','belt':'words/belt.mp3','bench':'words/bench.mp3','bend':'words/bend.mp3','bent':'words/bent.mp3','best':'words/best.mp3','big':'words/big.mp3',
+  'bird':'words/bird.mp3','blob':'words/blob.mp3','blue':'words/blue.mp3','bolt':'words/bolt.mp3','bond':'words/bond.mp3','book':'words/book.mp3','box':'words/box.mp3','boy':'words/boy.mp3',
+  'brag':'words/brag.mp3','brave':'words/brave.mp3','bread':'words/bread.mp3','break':'words/break.mp3','bred':'words/bred.mp3','brim':'words/brim.mp3','bug':'words/bug.mp3','bulk':'words/bulk.mp3','bump':'words/bump.mp3',
+  'bunch':'words/bunch.mp3','bus':'words/bus.mp3','bush':'words/bush.mp3','cake':'words/cake.mp3','came':'words/came.mp3','camp':'words/camp.mp3','can':'words/can.mp3','cane':'words/cane.mp3','cap':'words/cap.mp3','cape':'words/cape.mp3','car':'words/car.mp3',
+  'cash':'words/cash.mp3','cat':'words/cat.mp3','cave':'words/cave.mp3','chat':'words/chat.mp3','cheese':'words/cheese.mp3','chin':'words/chin.mp3','chip':'words/chip.mp3','chop':'words/chop.mp3','city':'words/city.mp3',
+  'clip':'words/clip.mp3','club':'words/club.mp3','cold':'words/cold.mp3','corn':'words/corn.mp3','cost':'words/cost.mp3','crab':'words/crab.mp3','crept':'words/crept.mp3','crib':'words/crib.mp3',
+  'crisp':'words/crisp.mp3','cub':'words/cub.mp3','cube':'words/cube.mp3','cup':'words/cup.mp3','cure':'words/cure.mp3','cut':'words/cut.mp3','cute':'words/cute.mp3','damp':'words/damp.mp3','dark':'words/dark.mp3','dash':'words/dash.mp3','date':'words/date.mp3','day':'words/day.mp3',
+  'dent':'words/dent.mp3','desk':'words/desk.mp3','dig':'words/dig.mp3','doctor':'words/doctor.mp3','dog':'words/dog.mp3','door':'words/door.mp3','dot':'words/dot.mp3','dream':'words/dream.mp3',
+  'drop':'words/drop.mp3','drum':'words/drum.mp3','duck':'words/duck.mp3','duct':'words/duct.mp3','duke':'words/duke.mp3','dump':'words/dump.mp3','dune':'words/dune.mp3','dunk':'words/dunk.mp3','dusk':'words/dusk.mp3','dust':'words/dust.mp3',
+  'ear':'words/ear.mp3','eat':'words/eat.mp3','egg':'words/egg.mp3','elf':'words/elf.mp3','enjoy':'words/enjoy.mp3','eye':'words/eye.mp3','fact':'words/fact.mp3','fan':'words/fan.mp3',
+  'far':'words/far.mp3','farm':'words/farm.mp3','fast':'words/fast.mp3','fat':'words/fat.mp3','fate':'words/fate.mp3','father':'words/father.mp3','felt':'words/felt.mp3','fern':'words/fern.mp3','filch':'words/filch.mp3','fill':'words/fill.mp3',
+  'filth':'words/filth.mp3','fin':'words/fin.mp3','fish':'words/fish.mp3','fist':'words/fist.mp3','fix':'words/fix.mp3','flag':'words/flag.mp3','flat':'words/flat.mp3','floor':'words/floor.mp3',
+  'flower':'words/flower.mp3','flute':'words/flute.mp3','fly':'words/fly.mp3','fog':'words/fog.mp3','fold':'words/fold.mp3','foot':'words/foot.mp3','for':'words/for.mp3','fork':'words/fork.mp3','fox':'words/fox.mp3',
+  'frog':'words/frog.mp3','full':'words/full.mp3','fun':'words/fun.mp3','fund':'words/fund.mp3','fuse':'words/fuse.mp3','game':'words/game.mp3','garden':'words/garden.mp3','gasp':'words/gasp.mp3','gate':'words/gate.mp3','gave':'words/gave.mp3','germ':'words/germ.mp3','gift':'words/gift.mp3',
+  'giraffe':'words/giraffe.mp3','give':'words/give.mp3','glad':'words/glad.mp3','goat':'words/goat.mp3','gold':'words/gold.mp3','golf':'words/golf.mp3','grab':'words/grab.mp3','grade':'words/grade.mp3','gray':'words/gray.mp3',
+  'great':'words/great.mp3','green':'words/green.mp3','grin':'words/grin.mp3','guitar':'words/guitar.mp3','gulp':'words/gulp.mp3','gym':'words/gym.mp3','hair':'words/hair.mp3','halt':'words/halt.mp3',
+  'hand':'words/hand.mp3','hands':'words/hands.mp3','hang':'words/hang.mp3','happy':'words/happy.mp3','hasp':'words/hasp.mp3','hat':'words/hat.mp3','hate':'words/hate.mp3','have':'words/have.mp3','he':'words/he.mp3','head':'words/head.mp3','health':'words/health.mp3',
+  'held':'words/held.mp3','help':'words/help.mp3','helps':'words/helps.mp3','hemp':'words/hemp.mp3','hen':'words/hen.mp3','her':'words/her.mp3','hit':'words/hit.mp3','honk':'words/honk.mp3','hop':'words/hop.mp3',
+  'hope':'words/hope.mp3','horse':'words/horse.mp3','hot':'words/hot.mp3','hug':'words/hug.mp3','huge':'words/huge.mp3','hunch':'words/hunch.mp3','hunt':'words/hunt.mp3','husk':'words/husk.mp3','hut':'words/hut.mp3',
+  'ice':'words/ice.mp3','igloo':'words/igloo.mp3','jam':'words/jam.mp3','jar':'words/jar.mp3','jet':'words/jet.mp3','jump':'words/jump.mp3','june':'words/june.mp3','junk':'words/junk.mp3','just':'words/just.mp3',
+  'kept':'words/kept.mp3','kilt':'words/kilt.mp3','king':'words/king.mp3','kit':'words/kit.mp3','kite':'words/kite.mp3','lake':'words/lake.mp3','lamp':'words/lamp.mp3','late':'words/late.mp3','left':'words/left.mp3','leg':'words/leg.mp3',
+  'length':'words/length.mp3','lick':'words/lick.mp3','lift':'words/lift.mp3','like':'words/like.mp3','limp':'words/limp.mp3','link':'words/link.mp3','lint':'words/lint.mp3','lion':'words/lion.mp3',
+  'lip':'words/lip.mp3','lisp':'words/lisp.mp3','loft':'words/loft.mp3','log':'words/log.mp3','long':'words/long.mp3','look':'words/look.mp3','lost':'words/lost.mp3','lunch':'words/lunch.mp3',
+  'lymph':'words/lymph.mp3','mad':'words/mad.mp3','made':'words/made.mp3','mail':'words/mail.mp3','make':'words/make.mp3','map':'words/map.mp3','mask':'words/mask.mp3','mat':'words/mat.mp3','mate':'words/mate.mp3','math':'words/math.mp3','me':'words/me.mp3','melt':'words/melt.mp3','mend':'words/mend.mp3',
+  'milk':'words/milk.mp3','mint':'words/mint.mp3','mix':'words/mix.mp3','month':'words/month.mp3','moon':'words/moon.mp3','more':'words/more.mp3','moth':'words/moth.mp3','mouth':'words/mouth.mp3',
+  'much':'words/much.mp3','mulch':'words/mulch.mp3','muse':'words/muse.mp3','must':'words/must.mp3','mute':'words/mute.mp3','my':'words/my.mp3','myth':'words/myth.mp3','name':'words/name.mp3','nest':'words/nest.mp3','net':'words/net.mp3',
+  'never':'words/never.mp3','north':'words/north.mp3','nose':'words/nose.mp3','not':'words/not.mp3','nut':'words/nut.mp3','nymph':'words/nymph.mp3','octopus':'words/octopus.mp3','odd':'words/odd.mp3',
+  'open':'words/open.mp3','opt':'words/opt.mp3','pack':'words/pack.mp3','pact':'words/pact.mp3','paint':'words/paint.mp3','pal':'words/pal.mp3','pale':'words/pale.mp3','pan':'words/pan.mp3','pane':'words/pane.mp3','pant':'words/pant.mp3','park':'words/park.mp3',
+  'past':'words/past.mp3','paste':'words/paste.mp3','path':'words/path.mp3','peg':'words/peg.mp3','pen':'words/pen.mp3','pet':'words/pet.mp3','pick':'words/pick.mp3','pig':'words/pig.mp3','pin':'words/pin.mp3','pinch':'words/pinch.mp3',
+  'pink':'words/pink.mp3','plan':'words/plan.mp3','plane':'words/plane.mp3','plate':'words/plate.mp3','play':'words/play.mp3','plug':'words/plug.mp3','pond':'words/pond.mp3','pot':'words/pot.mp3','press':'words/press.mp3','prod':'words/prod.mp3',
+  'prompts':'words/prompts.mp3','prune':'words/prune.mp3','pull':'words/pull.mp3','pulp':'words/pulp.mp3','pump':'words/pump.mp3','punt':'words/punt.mp3','pure':'words/pure.mp3','push':'words/push.mp3','put':'words/put.mp3',
+  'queen':'words/queen.mp3','raft':'words/raft.mp3','rain':'words/rain.mp3','ranch':'words/ranch.mp3','rat':'words/rat.mp3','rate':'words/rate.mp3','read':'words/read.mp3','red':'words/red.mp3','rest':'words/rest.mp3',
+  'rich':'words/rich.mp3','ring':'words/ring.mp3','risk':'words/risk.mp3','river':'words/river.mp3','rock':'words/rock.mp3','romp':'words/romp.mp3','rose':'words/rose.mp3','rude':'words/rude.mp3','rule':'words/rule.mp3','run':'words/run.mp3','rush':'words/rush.mp3',
+  'rust':'words/rust.mp3','sad':'words/sad.mp3','sail':'words/sail.mp3','salt':'words/salt.mp3','same':'words/same.mp3','sand':'words/sand.mp3','save':'words/save.mp3','say':'words/say.mp3','scab':'words/scab.mp3','scalp':'words/scalp.mp3',
+  'scar':'words/scar.mp3','scram':'words/scram.mp3','scrape':'words/scrape.mp3','script':'words/script.mp3','scum':'words/scum.mp3','sea':'words/sea.mp3','sect':'words/sect.mp3','secure':'words/secure.mp3','see':'words/see.mp3','self':'words/self.mp3',
+  'send':'words/send.mp3','serve':'words/serve.mp3','shade':'words/shade.mp3','sham':'words/sham.mp3','shame':'words/shame.mp3','shark':'words/shark.mp3','she':'words/she.mp3','sheep':'words/sheep.mp3','shelf':'words/shelf.mp3','ship':'words/ship.mp3','shop':'words/shop.mp3',
+  'short':'words/short.mp3','shred':'words/shred.mp3','shrub':'words/shrub.mp3','shrug':'words/shrug.mp3','sift':'words/sift.mp3','silk':'words/silk.mp3','sin':'words/sin.mp3','sing':'words/sing.mp3',
+  'sink':'words/sink.mp3','sir':'words/sir.mp3','sister':'words/sister.mp3','sit':'words/sit.mp3','six':'words/six.mp3','sixth':'words/sixth.mp3','sixths':'words/sixths.mp3','skate':'words/skate.mp3','skin':'words/skin.mp3',
+  'skip':'words/skip.mp3','slam':'words/slam.mp3','slate':'words/slate.mp3','sled':'words/sled.mp3','sleep':'words/sleep.mp3','slip':'words/slip.mp3','slug':'words/slug.mp3','smog':'words/smog.mp3','smug':'words/smug.mp3',
+  'snake':'words/snake.mp3','snap':'words/snap.mp3','snip':'words/snip.mp3','sock':'words/sock.mp3','soft':'words/soft.mp3','son':'words/son.mp3','song':'words/song.mp3','speak':'words/speak.mp3','spin':'words/spin.mp3',
+  'splash':'words/splash.mp3','splat':'words/splat.mp3','split':'words/split.mp3','spot':'words/spot.mp3','sprig':'words/sprig.mp3','spring':'words/spring.mp3','sprint':'words/sprint.mp3','star':'words/star.mp3',
+  'state':'words/state.mp3','stay':'words/stay.mp3','step':'words/step.mp3','stop':'words/stop.mp3','store':'words/store.mp3','storm':'words/storm.mp3','strap':'words/strap.mp3','strip':'words/strip.mp3','strong':'words/strong.mp3',
+  'strum':'words/strum.mp3','such':'words/such.mp3','sulk':'words/sulk.mp3','sun':'words/sun.mp3','sure':'words/sure.mp3','swell':'words/swell.mp3','swept':'words/swept.mp3','swim':'words/swim.mp3','sylph':'words/sylph.mp3',
+  'table':'words/table.mp3','take':'words/take.mp3','tank':'words/tank.mp3','tap':'words/tap.mp3','tape':'words/tape.mp3','taste':'words/taste.mp3','tea':'words/tea.mp3','teacher':'words/teacher.mp3','ten':'words/ten.mp3','tent':'words/tent.mp3','tents':'words/tents.mp3','tenth':'words/tenth.mp3','term':'words/term.mp3',
+  'text':'words/text.mp3','texts':'words/texts.mp3','that':'words/that.mp3','them':'words/them.mp3','then':'words/then.mp3','thin':'words/thin.mp3','think':'words/think.mp3','this':'words/this.mp3',
+  'throb':'words/throb.mp3','tick':'words/tick.mp3','top':'words/top.mp3','town':'words/town.mp3','train':'words/train.mp3','trap':'words/trap.mp3','tree':'words/tree.mp3','trim':'words/trim.mp3',
+  'trip':'words/trip.mp3','tub':'words/tub.mp3','tube':'words/tube.mp3','tune':'words/tune.mp3','tusk':'words/tusk.mp3','twig':'words/twig.mp3','twin':'words/twin.mp3','twist':'words/twist.mp3','type':'words/type.mp3','umbrella':'words/umbrella.mp3',
+  'unicorn':'words/unicorn.mp3','use':'words/use.mp3','van':'words/van.mp3','verb':'words/verb.mp3','very':'words/very.mp3','vision':'words/vision.mp3','wait':'words/wait.mp3','wake':'words/wake.mp3','wash':'words/wash.mp3','wasp':'words/wasp.mp3','waste':'words/waste.mp3',
+  'water':'words/water.mp3','wave':'words/wave.mp3','way':'words/way.mp3','we':'words/we.mp3','welsh':'words/welsh.mp3','went':'words/went.mp3','wept':'words/wept.mp3','wet':'words/wet.mp3','what':'words/what.mp3','when':'words/when.mp3',
+  'which':'words/which.mp3','whip':'words/whip.mp3','wild':'words/wild.mp3','wind_1':'words/wind_1.mp3','wind':'words/wind.mp3','wind_2':'words/wind_2.mp3','wing':'words/wing.mp3','winter':'words/winter.mp3','wish':'words/wish.mp3',
+  'wisp':'words/wisp.mp3','with':'words/with.mp3','word':'words/word.mp3','work':'words/work.mp3','xylophone':'words/xylophone.mp3','yellow':'words/yellow.mp3','yelp':'words/yelp.mp3','yes':'words/yes.mp3',
+  'be':'words/be.mp3','go':'words/go.mp3','hi':'words/hi.mp3','no':'words/no.mp3','note':'words/note.mp3','so':'words/so.mp3','about':'words/about.mp3','banana':'words/banana.mp3','centre':'words/centre.mp3','collar':'words/collar.mp3','colour':'words/colour.mp3','dollar':'words/dollar.mp3','famous':'words/famous.mp3','humour':'words/humour.mp3','theatre':'words/theatre.mp3','today':'words/today.mp3','color':'words/color.mp3','ever':'words/ever.mp3','regular':'words/regular.mp3','sugar':'words/sugar.mp3','visitor':'words/visitor.mp3','you':'words/you.mp3','zoo':'words/zoo.mp3',
+  'are':'words/are.mp3','any':'words/any.mp3','many':'words/many.mp3','pete':'words/pete.mp3','quiz':'words/quiz.mp3','sort':'words/sort.mp3','us':'words/us.mp3','story':'words/story.mp3','audio':'words/audio.mp3','sec':'words/sec.mp3','stroke':'words/stroke.mp3','phonemes':'words/phonemes.mp3','cvc':'words/cvc.mp3','flipped':'words/flipped.mp3','rgba':'words/rgba.mp3','http':'words/http.mp3','en':'words/en.mp3','tubb':'words/tubb.mp3','floot':'words/floot.mp3','cuube':'words/cuube.mp3','cutte':'words/cutte.mp3','ago':'words/ago.mp3','again':'words/again.mp3','away':'words/away.mp3','sofa':'words/sofa.mp3','pizza':'words/pizza.mp3','seven':'words/seven.mp3','camel':'words/camel.mp3','problem':'words/problem.mp3','happen':'words/happen.mp3','family':'words/family.mp3','pencil':'words/pencil.mp3','possible':'words/possible.mp3','lemon':'words/lemon.mp3','carrot':'words/carrot.mp3','police':'words/police.mp3','together':'words/together.mp3','circus':'words/circus.mp3','autumn':'words/autumn.mp3','album':'words/album.mp3','support':'words/support.mp3','nervous':'words/nervous.mp3','dangerous':'words/dangerous.mp3','asleep':'words/asleep.mp3','alone':'words/alone.mp3','around':'words/around.mp3','afraid':'words/afraid.mp3','alarm':'words/alarm.mp3','silent':'words/silent.mp3','moment':'words/moment.mp3','student':'words/student.mp3','horrible':'words/horrible.mp3','terrible':'words/terrible.mp3','melon':'words/melon.mp3','person':'words/person.mp3','lesson':'words/lesson.mp3','suppose':'words/suppose.mp3','success':'words/success.mp3','survive':'words/survive.mp3','farmer':'words/farmer.mp3','mother':'words/mother.mp3','brother':'words/brother.mp3','number':'words/number.mp3','generous':'words/generous.mp3','delicious':'words/delicious.mp3','serious':'words/serious.mp3','baby':'words/baby.mp3','funny':'words/funny.mp3','lady':'words/lady.mp3','active':'words/active.mp3','artist':'words/artist.mp3','visit':'words/visit.mp3','logic':'words/logic.mp3','solid':'words/solid.mp3','finish':'words/finish.mp3','return':'words/return.mp3','decide':'words/decide.mp3','begin':'words/begin.mp3','prefer':'words/prefer.mp3','remember':'words/remember.mp3','receive':'words/receive.mp3','depend':'words/depend.mp3','situation':'words/situation.mp3','influence':'words/influence.mp3','graduate':'words/graduate.mp3',
+'angry':'words/angry.mp3','behind':'words/behind.mp3','belong':'words/belong.mp3','below':'words/below.mp3','between':'words/between.mp3','busy':'words/busy.mp3','dentist':'words/dentist.mp3','easy':'words/easy.mp3','excuse':'words/excuse.mp3','explain':'words/explain.mp3','express':'words/express.mp3','habit':'words/habit.mp3','hungry':'words/hungry.mp3','liquid':'words/liquid.mp3','lucky':'words/lucky.mp3','magic':'words/magic.mp3','music':'words/music.mp3','party':'words/party.mp3','polish':'words/polish.mp3','pretty':'words/pretty.mp3','puppy':'words/puppy.mp3','rabbit':'words/rabbit.mp3','sunny':'words/sunny.mp3','tourist':'words/tourist.mp3','vivid':'words/vivid.mp3','carpet':'words/carpet.mp3','pocket':'words/pocket.mp3','rocket':'words/rocket.mp3','bucket':'words/bucket.mp3','blanket':'words/blanket.mp3','market':'words/market.mp3','jacket':'words/jacket.mp3','ticket':'words/ticket.mp3','monkey':'words/monkey.mp3','money':'words/money.mp3','valley':'words/valley.mp3','donkey':'words/donkey.mp3','turkey':'words/turkey.mp3','movie':'words/movie.mp3','cookie':'words/cookie.mp3','brownie':'words/brownie.mp3','taxi':'words/taxi.mp3','sushi':'words/sushi.mp3','spaghetti':'words/spaghetti.mp3','cricket':'words/cricket.mp3','socket':'words/socket.mp3','limit':'words/limit.mp3','kitchen':'words/kitchen.mp3','hospital':'words/hospital.mp3','figure':'words/figure.mp3','minute':'words/minute.mp3','expect':'words/expect.mp3','event':'words/event.mp3','elect':'words/elect.mp3',};
+
+
+
+function playAudio(path,el){if(!el||!el.classList)return;if(el.classList.contains('on'))return;var player=getAudio(path);if(!player){var w=path.replace('words/','').replace('.mp3','');speakNow(w);return}player.pause();player.currentTime=0;el.classList.add('on');var done=function(){el.classList.remove('on')};player.addEventListener('ended',done,{once:true});player.addEventListener('error',function(){el.classList.remove('on');var w2=path.replace('words/','').replace('.mp3','');speakNow(w2)},{once:true});player.play().catch(function(e){el.classList.remove('on');var w3=path.replace('words/','').replace('.mp3','');speakNow(w3)});}
+
+function spkPhoneme(ipa,el){var p=PHONEMES[ipa];if(p){playAudio(p,el);return}}
+function spkWord(word,el){var w=word.toLowerCase();var p=WORDS[w];if(p){playAudio(p,el);return}spk(w);}
+function spk(word){var w=word.toLowerCase();var p=WORDS[w];if(p){var player=getAudio(p);if(!player||(player.error&&player.error.code===4)){var fresh=new Audio(AUDIO_BASE+p+'?v=1');fresh.play().catch(function(){speakNow(w)});fresh.addEventListener('error',function(){speakNow(w)},{once:true});audioCache[p]=fresh;return}player.pause();player.currentTime=0;player.addEventListener('error',function(){speakNow(w)},{once:true});player.play().catch(function(){speakNow(w)});}else{speakNow(w);}}
+
+function isFem(n){return/female|woman|samantha|karen|moira|fiona|veena|tessa|susan|ava|allison/i.test(n)}
+function speakNow(word){
+  speechSynthesis.resume();if(spT){clearTimeout(spT);spT=null}
+  speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(word);
+  u.lang='en-US';u.rate=0.75;u.pitch=1;u.volume=1;
+  var voices=speechSynthesis.getVoices();
+  var en=voices.find(function(v){return v.lang==='en-US'&&v.name.includes('Google')})||
+    voices.filter(function(v){return v.lang==='en-US'}).sort(function(a,b){return isFem(a.name)?-1:isFem(b.name)?1:0})[0]||
+    voices.filter(function(v){return v.lang.startsWith('en')}).sort(function(a,b){return isFem(a.name)?-1:isFem(b.name)?1:0})[0];
+  if(en)u.voice=en;setTimeout(function(){speechSynthesis.speak(u)},50);
+}
+
+// === Navigation ===
+var NM={story:'故事',lab:'实验室',sort:'分拣',quiz:'闯关',book:'绘本',easter:'彩蛋'};
+function showS(n){
+  document.querySelectorAll('.section').forEach(function(s){s.classList.remove('active')});
+  document.getElementById('sec-'+n).classList.add('active');
+  document.querySelectorAll('.nav-btn').forEach(function(b){b.classList.remove('active');if(b.textContent.includes(NM[n]))b.classList.add('active')});
+  if(n==='lab')buildL();
+  if(n==='sort')buildSort();
+  if(n==='quiz')initQ();
+  if(n==='book'){bp_cp=0;renderP()}
+}
+
+// ═══ LAB ═══
+var labData={
+'y':{label:'词尾 -y / -ey / -ie（读 /i/）',words:[['happy','开心 😊','y'],['city','城市 🏙️','y'],['baby','宝宝 👶','y'],['funny','好笑 😂','y'],['many','许多 🔢','y'],['lady','女士 👩','y'],['story','故事 📖','y'],['very','非常 ✨','y'],['family','家庭 👨‍👩‍👧','y'],['party','派对 🎉','y'],['hungry','饿了 🍽️','y'],['angry','生气 😠','y'],['pretty','漂亮 🌸','y'],['easy','容易 ✅','y'],['busy','忙碌 🐝','y'],['sunny','晴朗 ☀️','y'],['lucky','幸运 🍀','y'],['puppy','小狗 🐶','y'],['monkey','猴子 🐵','ey'],['money','钱 💰','ey'],['valley','山谷 🏞️','ey'],['donkey','驴 🫏','ey'],['turkey','火鸡 🦃','ey'],['movie','电影 🎬','ie'],['cookie','饼干 🍪','ie'],['brownie','布朗尼 🍫','ie']]},
+'et':{label:'词尾 e（-et）（读 /ɪ/）',words:[['carpet','地毯 🧶','e'],['pocket','口袋 👖','e'],['rocket','火箭 🚀','e'],['bucket','水桶 🪣','e'],['blanket','毯子 🛏️','e'],['market','市场 🏪','e'],['jacket','夹克 🧥','e'],['ticket','票 🎫','e'],['cricket','板球 🏏','e'],['socket','插座 🔌','e']]},
+'i':{label:'词中 i（读 /ɪ/）',words:[['active','活跃 🏃','i'],['artist','艺术家 🎨','i'],['visit','拜访 🚪','i'],['logic','逻辑 🧠','i'],['solid','坚固 🧊','i'],['finish','完成 ✅','i'],['magic','魔法 🪄','i'],['music','音乐 🎵','i'],['habit','习惯 🔁','i'],['rabbit','兔子 🐰','i'],['dentist','牙医 🦷','i'],['tourist','游客 🧳','i'],['vivid','生动 🌈','i'],['liquid','液体 💧','i'],['polish','抛光 ✨','i'],['limit','限制 🚧','i'],['kitchen','厨房 🍳','i'],['hospital','医院 🏥','i'],['figure','数字 🔢','i'],['minute','分钟 ⏱️','i']]},
+'e':{label:'融合前缀 e（读 /ɪ/）',words:[['return','返回 ↩️','re'],['decide','决定 🤔','de'],['begin','开始 🚀','be'],['prefer','偏爱 ❤️','pre'],['secure','安全 🔒','se'],['remember','记得 🧠','re'],['receive','收到 📬','re'],['depend','依赖 🤝','de'],['belong','属于 📦','be'],['below','下方 ⬇️','be'],['before','之前 ⏪','be'],['behind','后面 🔙','be'],['between','之间 ↔️','be'],['excuse','原谅 🙏','ex'],['express','表达 💬','ex'],['enjoy','享受 😄','en'],['explain','解释 📖','ex'],['expect','期待 🤞','ex'],['event','事件 📅','e'],['elect','选举 🗳️','e']]}
+};
+var curL='y';
+var curL='y';
+function switchL(k){curL=k;buildL()}
+function buildL(){
+  var cfg=labData[curL];
+  var tabs='';
+  Object.keys(labData).forEach(function(k){
+    tabs+='<button class="lab-tab'+(k===curL?' active':'')+'" onclick="switchL(\''+k+'\')">'+labData[k].label+'</button>';
+  });
+  document.getElementById('labTabs').innerHTML=tabs;
+  document.getElementById('labGrid').innerHTML=cfg.words.map(function(item,i){
+    var w=item[0],emoji=item[1]||'',dg=item[2]||'';
+    var colored='';
+    var hi=dg?w.toLowerCase().lastIndexOf(dg):-1;
+    for(var j=0;j<w.length;j++){
+      if(dg&&j===hi){colored+='<span class="vw">'+w.substring(j,j+dg.length)+'</span>';j+=dg.length-1;}
+      else colored+=w[j];
+    }
+    return '<div class="lab-card" id="lc'+i+'" onclick="document.getElementById(\'lc'+i+'\').classList.toggle(\'flipped\');spk(\''+w+'\')"><div class="word" style="font-size:'+(w.length<=4?'1.7em':w.length<=5?'1.45em':w.length<=6?'1.25em':w.length<=7?'1.1em':w.length<=8?'0.95em':w.length<=9?'0.85em':w.length<=10?'0.76em':'0.68em')+';letter-spacing:'+(w.length<=5?'3px':w.length<=6?'2px':w.length<=7?'1px':'0px')+'">'+colored+'</div><div class="hint">'+emoji+'</div></div>';
+  }).join('');
+}
+
+// ═══ SORT ═══
+var sortWords=[
+  {w:'happy',t:'y'},{w:'city',t:'y'},{w:'baby',t:'y'},
+  {w:'carpet',t:'et'},{w:'pocket',t:'et'},{w:'rocket',t:'et'},
+  {w:'active',t:'i'},{w:'artist',t:'i'},{w:'visit',t:'i'},
+  {w:'return',t:'e'},{w:'decide',t:'e'},{w:'begin',t:'e'}
+];
+var selectedWord=null,placedCount=0;
+function buildSort(){var pool=document.getElementById('sortPool'),h='';sortWords.sort(function(){return Math.random()-0.5}).forEach(function(w){h+='<span class="sort-item unplaced" data-word="'+w.w+'" data-type="'+w.t+'" draggable="true" onclick="selWord(this)" ondragstart="dragStart(event)" ondragend="dragEnd(event)" ontouchstart="touchStart(event,&apos;'+w.w+'&apos;)">'+w.w+' <span class="spk sort-spk" onclick="event.stopPropagation();spkWord(&apos;'+w.w+'&apos;,this)">🔊</span></span>'});pool.innerHTML=h;['binY','binET','binI','binE'].forEach(function(id){document.getElementById(id+'Items').innerHTML=''});document.getElementById('sortFeedback').innerHTML='';selectedWord=null;placedCount=0;setupBins()}
+function setupBins(){['binY','binET','binI','binE'].forEach(function(id){var el=document.getElementById(id);if(!el)return;el.ondragover=function(e){e.preventDefault();el.classList.add('drag-over')};el.ondragleave=function(){el.classList.remove('drag-over')};el.ondrop=function(e){e.preventDefault();el.classList.remove('drag-over');var w=e.dataTransfer.getData('text');if(w)dropToBin(w,id.replace('bin','').toLowerCase())}})}
+function selWord(el){if(el.classList.contains('placed'))return;document.querySelectorAll('.sort-item.unplaced').forEach(function(i){i.classList.remove('selected')});el.classList.add('selected');selectedWord={w:el.getAttribute('data-word'),t:el.getAttribute('data-type')}}
+function clickToBin(type){if(!selectedWord){document.getElementById('sortFeedback').innerHTML='<span style="color:#ff8a65">👆 请先点击一个单词</span>';return}dropToBin(selectedWord.w,type,selectedWord.t)}
+function dropToBin(w,type,correct){if(!correct){var it=document.querySelector('.sort-item[data-word="'+w+'"].unplaced');correct=it?it.getAttribute('data-type'):null}var ok=type===correct;var item=document.querySelector('.sort-item[data-word="'+w+'"].unplaced');if(!item)return;if(ok){item.classList.remove('unplaced','selected');item.classList.add('placed');item.draggable=false;item.onclick=null;item.style.cursor='default';var cap={'y':'Y','et':'ET','i':'I','e':'E'}[type];document.getElementById('bin'+cap+'Items').innerHTML+='<span class="sort-item placed" style="margin:2px;background:rgba(105,240,174,.1);border-color:rgba(105,240,174,.4);color:#69f0ae">'+w+'</span>';document.getElementById('sortFeedback').innerHTML='<span style="color:#69f0ae">✅ 正确！</span>';placedCount++;if(placedCount>=sortWords.length)document.getElementById('sortFeedback').innerHTML='<span style="color:#ffd200">🎉 全部正确！/ɪ/ 的拼写全分清啦！</span>'}else{item.classList.add('wrong');setTimeout(function(){item.classList.remove('wrong')},500);document.getElementById('sortFeedback').innerHTML='<span style="color:#ff5252">❌ 再听听！</span>'}selectedWord=null}
+function dragStart(e){e.dataTransfer.setData('text',e.target.getAttribute('data-word'));setTimeout(function(){e.target.classList.add('dragging')},0)}
+function dragEnd(e){e.target.classList.remove('dragging')}
+var tl=null,tc=null;
+function touchStart(e,w){if(e.target.classList.contains('placed'))return;tl=w;var t=e.touches[0];tc=document.createElement('div');tc.className='sort-item';tc.textContent=w;tc.style.cssText='position:fixed;z-index:999;pointer-events:none;left:'+(t.clientX-20)+'px;top:'+(t.clientY-15)+'px;background:rgba(255,210,0,.18);border:2px solid #ffd200;border-radius:14px;padding:6px 14px;font-weight:bold;color:#ffd200;font-size:.9em';document.body.appendChild(tc);selWord(e.target)}
+document.addEventListener('touchmove',function(e){if(!tc)return;e.preventDefault();var t=e.touches[0];tc.style.left=(t.clientX-20)+'px';tc.style.top=(t.clientY-15)+'px';['binY','binET','binI','binE'].forEach(function(id){var el=document.getElementById(id);if(!el)return;var r=el.getBoundingClientRect();if(t.clientX>=r.left&&t.clientX<=r.right&&t.clientY>=r.top&&t.clientY<=r.bottom)el.classList.add('drag-over');else el.classList.remove('drag-over')})},{passive:false});
+document.addEventListener('touchend',function(e){if(!tc)return;var t=e.changedTouches[0],type=null;['binY','binET','binI','binE'].forEach(function(id){var el=document.getElementById(id);if(!el)return;var r=el.getBoundingClientRect();if(t.clientX>=r.left&&t.clientX<=r.right&&t.clientY>=r.top&&t.clientY<=r.bottom)type=id.replace('bin','').toLowerCase();el.classList.remove('drag-over')});if(type&&tl){var correct=document.querySelector('.sort-item[data-word="'+tl+'"].unplaced');if(correct)dropToBin(tl,type,correct.getAttribute('data-type'))}if(tc){document.body.removeChild(tc);tc=null}tl=null});
+function resetSort(){buildSort()}
+
+// ═══ QUIZ ═══
+function sfxOK(){var a=new(window.AudioContext||window.webkitAudioContext)(),o=a.createOscillator(),g=a.createGain();o.connect(g);g.connect(a.destination);o.type='sine';o.frequency.setValueAtTime(880,a.currentTime);o.frequency.setValueAtTime(1100,a.currentTime+.1);g.gain.setValueAtTime(.15,a.currentTime);g.gain.exponentialRampToValueAtTime(.01,a.currentTime+.25);o.start(a.currentTime);o.stop(a.currentTime+.25)}
+function sfxNO(){var a=new(window.AudioContext||window.webkitAudioContext)(),o=a.createOscillator(),g=a.createGain();o.connect(g);g.connect(a.destination);o.type='sine';o.frequency.setValueAtTime(300,a.currentTime);g.gain.setValueAtTime(.1,a.currentTime);g.gain.exponentialRampToValueAtTime(.01,a.currentTime+.2);o.start(a.currentTime);o.stop(a.currentTime+.2)}
+
+var quizPool=[
+{t:'choose',q:'schwi（/ɪ/）是弱读还是重读的音？',o:['重读','弱读','没有读音','不知道'],a:1,x:'schwi 是弱读音！弱拍的 i、y 和词尾 -et 的 e 都弱读成 /ɪ/。'},
+{t:'choose',q:'弱拍的 i、y 弱读成什么？',o:['/ə/ (schwa)','/ɪ/ (schwi)','/iː/ (长音)','/e/'],a:1,x:'弱拍的 i、y 弱读成 /ɪ/（schwi），不是 /ə/！a/o/u 和普通 e 才塌成 /ə/。'},
+{t:'find',q:'happy 词尾的 y 发什么音？',w:'happy',o:['/aɪ/ (hi)','/ɪ/ 或 /i/（松 i）','/ə/ (弱读)','/e/'],a:1,x:'happy 词尾的 y 发松 i /ɪ/（现代标 /i/）。'},
+{t:'find',q:'city 词尾的 y 发什么音？',w:'city',o:['/i/（松 i）','/aɪ/','/ə/','/e/'],a:0,x:'city 词尾的 y 发松 i /i/。'},
+{t:'find',q:'carpet 词尾 -et 的 e 发什么音？',w:'carpet',o:['/ə/（弱读）','/ɪ/（松 i）','/iː/（长音）','/e/'],a:1,x:'carpet 词尾 -et 的 e 弱读成 /ɪ/！词尾 e 后面跟 t 读 /ɪ/。'},
+{t:'find',q:'active 的 -ive 里 i 发什么音？',w:'active',o:['/aɪ/','/ə/','/ɪ/（松 i）','/iː/'],a:2,x:'active 的 -ive 里 i 发弱读 /ɪ/。'},
+{t:'find',q:'artist 的 -ist 里 i 发什么音？',w:'artist',o:['/ɪ/（松 i）','/aɪ/','/ə/','/iː/'],a:0,x:'artist 的 -ist 里 i 发弱读 /ɪ/。'},
+{t:'find',q:'return 的 re- 发什么音？',w:'return',o:['/riː/（长音）','/rɪ/（松 i）','/re/','/rə/'],a:1,x:'return 的 re- 已「融进词里」（不再是「再次」），弱读成 /rɪ/。'},
+{t:'find',q:'decide 的 de- 发什么音？',w:'decide',o:['/diː/','/de/','/dɪ/（松 i）','/də/'],a:2,x:'decide 的 de- 融合进词里，弱读成 /dɪ/。'},
+{t:'find',q:'begin 的 be- 发什么音？',w:'begin',o:['/biː/','/bɪ/（松 i）','/be/','/bə/'],a:1,x:'begin 的 be- 弱读成 /bɪ/。'},
+{t:'choose',q:'弱拍元音的分岔是？',o:['i/y→/ɪ/，a/o/u/e→/ə/','i/y→/ə/，a/o/u/e→/ɪ/','都→/ə/','都→/ɪ/'],a:0,x:'记住分岔：i/y（和特殊 e）弱读 /ɪ/（schwi），a/o/u（和普通 e）弱读 /ə/（schwa）。'},
+{t:'choose',q:'下面哪个词的弱读部分发 /ɪ/ 而不是 /ə/？',o:['about','happy','lemon','circus'],a:1,x:'happy 词尾 y 发 /ɪ/；about/lemon/circus 的 a/o/u 都塌成 /ə/。'},
+{t:'find',q:'prefer 的 pre- 发什么音？',w:'prefer',o:['/priː/','/pre/','/prɪ/（松 i）','/prə/'],a:2,x:'prefer 的 pre- 融合进词里，弱读成 /prɪ/。'}
+];
+var qS={qs:[],cur:0,as:[]};
+function initQ(){var p=[].concat(quizPool).sort(function(){return Math.random()-0.5});qS={qs:p.slice(0,10),cur:0,as:new Array(10).fill(-1)};document.getElementById('qf').style.display='none';renderQD();renderQC()}
+function renderQD(){document.getElementById('qd').innerHTML=qS.qs.map(function(_,i){var c='quiz-dot';if(i===qS.cur)c+=' current';if(qS.as[i]>=0)c+=' '+(qS.as[i]===qS.qs[i].a?'correct':'wrong');return'<div class="'+c+'\"></div>'}).join('')}
+function renderQC(){var q=qS.qs[qS.cur],answered=qS.as[qS.cur]>=0,chosen=qS.as[qS.cur],typeNames={transform:'🔄 CVC→CVCe',vowel:'🔤 短音/长音',struct:'🏗️ 辨别结构',spell:'✏️ 选正确拼写',choose:'🎯 选择',listen:'👂 听音辨音',compare:'⚖️ 对比',magic:'🧙 魔法规则',find:'🔍 找 /ɪ/'},h='<div class="quiz-card"><div class="quiz-q-num">第'+(qS.cur+1)+'/10题 · '+(typeNames[q.t]||'')+'</div><div class="quiz-q">'+q.q+'</div>';if(q.w&&(q.t==='listen'||q.t==='vowel'))h+='<div class="quiz-word"><span class="speak-btn" onclick="spk(\''+q.w+'\');event.stopPropagation()" style="width:52px;height:52px;font-size:1.3em">🔊</span><div style="font-size:.72em;color:#888;margin-top:2px">点击听发音</div></div>';if(q.w&&q.t!=='listen'&&q.t!=='vowel')h+='<div class="quiz-word">'+q.w+' <span class="speak-btn" onclick="spk(\''+q.w+'\');event.stopPropagation()">🔊</span></div>';h+='<div class="quiz-opts">'+q.o.map(function(o,i){var cls='quiz-opt'+(answered?' locked':'');if(answered){if(i===q.a)cls+=' correct';else if(chosen===i)cls+=' wrong'}return'<button class="'+cls+'" onclick="ansQ('+i+')">'+String.fromCharCode(65+i)+'. '+o+'</button>'}).join('')+'</div>';var isOk=answered&&chosen===q.a;h+='<div class="quiz-explain">'+(answered?(isOk?'<span style="color:#69f0ae">✅ 正确！</span> ':'<span style="color:#ff5252">❌ 不对~</span> ')+q.x:'')+'</div></div>';document.getElementById('qc').innerHTML=h;var n='';n+='<button class="btn btn-outline" onclick="goQ(-1)"'+(qS.cur===0?' disabled':'')+'>⬅ 上一题</button>';n+='<span class="qi">'+(qS.cur+1)+' / 10</span>';n+='<button class="btn btn-outline" onclick="goQ(1)"'+(qS.cur>=9?' disabled':'')+'>下一题 ▶</button>';var allDone=qS.as.every(function(x){return x>=0});if(allDone)n+='<button class="btn btn-gold" onclick="showQR()">🏆 看成绩</button>';document.getElementById('qn').innerHTML=n}
+function ansQ(i){if(qS.as[qS.cur]>=0)return;qS.as[qS.cur]=i;if(qS.qs[qS.cur].a===i)sfxOK();else sfxNO();renderQD();renderQC()}
+function goQ(d){var n=qS.cur+d;if(n<0||n>=10)return;qS.cur=n;renderQD();renderQC()}
+function showQR(){var s=qS.as.reduce(function(a,x,i){return a+(x===qS.qs[i].a?1:0)},0);document.getElementById('qc').innerHTML='';document.getElementById('qn').innerHTML='';var f=document.getElementById('qf');f.style.display='block';var e,m;if(s===10){e='🏆🌟';m='满分！/ɪ/ 大师！'}else if(s>=8){e='🎉👏';m='非常棒！'}else if(s>=6){e='💪😊';m='还不错！'}else{e='📖✨';m='再练练~'}f.innerHTML='<div class="quiz-final perfect"><div style="font-size:3em">'+e+'</div><div style="font-size:1.4em;color:#ffd200;margin:8px 0">'+s+'/10</div><p>'+m+'</p><div style="margin-top:10px"><button class="btn btn-gold" onclick="initQ()">🔄 再来一次</button></div></div>'}
+
+// ═══ BOOK ═══
+var bp_cp=0,bp_pages=[
+  {s:'😊👶',t:'Happy Baby',x:'A <span class="dg-hl">happy</span> <span class="dg-hl">baby</span> lives in the <span class="dg-hl">city</span>.<br>She smiles all day.<br>She wants to see a <span class="dg-hl">funny</span> <span class="dg-hl">movie</span>.'},
+  {s:'🐵😊',t:'A Lucky Monkey',x:'She has a <span class="dg-hl">lucky</span> <span class="dg-hl">monkey</span>.<br>It is very <span class="dg-hl">pretty</span>.<br>She loves it so much.'},
+  {s:'🎬😊',t:'The Movie',x:'They go to see the <span class="dg-hl">movie</span>.<br>The <span class="dg-hl">baby</span> holds her <span class="dg-hl">monkey</span>.<br>She eats a <span class="dg-hl">cookie</span>.'},
+  {s:'😰🐵',t:'Lost!',x:'Oh no! The <span class="dg-hl">monkey</span> is not there!<br>The <span class="dg-hl">baby</span> is <span class="dg-hl">angry</span>.<br>"Where did it go?" she cries.'},
+  {s:'🤔🔍',t:'The Search',x:'They must <span class="dg-hl">decide</span> what to do.<br>"Look in every <span class="dg-hl">pocket</span>!" says mom.<br>They <span class="dg-hl">visit</span> the <span class="dg-hl">market</span>.'},
+  {s:'🚀❓',t:'A Rocket?',x:'A boy has a <span class="dg-hl">rocket</span>.<br>But it is not her <span class="dg-hl">monkey</span>.<br>The <span class="dg-hl">baby</span> is still <span class="dg-hl">angry</span>. "Keep looking!" says mom.'},
+  {s:'🎉🐵',t:'Found!',x:'At last! The <span class="dg-hl">monkey</span> is under a <span class="dg-hl">blanket</span> on the <span class="dg-hl">carpet</span>.<br>"Here it is!"<br>The <span class="dg-hl">baby</span> is so <span class="dg-hl">happy</span>.'},
+  {s:'😊🏙️',t:'A Happy City Day',x:'They <span class="dg-hl">return</span> home.<br>The <span class="dg-hl">baby</span> hugs her <span class="dg-hl">lucky</span> <span class="dg-hl">monkey</span>.<br>What a <span class="dg-hl">happy</span> <span class="dg-hl">city</span> day!'},
+  {s:'📖✨',t:'Words We Met',x:'<div class="glossary-grid"><div class="gi"><div class="gw">happy <span class="speak-btn" onclick="spk(&#39;happy&#39;);event.stopPropagation()" style="width:18px;height:18px;font-size:.5em">🔊</span></div><div class="gm">y /i/</div><div class="gz">开心 😊</div></div><div class="gi"><div class="gw">baby <span class="speak-btn" onclick="spk(&#39;baby&#39;);event.stopPropagation()" style="width:18px;height:18px;font-size:.5em">🔊</span></div><div class="gm">y /i/</div><div class="gz">宝宝 👶</div></div><div class="gi"><div class="gw">city <span class="speak-btn" onclick="spk(&#39;city&#39;);event.stopPropagation()" style="width:18px;height:18px;font-size:.5em">🔊</span></div><div class="gm">y /i/</div><div class="gz">城市 🏙️</div></div><div class="gi"><div class="gw">lucky <span class="speak-btn" onclick="spk(&#39;lucky&#39;);event.stopPropagation()" style="width:18px;height:18px;font-size:.5em">🔊</span></div><div class="gm">y /i/</div><div class="gz">幸运 🍀</div></div><div class="gi"><div class="gw">monkey <span class="speak-btn" onclick="spk(&#39;monkey&#39;);event.stopPropagation()" style="width:18px;height:18px;font-size:.5em">🔊</span></div><div class="gm">ey /i/</div><div class="gz">猴子 🐵</div></div><div class="gi"><div class="gw">movie <span class="speak-btn" onclick="spk(&#39;movie&#39;);event.stopPropagation()" style="width:18px;height:18px;font-size:.5em">🔊</span></div><div class="gm">ie /i/</div><div class="gz">电影 🎬</div></div><div class="gi"><div class="gw">cookie <span class="speak-btn" onclick="spk(&#39;cookie&#39;);event.stopPropagation()" style="width:18px;height:18px;font-size:.5em">🔊</span></div><div class="gm">ie /i/</div><div class="gz">饼干 🍪</div></div><div class="gi"><div class="gw">pocket <span class="speak-btn" onclick="spk(&#39;pocket&#39;);event.stopPropagation()" style="width:18px;height:18px;font-size:.5em">🔊</span></div><div class="gm">-et /ɪ/</div><div class="gz">口袋 👖</div></div><div class="gi"><div class="gw">market <span class="speak-btn" onclick="spk(&#39;market&#39;);event.stopPropagation()" style="width:18px;height:18px;font-size:.5em">🔊</span></div><div class="gm">-et /ɪ/</div><div class="gz">市场 🏪</div></div><div class="gi"><div class="gw">rocket <span class="speak-btn" onclick="spk(&#39;rocket&#39;);event.stopPropagation()" style="width:18px;height:18px;font-size:.5em">🔊</span></div><div class="gm">-et /ɪ/</div><div class="gz">火箭 🚀</div></div><div class="gi"><div class="gw">blanket <span class="speak-btn" onclick="spk(&#39;blanket&#39;);event.stopPropagation()" style="width:18px;height:18px;font-size:.5em">🔊</span></div><div class="gm">-et /ɪ/</div><div class="gz">毯子 🛏️</div></div><div class="gi"><div class="gw">carpet <span class="speak-btn" onclick="spk(&#39;carpet&#39;);event.stopPropagation()" style="width:18px;height:18px;font-size:.5em">🔊</span></div><div class="gm">-et /ɪ/</div><div class="gz">地毯 🧶</div></div><div class="gi"><div class="gw">visit <span class="speak-btn" onclick="spk(&#39;visit&#39;);event.stopPropagation()" style="width:18px;height:18px;font-size:.5em">🔊</span></div><div class="gm">i /ɪ/</div><div class="gz">拜访 🚪</div></div><div class="gi"><div class="gw">decide <span class="speak-btn" onclick="spk(&#39;decide&#39;);event.stopPropagation()" style="width:18px;height:18px;font-size:.5em">🔊</span></div><div class="gm">de /ɪ/</div><div class="gz">决定 🤔</div></div><div class="gi"><div class="gw">return <span class="speak-btn" onclick="spk(&#39;return&#39;);event.stopPropagation()" style="width:18px;height:18px;font-size:.5em">🔊</span></div><div class="gm">re /ɪ/</div><div class="gz">返回 ↩️</div></div></div>'}
+];;
+var bp_reading=false,bp_audio=null;
+function spkBookUK(){playBookAudio('uk')}
+function spkBookUS(){playBookAudio('us')}
+function playBookAudio(accent){
+  if(bp_audio){bp_audio.pause();bp_audio=null;bp_reading=false;document.querySelectorAll('.pron-btn.playing').forEach(function(b){b.classList.remove('playing')});return}
+  bp_reading=true;
+  document.querySelectorAll('.pron-btn.playing').forEach(function(b){b.classList.remove('playing')});
+  document.querySelectorAll('.pron-btn').forEach(function(b){if((accent==='uk'&&b.classList.contains('uk'))||(accent==='us'&&b.classList.contains('us')))b.classList.add('playing')});
+  bp_audio=new Audio(AUDIO_BASE+'book/44-page'+(bp_cp+1)+'-'+accent+'.mp3');
+  bp_audio.onended=function(){document.querySelectorAll('.pron-btn.playing').forEach(function(b){b.classList.remove('playing')});bp_reading=false;bp_audio=null};
+  bp_audio.onerror=function(){document.querySelectorAll('.pron-btn.playing').forEach(function(b){b.classList.remove('playing')});bp_reading=false;bp_audio=null};
+  bp_audio.play().catch(function(){document.querySelectorAll('.pron-btn.playing').forEach(function(b){b.classList.remove('playing')});bp_reading=false;bp_audio=null});
+}
+
+function renderP(){
+  if(bp_audio){bp_audio.pause();bp_audio=null}
+  if(bp_reading){speechSynthesis.cancel();bp_reading=false;document.querySelectorAll('.pron-btn.playing').forEach(function(b){b.classList.remove('playing')})}
+  var p=bp_pages[bp_cp];
+  document.getElementById('bs').textContent=p.s;document.getElementById('bt').textContent=p.t;document.getElementById('bx').innerHTML=p.x;
+  document.getElementById('pn').textContent=(bp_cp+1)+'/'+bp_pages.length;
+  document.getElementById('bp').style.visibility=bp_cp===0?'hidden':'visible';
+  document.getElementById('bn').style.visibility=bp_cp===bp_pages.length-1?'hidden':'visible';
+  var g=bp_cp===bp_pages.length-1;
+  document.getElementById('bookPron').innerHTML=g?'':'<button class="pron-btn uk" onclick="spkBookUK()">🇬🇧 UK RP</button><button class="pron-btn us" onclick="spkBookUS()">🇺🇸 US</button>';
+}
+function nextP(){if(bp_cp<bp_pages.length-1){bp_cp++;renderP()}}
+function prevP(){if(bp_cp>0){bp_cp--;renderP()}}
+
+// === Init ===
+buildL();buildSort();initQ();
+</script>
+</body>
+</html>

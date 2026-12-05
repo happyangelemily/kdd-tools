@@ -260,8 +260,8 @@ var WORDS={'bats':'words/bats.mp3','hats':'words/hats.mp3','lamps':'words/lamps.
   'cries':'words/cries.mp3','flies':'words/flies.mp3','tries':'words/tries.mp3',
   'echoes':'words/echoes.mp3','vetoes':'words/vetoes.mp3',
   'solos':'words/solos.mp3','solo':'words/solo.mp3','photo':'words/photo.mp3',
-  'is':'words/is.mp3'
-};
+  'is':'words/is.mp3',
+'mixes':'words/mixes.mp3','buzzes':'words/buzzes.mp3','reaches':'words/reaches.mp3','finishes':'words/finishes.mp3','relaxes':'words/relaxes.mp3','searches':'words/searches.mp3','announces':'words/announces.mp3','marries':'words/marries.mp3','replies':'words/replies.mp3','applies':'words/applies.mp3','supplies':'words/supplies.mp3','satisfies':'words/satisfies.mp3','denies':'words/denies.mp3','empties':'words/empties.mp3','tidies':'words/tidies.mp3','dries':'words/dries.mp3','fries':'words/fries.mp3','spies':'words/spies.mp3','multiplies':'words/multiplies.mp3','outdoes':'words/outdoes.mp3','undoes':'words/undoes.mp3',};
 
 
 
@@ -296,7 +296,7 @@ function showS(n){
 }
 
 // ═══ LAB ═══
-var labData={'s':{label:'① 普通 +s',dg:'s',words:[['likes','喜欢 /s/ 👍'],['makes','做 /s/ 🛠️'],['eats','吃 /s/ 🍽️'],['walks','走 /s/ 🚶'],['sits','坐 /s/ 🪑'],['takes','拿 /s/ ✋'],['sleeps','睡 /s/ 😴'],['looks','看 /s/ 👀'],['talks','说 /s/ 💬'],['writes','写 /s/ ✍️'],['runs','跑 /z/ 🏃'],['plays','玩 /z/ 🎮'],['reads','读 /z/ 📖'],['comes','来 /z/ 👋'],['sees','看见 /z/ 👁️'],['lives','住 /z/ 🏠'],['loves','爱 /z/ ❤️'],['opens','开 /z/ 🚪'],['draws','画 /z/ 🎨'],['listens','听 /z/ 👂']]},'es':{label:'② 嘶嘶声 +es',dg:'es',words:[['washes','洗 /ɪz/ 🧼'],['watches','看 /ɪz/ ⌚'],['brushes','刷 /ɪz/ 🖌️'],['fixes','修 /ɪz/ 🔧'],['teaches','教 /ɪz/ 🧑‍🏫'],['kisses','亲 /ɪz/ 😘'],['catches','接 /ɪz/ ✋'],['dresses','穿 /ɪz/ 👗'],['misses','想念 /ɪz/ 💭'],['passes','经过 /ɪz/ 🚶'],['wishes','希望 /ɪz/ ⭐'],['pushes','推 /ɪz/ 🖐️']]},'ies':{label:'③ 辅音+y → ies',dg:'ies',words:[['studies','学习 /ɪz/ 📚'],['carries','搬 /ɪz/ 📦'],['cries','哭 /aɪz/ 😢'],['flies','飞 /aɪz/ ✈️'],['tries','尝试 /aɪz/ 💪'],['hurries','匆忙 /ɪz/ 🏃'],['worries','担心 /ɪz/ 😟'],['copies','抄写 /ɪz/ ✍️']]},'oes':{label:'④ -o 后 +es',dg:'es',words:[['goes','去 /z/ 🚶'],['does','做 /dʌz/ ✅'],['echoes','回响 /z/ 📣'],['vetoes','否决 /z/ 🚫']]}};
+var labData={'s':{label:'① 普通 +s',dg:'s',words:[['likes','喜欢 /s/ 👍'],['makes','做 /s/ 🛠️'],['eats','吃 /s/ 🍽️'],['walks','走 /s/ 🚶'],['sits','坐 /s/ 🪑'],['takes','拿 /s/ ✋'],['sleeps','睡 /s/ 😴'],['looks','看 /s/ 👀'],['talks','说 /s/ 💬'],['writes','写 /s/ ✍️'],['runs','跑 /z/ 🏃'],['plays','玩 /z/ 🎮'],['reads','读 /z/ 📖'],['comes','来 /z/ 👋'],['sees','看见 /z/ 👁️'],['lives','住 /z/ 🏠'],['loves','爱 /z/ ❤️'],['opens','开 /z/ 🚪'],['draws','画 /z/ 🎨'],['listens','听 /z/ 👂']]},'es':{label:'② 嘶嘶声 +es',dg:'es',words:[['washes','洗 /ɪz/ 🧼'],['watches','看 /ɪz/ ⌚'],['brushes','刷 /ɪz/ 🖌️'],['fixes','修 /ɪz/ 🔧'],['teaches','教 /ɪz/ 🧑‍🏫'],['kisses','亲 /ɪz/ 😘'],['catches','接 /ɪz/ ✋'],['dresses','穿 /ɪz/ 👗'],['misses','想念 /ɪz/ 💭'],['passes','经过 /ɪz/ 🚶'],['wishes','希望 /ɪz/ ⭐'],['pushes','推 /ɪz/ 🖐️'],['mixes', '混合 🌀'],['boxes', '装箱 📦'],['buzzes', '嗡嗡响 🐝'],['reaches', '到达 🎯'],['finishes', '完成 ✅'],['relaxes', '放松 😌'],['searches', '搜索 🔍'],['announces', '宣布 📢']]},'ies':{label:'③ 辅音+y → ies',dg:'ies',words:[['studies','学习 /ɪz/ 📚'],['carries','搬 /ɪz/ 📦'],['cries','哭 /aɪz/ 😢'],['flies','飞 /aɪz/ ✈️'],['tries','尝试 /aɪz/ 💪'],['hurries','匆忙 /ɪz/ 🏃'],['worries','担心 /ɪz/ 😟'],['copies','抄写 /ɪz/ ✍️'],['marries', '结婚 💍'],['replies', '回复 📝'],['applies', '申请 📋'],['supplies', '供应 📦'],['satisfies', '满足 😌'],['denies', '否认 🚫'],['empties', '清空 🗑️'],['tidies', '整理 🧹'],['dries', '弄干 ☀️'],['fries', '油炸 🍳'],['spies', '窥探 🕵️'],['multiplies', '相乘 ✖️']]},'oes':{label:'④ -o 后 +es',dg:'es',words:[['goes','去 /z/ 🚶'],['does','做 /dʌz/ ✅'],['echoes','回响 /z/ 📣'],['vetoes','否决 /z/ 🚫'],['outdoes', '胜过 🏆'],['undoes', '撤销 ↩️']]}};
 var curL='s';
 'open';
 function switchL(k){curL=k;buildL()}
