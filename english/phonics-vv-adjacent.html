@@ -24,6 +24,11 @@ h1{font-size:2em;text-align:center;background:linear-gradient(135deg,#ff8a65,#ff
 .flow-node .q{flex:1;font-size:.95em;line-height:1.5}
 .flow-node .a{font-size:.82em;color:#888;text-align:right;flex-shrink:0}
 .flow-node.locked{opacity:.45}
+.flow-node.sub{margin-left:20px;border-style:dashed;padding:8px 12px;background:rgba(255,255,255,.02)}
+.flow-node.sub .q{font-size:.9em}
+.flow-node.sub.now{border-style:solid;border-color:rgba(255,210,0,.45);background:rgba(255,210,0,.06)}
+.flow-node.sub.now .a{color:#ffd200;font-weight:bold}
+
 .flow-arrow{text-align:center;color:#555;font-size:.9em;line-height:1}
 .stage-tag{margin:16px 0 6px;padding:6px 12px;border-radius:10px;font-size:.85em;font-weight:bold;text-align:center}.stage-tag.s1{background:rgba(105,240,174,.14);color:#69f0ae;border:1px solid rgba(105,240,174,.4)}.stage-tag.s2{background:rgba(255,210,0,.08);color:#ffd200;border:1px solid rgba(255,210,0,.3)}.stage-tag.s3{background:rgba(255,138,101,.08);color:#ff8a65;border:1px solid rgba(255,138,101,.3)}.stage-tag.s4{background:rgba(79,195,247,.08);color:#4fc3f7;border:1px solid rgba(79,195,247,.3)}
 
@@ -44,6 +49,7 @@ h1{font-size:2em;text-align:center;background:linear-gradient(135deg,#ff8a65,#ff
 .wb-feedback{min-height:24px;text-align:center;font-size:.95em;margin:6px 0;font-weight:bold}
 .wb-progress{display:flex;gap:4px;justify-content:center;margin:10px 0;flex-wrap:wrap}.wb-dot{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.12)}.wb-dot.done{background:#69f0ae}.wb-dot.cur{background:#ffd200;box-shadow:0 0 8px rgba(255,210,0,.5)}
 .wb-tabs{display:flex;gap:6px;justify-content:center;margin-bottom:10px;flex-wrap:wrap}.wb-tab{padding:8px 16px;border-radius:20px;border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.3);color:#ccc;cursor:pointer;font-size:.88em;font-weight:bold;transition:all .3s}.wb-tab:hover,.wb-tab.active{border-color:#ffd200;color:#ffd200;background:rgba(255,210,0,.1)}
+.wb-rule{max-width:560px;margin:0 auto 8px;padding:8px 14px;background:rgba(255,210,0,.07);border:1px dashed rgba(255,210,0,.35);border-radius:10px;font-size:.85em;line-height:1.6;color:#e8d48a;text-align:center}.wb-rule b{color:#ffd200}
 
 /* 闯关 */
 .quiz-container{max-width:600px;margin:0 auto}.quiz-progress{display:flex;gap:3px;justify-content:center;margin-bottom:12px;flex-wrap:wrap}.quiz-dot{width:14px;height:14px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.06);transition:all .3s}.quiz-dot.correct{background:#69f0ae;border-color:#69f0ae}.quiz-dot.wrong{background:#ff5252;border-color:#ff5252}.quiz-dot.current{border-color:#ffd200;box-shadow:0 0 8px rgba(255,210,0,.5)}.quiz-card{margin:12px 0;padding:16px;background:rgba(0,0,0,.2);border-radius:14px}.quiz-q-num{color:#ff8a65;font-size:.85em;margin-bottom:4px}.quiz-q{font-size:1.05em;margin-bottom:4px;line-height:1.6}.quiz-word{font-size:1.8em;font-weight:bold;color:#ffd200;text-align:center;margin:8px 0;letter-spacing:3px}.quiz-opts{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:10px}.quiz-opt{padding:9px 18px;border-radius:22px;border:1px solid rgba(255,255,255,.3);background:rgba(0,0,0,.3);color:#ccc;cursor:pointer;font-size:.9em;transition:all .3s}.quiz-opt:hover:not(.locked){border-color:#ffd200}.quiz-opt.correct{background:rgba(105,240,174,.2)!important;border-color:#69f0ae!important;color:#69f0ae!important}.quiz-opt.wrong{background:rgba(255,82,82,.2)!important;border-color:#ff5252!important;color:#ff5252!important}.quiz-opt.locked{pointer-events:none}.quiz-explain{margin-top:8px;min-height:28px;text-align:center;font-size:.9em;line-height:1.5}.quiz-nav{display:flex;gap:10px;justify-content:center;margin-top:10px;align-items:center}.quiz-nav .qi{color:#888;font-size:.9em}.quiz-final{text-align:center;padding:18px;border-radius:18px}.quiz-final.perfect{background:rgba(255,210,0,.06);border:1px solid rgba(255,210,0,.2)}
@@ -158,7 +164,12 @@ h1{font-size:2em;text-align:center;background:linear-gradient(135deg,#ff8a65,#ff
 <div class="flow-node"><div class="step">④</div><div class="q">圈画<span class="dim">元音核</span></div><div class="a">✅</div></div>
 <div class="flow-node"><div class="step">⑤</div><div class="q">清点<span class="dim">元音核数量</span></div><div class="a">✅</div></div>
 <div class="stage-tag s3">🔴 阶段 3 · 音节边界切割（今天学！）</div>
-<div class="memo-rule"><b>⑥ 辅音夹心层试切</b>（数两元音中间的辅音）<br>≥2 个 → VCCV 正中切 <span class="memo-example">rab|bit</span>（前面学）<br>1 个 → VCV 试错 <span class="memo-example">ti|ger · cam|el</span>（前面学）<br><b>0 个 → V-V 两元音中间切</b> <span class="memo-example">li|on · cre|ate</span></div>
+<div class="memo-rule" style="margin-bottom:2px"><b>⑥ 辅音夹心层试切</b>（数两元音中间的辅音）</div>
+<div class="flow-node sub"><div class="q">2 个 → VCCV 正中切 <span class="memo-example">rab|bit</span></div><div class="a">✅</div></div>
+<div class="flow-node sub"><div class="q">3 个 → VCCCV 连缀/二合音不拆 <span class="memo-example">mon|ster</span></div><div class="a">✅</div></div>
+<div class="flow-node sub"><div class="q">4 个 → VCCCCV 连缀不拆 <span class="memo-example">in|struct</span></div><div class="a">✅</div></div>
+<div class="flow-node sub"><div class="q">1 个 → VCV 试错 <span class="memo-example">ti|ger · cam|el</span></div><div class="a">✅</div></div>
+<div class="flow-node sub now"><div class="q">0 个 → <b>V-V 两元音中间切</b> <span class="memo-example">li|on · cre|ate</span></div><div class="a">今天学</div></div>
 <div class="memo-rule"><b>⑦ 切口合法性校验</b>（0 号约束层）<br>硬黑名单：<span class="memo-example">sh · ch · th · ck · qu · ng</span> 不能切开<br>⚠️ <b>易混元音陷阱</b>：<span class="memo-example">ea / oe / ui</span> 平时是组合（一个音），但在这类词里是<b>两个元音</b>，必须切开（<span class="memo-example">cre|ate · po|em · flu|id</span>）</div>
 <div class="stage-tag s4">🔵 阶段 4 · 解码发音（后面学）</div>
 <div class="flow-node locked"><div class="step">⑧</div><div class="q">类型判定 · 定音 · 定重音</div><div class="a">🔒</div></div>
@@ -171,6 +182,7 @@ h1{font-size:2em;text-align:center;background:linear-gradient(135deg,#ff8a65,#ff
 <h2>🔧 切词工作台</h2>
 <p style="color:#aaa;font-size:.88em;text-align:center;margin-bottom:6px">看词 → <span class="gold">点两个元音之间的缝，落一刀 ✂️</span> → 确认</p>
 <div class="wb-tabs" id="wbTabs"></div>
+<div class="wb-rule" id="wbRule"></div>
 <div class="wb-progress" id="wbDots"></div>
 <div class="wb-stage">
 <div class="wb-word" id="wbWord"></div>
@@ -289,6 +301,7 @@ var WB={
   ]
 };
 var wbLvl='basic',wbIdx=0,wbCut=-1,wbHelpOn=false;
+var WB_RULES={basic:'🟢 中间 <b>0 个辅音</b> → 就在<b>两个元音中间</b>切一刀（li|on）',adv:'🟠 小心 <b>ea/oe/ui</b>：它们不是组合，是<b>两个分开的元音</b>，必须从中间切开（cre|ate）'};
 var wbDone={basic:[],adv:[]};
 function wbList(){return WB[wbLvl]}
 function wbCur(){return wbList()[wbIdx]}
@@ -316,6 +329,7 @@ function wbRender(){
   var tabs='';
   [['basic','🌱 基础关卡'],['adv','🔥 进阶挑战（易混元音）']].forEach(function(t){tabs+='<button class="wb-tab'+(wbLvl===t[0]?' active':'')+'" onclick="switchLvl(\''+t[0]+'\')">'+t[1]+'</button>'});
   document.getElementById('wbTabs').innerHTML=tabs;
+  document.getElementById('wbRule').innerHTML=WB_RULES[wbLvl]||'';
 }
 function switchLvl(l){wbLvl=l;wbIdx=0;wbCut=-1;wbHelpOn=false;wbRender()}
 function wbTapCut(i){
