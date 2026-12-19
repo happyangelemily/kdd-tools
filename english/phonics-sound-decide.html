@@ -35,7 +35,7 @@ h1{font-size:2em;text-align:center;background:linear-gradient(135deg,#ff8a65,#ff
 .flow-node.done{border-color:rgba(105,240,174,.35);background:rgba(105,240,174,.04)}
 .flow-node.done .a{color:#69f0ae}
 .flow-arrow{text-align:center;color:#555;font-size:.9em;line-height:1}
-.stage-tag{margin:16px 0 6px;padding:6px 12px;border-radius:10px;font-size:.85em;font-weight:bold;text-align:center}.stage-tag.s1{background:rgba(105,240,174,.14);color:#69f0ae;border:1px solid rgba(105,240,174,.4)}.stage-tag.s2{background:rgba(255,210,0,.08);color:#ffd200;border:1px solid rgba(255,210,0,.3)}.stage-tag.s3{background:rgba(255,138,101,.08);color:#ff8a65;border:1px solid rgba(255,138,101,.3)}.stage-tag.s4{background:rgba(79,195,247,.08);color:#4fc3f7;border:1px solid rgba(79,195,247,.3)}
+.stage-tag{margin:16px 0 6px;padding:6px 12px;border-radius:10px;font-size:.85em;font-weight:bold;text-align:center}.stage-tag.s1{background:rgba(105,240,174,.14);color:#69f0ae;border:1px solid rgba(105,240,174,.4)}.stage-tag.s2{background:rgba(255,210,0,.08);color:#ffd200;border:1px solid rgba(255,210,0,.3)}.stage-tag.s3{background:rgba(255,138,101,.08);color:#ff8a65;border:1px solid rgba(255,138,101,.3)}.stage-tag.s4{background:rgba(79,195,247,.08);color:#4fc3f7;border:1px solid rgba(79,195,247,.3)}.stage-tag.s5{background:rgba(206,147,216,.08);color:#ce93d8;border:1px solid rgba(206,147,216,.3)}
 
 /* 工作台 */
 .wb-stage{min-height:120px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px 0}
@@ -147,10 +147,10 @@ h1{font-size:2em;text-align:center;background:linear-gradient(135deg,#ff8a65,#ff
 
 <h3>🗣️ 两类「多音」小淘气（都在长词里）</h3>
 <div class="story-speech"><p><b style="color:#ffd200">第一类：多音字母</b>——一个字母两种声音，看它<b>后面跟着谁</b>：</p>
-<p>c → <b style="color:#ffd200">/k/</b>（pic·nic）还是 <b style="color:#ffd200">/s/</b>（ci·ty）？<br>g → <b style="color:#ffd200">/g/</b>（gar·den）还是 <b style="color:#ffd200">/dʒ/</b>（gi·ant）？<br>y → <b style="color:#ffd200">/j/</b>（yel·low）还是 <b style="color:#ffd200">/aɪ/</b>（but·ter·fly）还是 <b style="color:#ffd200">/ɪ/</b>（ba·by）？</p></div>
+<p>c → <b style="color:#ffd200">/k/</b>（pic·nic <span class="speak-btn" onclick="spk('picnic')">🔊</span>）还是 <b style="color:#ffd200">/s/</b>（ci·ty <span class="speak-btn" onclick="spk('city')">🔊</span>）？<br>g → <b style="color:#ffd200">/g/</b>（gar·den <span class="speak-btn" onclick="spk('garden')">🔊</span>）还是 <b style="color:#ffd200">/dʒ/</b>（gi·ant <span class="speak-btn" onclick="spk('giant')">🔊</span>）？<br>y → <b style="color:#ffd200">/j/</b>（yel·low <span class="speak-btn" onclick="spk('yellow')">🔊</span>）还是 <b style="color:#ffd200">/aɪ/</b>（but·ter·fly <span class="speak-btn" onclick="spk('butterfly')">🔊</span>）还是 <b style="color:#ffd200">/ɪ/</b>（ba·by <span class="speak-btn" onclick="spk('baby')">🔊</span>）？</p></div>
 
 <div class="story-speech"><p><b style="color:#ffd200">第二类：歧义组合</b>——两个字母手拉手，却有好几种读法，要<b>试音</b>：</p>
-<p>oo → <b style="color:#ffd200">/uː/</b>（mush·room）还是 <b style="color:#ffd200">/ʊ/</b>（cook·ie）？<br>ow → <b style="color:#ffd200">/əʊ/</b>（snow·man）还是 <b style="color:#ffd200">/aʊ/</b>（cow·boy）？<br>ea → <b style="color:#ffd200">/iː/</b>（tea·cher）还是 <b style="color:#ffd200">/e/</b>（break·fast）？</p></div>
+<p>oo → <b style="color:#ffd200">/uː/</b>（mush·room <span class="speak-btn" onclick="spk('mushroom')">🔊</span>）还是 <b style="color:#ffd200">/ʊ/</b>（cook·ie <span class="speak-btn" onclick="spk('cookie')">🔊</span>）？<br>ow → <b style="color:#ffd200">/əʊ/</b>（snow·man <span class="speak-btn" onclick="spk('snowman')">🔊</span>）还是 <b style="color:#ffd200">/aʊ/</b>（cow·boy <span class="speak-btn" onclick="spk('cowboy')">🔊</span>）？<br>ea → <b style="color:#ffd200">/iː/</b>（tea·cher <span class="speak-btn" onclick="spk('teacher')">🔊</span>）还是 <b style="color:#ffd200">/e/</b>（break·fast <span class="speak-btn" onclick="spk('breakfast')">🔊</span>）？</p></div>
 
 <div class="story-speech"><p>这就是解码地图上的<b style="color:#4fc3f7">🔵 阶段 4 · 第⑨步</b>。多音字母看<b>后面</b>，歧义组合靠<b>试音</b>——去「🔧 工作台」动手练！</p></div>
 
@@ -161,13 +161,13 @@ h1{font-size:2em;text-align:center;background:linear-gradient(135deg,#ff8a65,#ff
 <h2>🗺️ 见词能读 · 解码一条线</h2>
 <p style="color:#aaa;font-size:.9em;margin-bottom:12px;text-align:center">解码一条线 · 4 个阶段。今天学 <span class="gold">🔵 阶段 4 · 定音</span>，其余已学 ✅。</p>
 <div class="flow" style="max-width:600px">
-<div class="stage-tag s1">🟢 阶段 1 · 大块预处理</div>
+<div class="stage-tag s1">🟢 阶段 1 · 大块预处理（✅ 已学）</div>
 <div class="flow-node done"><div class="step">1.1</div><div class="q">复合词</div><div class="a">✅ 已学</div></div>
 <div class="flow-node done"><div class="step">1.2</div><div class="q">前后缀</div><div class="a">✅ 已学</div></div>
 <div class="flow-node done"><div class="step">1.3</div><div class="q">辅音-le</div><div class="a">✅ 已学</div></div>
-<div class="stage-tag s2">🟡 阶段 2 · 标记元音核</div>
+<div class="stage-tag s2">🟡 阶段 2 · 标记元音核（✅ 已学）</div>
 <div class="flow-node done"><div class="step">2</div><div class="q">圈画元音核 · 清点数量</div><div class="a">✅ 已学</div></div>
-<div class="stage-tag s3">🔴 阶段 3 · 音节边界切割</div>
+<div class="stage-tag s3">🔴 阶段 3 · 音节边界切割（✅ 已学）</div>
 <div class="flow-node done"><div class="step">3.1</div><div class="q">辅音夹心 2/3/4 辅音</div><div class="a">✅ 已学</div></div>
 <div class="flow-node done"><div class="step">3.2</div><div class="q">辅音夹心 1 辅音</div><div class="a">✅ 已学</div></div>
 <div class="flow-node done"><div class="step">3.3</div><div class="q">辅音夹心 0 辅音</div><div class="a">✅ 已学</div></div>
@@ -177,6 +177,7 @@ h1{font-size:2em;text-align:center;background:linear-gradient(135deg,#ff8a65,#ff
 <div class="memo-rule"><b>4.2 多音字母特殊定音</b>（今天）→ 多音字母看后面、歧义组合靠试音<br><span class="memo-example">c→/k/·/s/ · g→/g/·/dʒ/ · oo→/uː/·/ʊ/ · ow→/əʊ/·/aʊ/</span><br><span style="color:#4fc3f7">🔜 词缀整块固定音（-tion / -ture / -cient）→ 见 73</span></div>
 <div class="flow-node locked"><div class="step">4.3</div><div class="q">词缀固定发音</div><div class="a">🔒 后面学</div></div>
 <div class="flow-node locked"><div class="step">4.4</div><div class="q">定重音及弱化修正</div><div class="a">🔒 后面学</div></div>
+<div class="stage-tag s5">🟣 阶段 5 · 解码总复盘（后面学）</div>
 <div class="flow-node locked"><div class="step">5</div><div class="q">解码总结 · 见长词会读</div><div class="a">🔒 后面学</div></div>
 </div>
 </div></div>

@@ -33,7 +33,7 @@ h1{font-size:2em;text-align:center;background:linear-gradient(135deg,#ff8a65,#ff
 .flow-node.sub.now .a{color:#ffd200;font-weight:bold}
 
 .flow-arrow{text-align:center;color:#555;font-size:.9em;line-height:1}
-.stage-tag{margin:16px 0 6px;padding:6px 12px;border-radius:10px;font-size:.85em;font-weight:bold;text-align:center}.stage-tag.s1{background:rgba(105,240,174,.14);color:#69f0ae;border:1px solid rgba(105,240,174,.4)}.stage-tag.s2{background:rgba(255,210,0,.08);color:#ffd200;border:1px solid rgba(255,210,0,.3)}.stage-tag.s3{background:rgba(255,138,101,.08);color:#ff8a65;border:1px solid rgba(255,138,101,.3)}.stage-tag.s4{background:rgba(79,195,247,.08);color:#4fc3f7;border:1px solid rgba(79,195,247,.3)}
+.stage-tag{margin:16px 0 6px;padding:6px 12px;border-radius:10px;font-size:.85em;font-weight:bold;text-align:center}.stage-tag.s1{background:rgba(105,240,174,.14);color:#69f0ae;border:1px solid rgba(105,240,174,.4)}.stage-tag.s2{background:rgba(255,210,0,.08);color:#ffd200;border:1px solid rgba(255,210,0,.3)}.stage-tag.s3{background:rgba(255,138,101,.08);color:#ff8a65;border:1px solid rgba(255,138,101,.3)}.stage-tag.s4{background:rgba(79,195,247,.08);color:#4fc3f7;border:1px solid rgba(79,195,247,.3)}.stage-tag.s5{background:rgba(206,147,216,.08);color:#ce93d8;border:1px solid rgba(206,147,216,.3)}
 
 /* 工作台 */
 .wb-stage{min-height:120px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px 0}
@@ -151,7 +151,7 @@ h1{font-size:2em;text-align:center;background:linear-gradient(135deg,#ff8a65,#ff
 <div class="type-card"><div class="w">li|on</div><div class="m">i · o 相邻<br>中间切</div><span class="speak-btn" onclick="spk('lion')" style="display:inline-block;margin-top:4px">🔊</span></div>
 <div class="type-card"><div class="w">di|et</div><div class="m">i · e 相邻<br>中间切</div><span class="speak-btn" onclick="spk('diet')" style="display:inline-block;margin-top:4px">🔊</span></div>
 </div>
-<div class="story-speech"><p>⚠️ 但要留个心眼：有些相邻的元音<b style="color:#ff8a65">看起来像组合</b>（比如 eat 里的 ea 是一个音 /iː/），可它们其实是<b style="color:#ffd200">两个分开的元音</b>，要切开！比如 <b style="color:#ffd200">cre|ate</b>、<b style="color:#ffd200">po|em</b>。去「🗺️ 流程图」看规则，去「🔧 工作台」动手切。</p></div>
+<div class="story-speech"><p>⚠️ 但要留个心眼：有些相邻的元音<b style="color:#ff8a65">看起来像组合</b>（比如 eat <span class="speak-btn" onclick="spk('eat')">🔊</span> 里的 ea 是一个音 /iː/），可它们其实是<b style="color:#ffd200">两个分开的元音</b>，要切开！比如 <b style="color:#ffd200">cre|ate</b> <span class="speak-btn" onclick="spk('create')">🔊</span>、<b style="color:#ffd200">po|em</b> <span class="speak-btn" onclick="spk('poem')">🔊</span>。去「🗺️ 流程图」看规则，去「🔧 工作台」动手切。</p></div>
 </div></div>
 
 <!-- ===== 流程图 ===== -->
@@ -178,6 +178,7 @@ h1{font-size:2em;text-align:center;background:linear-gradient(135deg,#ff8a65,#ff
 <div class="flow-node locked"><div class="step">4.2</div><div class="q">多音字母特殊定音</div><div class="a">🔒</div></div>
 <div class="flow-node locked"><div class="step">4.3</div><div class="q">词缀固定发音</div><div class="a">🔒</div></div>
 <div class="flow-node locked"><div class="step">4.4</div><div class="q">定重音及弱化修正</div><div class="a">🔒</div></div>
+<div class="stage-tag s5">🟣 阶段 5 · 解码总复盘（后面学）</div>
 <div class="flow-node locked"><div class="step">5</div><div class="q">解码总结 · 见长词会读</div><div class="a">🔒</div></div>
 </div>
 </div></div>
@@ -239,7 +240,7 @@ var AUDIO_BASE='audio/';
 var WORDS={
 'lion':'words/lion.mp3','radio':'words/radio.mp3','piano':'words/piano.mp3','studio':'words/studio.mp3','diary':'words/diary.mp3','video':'words/video.mp3','idea':'words/idea.mp3','area':'words/area.mp3','museum':'words/museum.mp3','trio':'words/trio.mp3','duet':'words/duet.mp3','poet':'words/poet.mp3','client':'words/client.mp3','diamond':'words/diamond.mp3','violet':'words/violet.mp3','riot':'words/riot.mp3','onion':'words/onion.mp3','violin':'words/violin.mp3','buoy':'words/buoy.mp3','voyage':'words/voyage.mp3','genuine':'words/genuine.mp3','usual':'words/usual.mp3','casual':'words/casual.mp3','visual':'words/visual.mp3','annual':'words/annual.mp3','really':'words/really.mp3','theater':'words/theater.mp3','real':'words/real.mp3','liar':'words/liar.mp3','statue':'words/statue.mp3','dial':'words/dial.mp3','diet':'words/diet.mp3','giant':'words/giant.mp3','trial':'words/trial.mp3',
 'science':'words/science.mp3','quiet':'words/quiet.mp3','create':'words/create.mp3','react':'words/react.mp3','poem':'words/poem.mp3',
-'fluid':'words/fluid.mp3','ruin':'words/ruin.mp3','eat':'words/eat.mp3','tiger':'words/tiger.mp3'
+'fluid':'words/fluid.mp3','ruin':'words/ruin.mp3','eat':'words/eat.mp3','tiger':'words/tiger.mp3','duo':'words/duo.mp3','fuel':'words/fuel.mp3','cruel':'words/cruel.mp3','duel':'words/duel.mp3','poetry':'words/poetry.mp3','chaotic':'words/chaotic.mp3','diagram':'words/diagram.mp3','dialogue':'words/dialogue.mp3','diagnose':'words/diagnose.mp3','biology':'words/biology.mp3','biography':'words/biography.mp3','triumph':'words/triumph.mp3','pianist':'words/pianist.mp3','theory':'words/theory.mp3','chaos':'words/chaos.mp3','patio':'words/patio.mp3','audio':'words/audio.mp3','media':'words/media.mp3','diameter':'words/diameter.mp3','dialect':'words/dialect.mp3','heroic':'words/heroic.mp3','oasis':'words/oasis.mp3','fluoride':'words/fluoride.mp3','fluent':'words/fluent.mp3','reactor':'words/reactor.mp3','reaction':'words/reaction.mp3','preamble':'words/preamble.mp3','realize':'words/realize.mp3','reality':'words/reality.mp3','deactivate':'words/deactivate.mp3','coexist':'words/coexist.mp3','coerce':'words/coerce.mp3','suicide':'words/suicide.mp3','nuisance':'words/nuisance.mp3','druid':'words/druid.mp3','dual':'words/dual.mp3','gradual':'words/gradual.mp3','ritual':'words/ritual.mp3','mutual':'words/mutual.mp3'
 };
 var audioCache={};
 function getAudio(path){var pl=audioCache[path];if(!pl){pl=new Audio(AUDIO_BASE+path);pl.preload='auto';audioCache[path]=pl;}return pl;}
@@ -260,51 +261,86 @@ function showS(n){
 
 // ═══ 工作台：切词（V-V） ═══
 var WB={
-  basic:[
-    {w:'lion',n:[[1],[2]],a:1},
-    {w:'dial',n:[[1],[2]],a:1},
-    {w:'diet',n:[[1],[2]],a:1},
-    {w:'giant',n:[[1],[2]],a:1},
-    {w:'trial',n:[[2],[3]],a:2},
-    {w:'science',n:[[2],[3]],a:2},
-    {w:'quiet',n:[[2],[3]],a:2},
-    {w:'radio',n:[[1],[3],[4]],a:3},
-    {w:'piano',n:[[1],[2],[4]],a:1},
-    {w:'studio',n:[[2],[4],[5]],a:4},
-    {w:'diary',n:[[1],[2],[4]],a:1},
-    {w:'video',n:[[1],[3],[4]],a:3},
-    {w:'idea',n:[[0],[2],[3]],a:2},
-    {w:'area',n:[[0],[2],[3]],a:2},
-    {w:'museum',n:[[1],[3],[4]],a:3},
-    {w:'trio',n:[[2],[3]],a:2},
-    {w:'duet',n:[[1],[2]],a:1},
-    {w:'poet',n:[[1],[2]],a:1},
-    {w:'client',n:[[2],[3]],a:2},
-    {w:'diamond',n:[[1],[2],[4]],a:1},
-    {w:'violet',n:[[1],[2],[4]],a:1},
-    {w:'riot',n:[[1],[2]],a:1},
-    {w:'onion',n:[[1],[2],[4]],a:1},
-    {w:'violin',n:[[1],[2],[4]],a:1},
-    {w:'buoy',n:[[1],[2]],a:1},
-    {w:'voyage',n:[[1],[2],[4]],a:1}
-  ],
-  adv:[
-    {w:'create',n:[[2],[3]],a:2,trap:'ea'},
-    {w:'react',n:[[1],[2]],a:1,trap:'ea'},
-    {w:'poem',n:[[1],[2]],a:1,trap:'oe'},
-    {w:'fluid',n:[[2],[3]],a:2,trap:'ui'},
-    {w:'ruin',n:[[1],[2]],a:1,trap:'ui'},
-    {w:'genuine',n:[[1],[3],[4]],a:3,trap:'ui'},
-    {w:'usual',n:[[0],[2],[3]],a:2,trap:'ua'},
-    {w:'casual',n:[[1],[3],[4]],a:3,trap:'ua'},
-    {w:'visual',n:[[1],[3],[4]],a:3,trap:'ua'},
-    {w:'annual',n:[[0],[3],[4]],a:3,trap:'ua'},
-    {w:'really',n:[[1],[2],[4]],a:1,trap:'ea'},
-    {w:'theater',n:[[1],[2],[4]],a:1,trap:'ea'},
-    {w:'real',n:[[1],[2]],a:1,trap:'ea'},
-    {w:'liar',n:[[1],[2]],a:1,trap:'ia'},
-    {w:'statue',n:[[1],[3,4]],a:2,trap:'ua'}
-  ]
+  basic:[{w:'chaos',n:[[2],[3]],a:2},
+{w:'area',n:[[0],[2],[3]],a:2},
+{w:'theory',n:[[2],[3],[5]],a:2},
+{w:'poetry',n:[[1],[2],[5]],a:1},
+{w:'heroic',n:[[1,2],[3],[4]],a:3},
+{w:'violet',n:[[1],[2],[4]],a:1},
+{w:'diet',n:[[1],[2]],a:1},
+{w:'pianist',n:[[1],[2],[4]],a:1},
+{w:'chaotic',n:[[2],[3],[5]],a:2},
+{w:'audio',n:[[0,1],[3],[4]],a:3},
+{w:'fluent',n:[[2],[3]],a:2},
+{w:'client',n:[[2],[3]],a:2},
+{w:'giant',n:[[1],[2]],a:1},
+{w:'trial',n:[[2],[3]],a:2},
+{w:'triumph',n:[[2],[3]],a:2},
+{w:'piano',n:[[1],[2],[4]],a:1},
+{w:'poet',n:[[1],[2]],a:1},
+{w:'lion',n:[[1],[2]],a:1},
+{w:'video',n:[[1],[3],[4]],a:3},
+{w:'trio',n:[[2],[3]],a:2},
+{w:'media',n:[[1],[3],[4]],a:3},
+{w:'duo',n:[[1],[2]],a:1},
+{w:'fuel',n:[[1],[2]],a:1},
+{w:'idea',n:[[0],[2],[3]],a:2},
+{w:'radio',n:[[1],[3],[4]],a:3},
+{w:'cruel',n:[[2],[3]],a:2},
+{w:'quiet',n:[[2],[3]],a:2},
+{w:'buoy',n:[[1],[2]],a:1},
+{w:'duel',n:[[1],[2]],a:1},
+{w:'voyage',n:[[1],[2],[4]],a:1},
+{w:'fluoride',n:[[2],[3],[5]],a:2},
+{w:'biography',n:[[1],[2],[5],[7]],a:1},
+{w:'riot',n:[[1],[2]],a:1},
+{w:'diagram',n:[[1],[2],[5]],a:1},
+{w:'biology',n:[[1],[2],[4],[6]],a:1},
+{w:'oasis',n:[[0],[1],[3]],a:0},
+{w:'museum',n:[[1],[3],[4]],a:3},
+{w:'onion',n:[[1],[2],[4]],a:1},
+{w:'diary',n:[[1],[2],[4]],a:1},
+{w:'violin',n:[[1],[2],[4]],a:1},
+{w:'dialect',n:[[1],[2],[4]],a:1},
+{w:'duet',n:[[1],[2]],a:1},
+{w:'science',n:[[2],[3]],a:2},
+{w:'patio',n:[[1],[3],[4]],a:3},
+{w:'diamond',n:[[1],[2],[4]],a:1},
+{w:'dialogue',n:[[1],[2],[5]],a:1},
+{w:'dial',n:[[1],[2]],a:1},
+{w:'diagnose',n:[[1],[2],[5]],a:1},
+{w:'diameter',n:[[1],[2],[4],[6,7]],a:1},
+{w:'studio',n:[[2],[4],[5]],a:4}],
+  adv:[{w:'visual',n:[[1],[3],[4]],a:3,trap:'ua'},
+{w:'liar',n:[[1],[2]],a:1,trap:'ia'},
+{w:'ruin',n:[[1],[2]],a:1,trap:'ui'},
+{w:'annual',n:[[0],[3],[4]],a:3,trap:'ua'},
+{w:'suicide',n:[[1],[2],[4]],a:1,trap:'ui'},
+{w:'coexist',n:[[1],[2],[4]],a:1,trap:'oe'},
+{w:'realize',n:[[1],[2],[4]],a:1,trap:'ea'},
+{w:'casual',n:[[1],[3],[4]],a:3,trap:'ua'},
+{w:'preamble',n:[[2],[3],[6]],a:2,trap:'ea'},
+{w:'react',n:[[1],[2]],a:1,trap:'ea'},
+{w:'genuine',n:[[1],[3],[4]],a:3,trap:'ui'},
+{w:'ritual',n:[[1],[3],[4]],a:3,trap:'ua'},
+{w:'reaction',n:[[1],[2],[5],[7,8]],a:1,trap:'ea'},
+{w:'nuisance',n:[[1],[2],[4]],a:1,trap:'ui'},
+{w:'statue',n:[[1],[3,4]],a:2,trap:'ua'},
+{w:'coerce',n:[[1],[2],[4]],a:1,trap:'oe'},
+{w:'gradual',n:[[2],[4],[5]],a:4,trap:'ua'},
+{w:'real',n:[[1],[2]],a:1,trap:'ea'},
+{w:'fluid',n:[[2],[3]],a:2,trap:'ui'},
+{w:'poem',n:[[1],[2]],a:1,trap:'oe'},
+{w:'theater',n:[[1],[2],[4]],a:1,trap:'ea'},
+{w:'deactivate',n:[[1],[2],[5],[7]],a:1,trap:'ea'},
+{w:'dual',n:[[1],[2]],a:1,trap:'ua'},
+{w:'create',n:[[2],[3]],a:2,trap:'ea'},
+{w:'druid',n:[[2],[3]],a:2,trap:'ui'},
+{w:'reality',n:[[1],[2],[4],[6]],a:1,trap:'ea'},
+{w:'reactor',n:[[1],[2],[5,6]],a:1,trap:'ea'},
+{w:'mutual',n:[[1],[3],[4]],a:3,trap:'ua'},
+{w:'really',n:[[1],[2],[4]],a:1,trap:'ea'},
+{w:'usual',n:[[0],[2],[3]],a:2,trap:'ua'}]
 };
 var wbLvl='basic',wbIdx=0,wbCut=-1,wbHelpOn=false;
 var WB_RULES={basic:'🟢 中间 <b>0 个辅音</b> → 就在<b>两个元音中间</b>切一刀（li|on）',adv:'🟠 小心 <b>ea/oe/ui</b>：它们不是组合，是<b>两个分开的元音</b>，必须从中间切开（cre|ate）'};

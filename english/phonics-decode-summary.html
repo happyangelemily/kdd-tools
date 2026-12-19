@@ -99,13 +99,13 @@ h1{font-size:2em;text-align:center;background:linear-gradient(135deg,#ff8a65,#ff
 <h2>🔧 选个长词，跟着走</h2>
 <div class="pool">
 <div class="pool-grp">🟢 复合词</div>
-<div class="pool-btns"><button class="pool-btn on" id="pb0" onclick="selWord(0)">sunset 🌅</button><button class="pool-btn" id="pb1" onclick="selWord(1)">sunshine ☀️</button><button class="pool-btn" id="pb2" onclick="selWord(2)">cowboy 🤠</button></div>
+<div class="pool-btns"><button class="pool-btn on" id="pb0" onclick="selWord(0)">sunset 🌅</button><button class="pool-btn" id="pb1" onclick="selWord(1)">sunshine ☀️</button><button class="pool-btn" id="pb2" onclick="selWord(2)">cowboy 🤠</button><button class="pool-btn" id="pb21" onclick="selWord(21)">rainbow(复合词) 🌈</button></div>
 <div class="pool-grp">🟢 前后缀</div>
-<div class="pool-btns"><button class="pool-btn" id="pb3" onclick="selWord(3)">rewrite ✍️</button><button class="pool-btn" id="pb4" onclick="selWord(4)">hopeful 🍀</button></div>
+<div class="pool-btns"><button class="pool-btn" id="pb3" onclick="selWord(3)">rewrite ✍️</button><button class="pool-btn" id="pb4" onclick="selWord(4)">hopeful 🍀</button><button class="pool-btn" id="pb22" onclick="selWord(22)">unlock(un-) 🔓</button><button class="pool-btn" id="pb23" onclick="selWord(23)">painter(-er) 🎨</button></div>
 <div class="pool-grp">🟢 辅音 -le</div>
-<div class="pool-btns"><button class="pool-btn" id="pb5" onclick="selWord(5)">table 🪑</button></div>
+<div class="pool-btns"><button class="pool-btn" id="pb5" onclick="selWord(5)">table 🪑</button><button class="pool-btn" id="pb24" onclick="selWord(24)">bottle(-le) 🍾</button></div>
 <div class="pool-grp">🔴 切割类</div>
-<div class="pool-btns"><button class="pool-btn" id="pb6" onclick="selWord(6)">rabbit(VCCV) 🐰</button><button class="pool-btn" id="pb7" onclick="selWord(7)">kitten(VCCV) 🐱</button><button class="pool-btn" id="pb8" onclick="selWord(8)">tiger(VCV) 🐯</button><button class="pool-btn" id="pb9" onclick="selWord(9)">camel(VCV) 🐫</button><button class="pool-btn" id="pb10" onclick="selWord(10)">lion(V-V) 🦁</button><button class="pool-btn" id="pb11" onclick="selWord(11)">banana(多音节) 🍌</button><button class="pool-btn" id="pb12" onclick="selWord(12)">tomato(多音节) 🍅</button></div>
+<div class="pool-btns"><button class="pool-btn" id="pb6" onclick="selWord(6)">rabbit(VCCV) 🐰</button><button class="pool-btn" id="pb7" onclick="selWord(7)">kitten(VCCV) 🐱</button><button class="pool-btn" id="pb8" onclick="selWord(8)">tiger(VCV) 🐯</button><button class="pool-btn" id="pb9" onclick="selWord(9)">camel(VCV) 🐫</button><button class="pool-btn" id="pb10" onclick="selWord(10)">lion(V-V) 🦁</button><button class="pool-btn" id="pb11" onclick="selWord(11)">banana(多音节) 🍌</button><button class="pool-btn" id="pb12" onclick="selWord(12)">tomato(多音节) 🍅</button><button class="pool-btn" id="pb25" onclick="selWord(25)">window(VCCV) 🪟</button><button class="pool-btn" id="pb26" onclick="selWord(26)">music(VCV) 🎵</button><button class="pool-btn" id="pb27" onclick="selWord(27)">salad(VCV) 🥗</button><button class="pool-btn" id="pb28" onclick="selWord(28)">dial(V-V) ☎️</button><button class="pool-btn" id="pb29" onclick="selWord(29)">potato(多音节) 🥔</button></div>
 <div class="pool-grp">🔵 定音类</div>
 <div class="pool-btns"><button class="pool-btn" id="pb13" onclick="selWord(13)">market(R控) 🛒</button><button class="pool-btn" id="pb14" onclick="selWord(14)">garden(R控) 🌷</button><button class="pool-btn" id="pb15" onclick="selWord(15)">corner(R控) 📐</button><button class="pool-btn" id="pb16" onclick="selWord(16)">enjoy(双元音) 😊</button><button class="pool-btn" id="pb17" onclick="selWord(17)">outside(双元音) 🌳</button><button class="pool-btn" id="pb18" onclick="selWord(18)">city(软c) 🏙️</button></div>
 <div class="pool-grp">🔵 词缀定音</div>
@@ -347,6 +347,87 @@ var WB=[
 {q:'⑥ 词缀定音：-ture 读什么？',o:['/tʃə/（一个音）','/tu-re/（两个音）'],a:0,why:'-ture 是词缀，读 /tʃə/ 一个音'},
 {q:'⑦ 重音：重读哪个音节？',o:['PIC-ture（第一）','pic-TURE（第二）'],a:0,why:'重读第一音节 PIC'},
 {q:'⑧ 读出来！',o:['🔊 我会读了'],a:0,why:'picture = /ˈpɪktʃə/ 🖼️'}
+]},
+{w:'rainbow',emoji:'🌈',ipa:'/ˈreɪnbəʊ/',steps:[
+{q:'① 大块：rainbow 是什么结构？',o:['复合词（两个词拼的）','带前缀/后缀','辅音 -le','都不是，直接切'],a:0,why:'rain + bow 两个词拼的 → 复合词，中间切'},
+{q:'② 元音核：几个音节？',o:['1 个','2 个','3 个'],a:1,why:'ai、ow 两个元音核 → 2 个音节'},
+{q:'③ 切割：在哪里切？',o:['rain|bow','rai|nbow','rainb|ow'],a:0,why:'复合词边界 → rain|bow'},
+{q:'④ 类型：rain 的 ai 是什么类型？',o:['短元音','长元音','R控','元音组合'],a:3,why:'ai 是元音组合 → /eɪ/'},
+{q:'⑤ 定音：rain 读 /reɪn/，bow 读 /bəʊ/，对吗？',o:['对','不对'],a:0,why:'ai → /eɪ/，ow → /əʊ/'},
+{q:'⑥ 重音：重读哪个音节？',o:['RAIN-bow（第一）','rain-BOW（第二）'],a:0,why:'复合词重第一部分 RAIN'},
+{q:'⑦ 读出来！',o:['🔊 我会读了'],a:0,why:'rainbow = /ˈreɪnbəʊ/ 🌈'}
+]},
+{w:'unlock',emoji:'🔓',ipa:'/ʌnˈlɒk/',steps:[
+{q:'① 大块：unlock 是什么结构？',o:['复合词（两个词拼的）','带前缀/后缀','辅音 -le 结尾','都不是，直接切'],a:1,why:'un + lock，un- 是前缀 → 在 un|lock 中间切'},
+{q:'② 元音核：几个元音核 = 几个音节？',o:['1 个','2 个','3 个'],a:1,why:'u、o 两个元音核 → 2 个音节'},
+{q:'③ 切割：在哪里切？',o:['un|lock','u|nlock','unl|ock'],a:0,why:'前缀边界 → un|lock'},
+{q:'④ 类型：un 的 u 是什么类型？',o:['短元音','长元音','R控','双元音'],a:0,why:'u 被 n 挡住 → 短元音 /ʌ/'},
+{q:'⑤ 定音：un 读 /ʌn/，lock 读 /lɒk/，对吗？',o:['对，短音','不对'],a:0,why:'短 u → /ʌ/，短 o → /ɒ/，都对'},
+{q:'⑥ 重音：重读哪个音节？',o:['UN-lock（第一）','un-LOCK（第二）'],a:1,why:'前缀通常不重读，重读词根 LOCK'},
+{q:'⑦ 读出来！',o:['🔊 我会读了'],a:0,why:'unlock = /ʌnˈlɒk/ 🔓'}
+]},
+{w:'painter',emoji:'🎨',ipa:'/ˈpeɪntə/',steps:[
+{q:'① 大块：painter 是什么结构？',o:['复合词','带前缀/后缀','辅音 -le','都不是，直接切'],a:1,why:'paint + er，-er 是后缀（做这件事的人）→ paint|er'},
+{q:'② 元音核：几个音节？',o:['1 个','2 个','3 个'],a:1,why:'ai、er 两个元音核 → 2 个音节'},
+{q:'③ 切割：在哪里切？',o:['paint|er','pain|ter','pai|nter'],a:0,why:'后缀边界 → paint|er'},
+{q:'④ 类型：paint 的 ai 是什么类型？',o:['短元音','长元音','R控','元音组合'],a:3,why:'ai 是元音组合 → 读 /eɪ/'},
+{q:'⑤ 定音：paint 读 /peɪnt/，er 读 /ə/，对吗？',o:['对','不对'],a:0,why:'ai → /eɪ/，后缀 er 弱读 /ə/'},
+{q:'⑥ 重音：重读哪个音节？',o:['PAINT-er（第一）','paint-ER（第二）'],a:0,why:'重读词根 PAINT'},
+{q:'⑦ 读出来！',o:['🔊 我会读了'],a:0,why:'painter = /ˈpeɪntə/ 🎨'}
+]},
+{w:'bottle',emoji:'🍾',ipa:'/ˈbɒtl/',steps:[
+{q:'① 大块：bottle 是什么结构？',o:['复合词','带前缀/后缀','辅音 -le 结尾','都不是，直接切'],a:2,why:'tle 是辅音 -le → bot|tle'},
+{q:'② 元音核：几个音节？',o:['1 个','2 个','3 个'],a:1,why:'o、le 的 e 两个元音核 → 2 个音节'},
+{q:'③ 切割：在哪里切？',o:['bot|tle','bo|ttle','bott|le'],a:0,why:'辅音-le：前面辅音 t 带走一个 → bot|tle'},
+{q:'④ 类型：bot 的 o 是什么类型？',o:['短元音','长元音','R控','元音组合'],a:0,why:'o 被 t 挡住 → 短元音 /ɒ/'},
+{q:'⑤ 定音：bot 读 /bɒt/，tle 读 /tl/，对吗？',o:['对','不对'],a:0,why:'短 o → /ɒ/，tle → /tl/'},
+{q:'⑥ 重音：重读哪个音节？',o:['BOT-tle（第一）','bot-TLE（第二）'],a:0,why:'-le 从不重读，重读 BOT'},
+{q:'⑦ 读出来！',o:['🔊 我会读了'],a:0,why:'bottle = /ˈbɒtl/ 🍾'}
+]},
+{w:'window',emoji:'🪟',ipa:'/ˈwɪndəʊ/',steps:[
+{q:'① 大块：window 是什么结构？',o:['复合词','带前缀/后缀','辅音 -le','都不是，直接切'],a:3,why:'没有大块结构 → 直接切'},
+{q:'② 元音核：几个音节？',o:['1 个','2 个','3 个'],a:1,why:'i、ow 两个元音核 → 2 个音节'},
+{q:'③ 切割：在哪里切？',o:['win|dow','wi|ndow','wind|ow'],a:0,why:'VCCV：i 和 ow 中间 nd 两个辅音，正中切 → win|dow'},
+{q:'④ 类型：win 的 i 是什么类型？',o:['短元音','长元音','R控','元音组合'],a:0,why:'i 被 n 挡住 → 短元音 /ɪ/'},
+{q:'⑤ 定音：win 读 /wɪn/，dow 读 /dəʊ/，对吗？',o:['对','不对'],a:0,why:'短 i → /ɪ/，ow → /əʊ/'},
+{q:'⑥ 重音：重读哪个音节？',o:['WIN-dow（第一）','win-DOW（第二）'],a:0,why:'重读第一音节 WIN'},
+{q:'⑦ 读出来！',o:['🔊 我会读了'],a:0,why:'window = /ˈwɪndəʊ/ 🪟'}
+]},
+{w:'music',emoji:'🎵',ipa:'/ˈmjuːzɪk/',steps:[
+{q:'① 大块：music 是什么结构？',o:['复合词','带前缀/后缀','辅音 -le','都不是，直接切'],a:3,why:'没有大块结构 → 直接数元音切'},
+{q:'② 元音核：几个音节？',o:['1 个','2 个','3 个'],a:1,why:'u、i 两个元音核 → 2 个音节'},
+{q:'③ 切割：在哪里切？',o:['mu|sic','mus|ic','m|usic'],a:0,why:'1 个辅音 s，先试 V-CV → mu|sic（u 读长音）'},
+{q:'④ 类型：mu 的 u 是什么类型？',o:['短元音','长元音','R控','元音组合'],a:1,why:'u 后面没辅音挡 → 开音节，读长音 /juː/'},
+{q:'⑤ 定音：mu 读 /mjuː/，sic 读 /zɪk/，对吗？',o:['对','不对'],a:0,why:'u 开音节 → /juː/，短 i → /ɪ/'},
+{q:'⑥ 重音：重读哪个音节？',o:['MU-sic（第一）','mu-SIC（第二）'],a:0,why:'重读第一音节 MU'},
+{q:'⑦ 读出来！',o:['🔊 我会读了'],a:0,why:'music = /ˈmjuːzɪk/ 🎵'}
+]},
+{w:'salad',emoji:'🥗',ipa:'/ˈsæləd/',steps:[
+{q:'① 大块：salad 是什么结构？',o:['复合词','带前缀/后缀','辅音 -le','都不是，直接切'],a:3,why:'没有大块结构 → 直接切'},
+{q:'② 元音核：几个音节？',o:['1 个','2 个','3 个'],a:1,why:'a、a 两个元音核 → 2 个音节'},
+{q:'③ 切割：在哪里切？',o:['sal|ad','sa|lad','sala|d'],a:0,why:'1 个辅音 l，先试 V-CV 读不通，换 VC-V → sal|ad'},
+{q:'④ 类型：sal 的 a 是什么类型？',o:['短元音','长元音','R控','元音组合'],a:0,why:'a 被 l 挡住 → 短元音 /æ/'},
+{q:'⑤ 定音：sal 读 /sæl/，ad 读 /əd/，对吗？',o:['对','不对'],a:0,why:'短 a → /æ/，结尾 ad 弱读 /əd/'},
+{q:'⑥ 重音：重读哪个音节？',o:['SAL-ad（第一）','sal-AD（第二）'],a:0,why:'重读第一音节 SAL'},
+{q:'⑦ 读出来！',o:['🔊 我会读了'],a:0,why:'salad = /ˈsæləd/ 🥗'}
+]},
+{w:'dial',emoji:'☎️',ipa:'/ˈdaɪəl/',steps:[
+{q:'① 大块：dial 是什么结构？',o:['复合词','带前缀/后缀','辅音 -le','都不是，直接切'],a:3,why:'没有大块结构 → 直接切'},
+{q:'② 元音核：几个音节？',o:['1 个','2 个','3 个'],a:1,why:'i、a 两个元音核紧挨着 → 2 个音节'},
+{q:'③ 切割：在哪里切？',o:['di|al','d|ial','dia|l'],a:0,why:'V-V：i 和 a 中间切 → di|al'},
+{q:'④ 类型：di 的 i 是什么类型？',o:['短元音','长元音','R控','元音组合'],a:1,why:'i 后面没辅音 → 开音节，读 /aɪ/'},
+{q:'⑤ 定音：di 读 /daɪ/，al 读 /əl/，对吗？',o:['对','不对'],a:0,why:'i 开音节 → /aɪ/，al 弱读 /əl/'},
+{q:'⑥ 重音：重读哪个音节？',o:['DI-al（第一）','di-AL（第二）'],a:0,why:'重读第一音节 DI'},
+{q:'⑦ 读出来！',o:['🔊 我会读了'],a:0,why:'dial = /ˈdaɪəl/ ☎️'}
+]},
+{w:'potato',emoji:'🥔',ipa:'/pəˈteɪtəʊ/',steps:[
+{q:'① 大块：potato 是什么结构？',o:['复合词','带前缀/后缀','辅音 -le','都不是，直接切'],a:3,why:'没有大块结构 → 直接切'},
+{q:'② 元音核：几个音节？',o:['1 个','2 个','3 个'],a:2,why:'o、a、o 三个元音核 → 3 个音节'},
+{q:'③ 切割：在哪里切？',o:['po|ta|to','pot|a|to','po|tat|o'],a:0,why:'po|ta|to，第一个 o 是弱化音节'},
+{q:'④ 类型：第一个 po 的 o 是什么类型？',o:['短元音','长元音','R控','弱化 /ə/'],a:3,why:'不重读的 o 弱化成 /ə/'},
+{q:'⑤ 定音：po 读 /pə/，ta 读 /teɪ/，to 读 /təʊ/，对吗？',o:['对','不对'],a:0,why:'弱化 /ə/ + 长 a /eɪ/ + 长 o /əʊ/'},
+{q:'⑥ 重音：重读哪个音节？',o:['PO-ta-to（第一）','po-TA-to（第二）','po-ta-TO（第三）'],a:1,why:'重读第二个音节 TA'},
+{q:'⑦ 读出来！',o:['🔊 我会读了'],a:0,why:'potato = /pəˈteɪtəʊ/ 🥔'}
 ]}
 ];
 var wbIdx=0,wbStep=0,wbDone=[];

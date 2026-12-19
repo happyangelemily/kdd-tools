@@ -33,7 +33,7 @@ h1{font-size:2em;text-align:center;background:linear-gradient(135deg,#ff8a65,#ff
 .flow-node.active .a{color:#ffd200}
 .flow-node.locked{opacity:.45}
 .flow-arrow{text-align:center;color:#555;font-size:.9em;line-height:1}
-.stage-tag{margin:16px 0 6px;padding:6px 12px;border-radius:10px;font-size:.85em;font-weight:bold;text-align:center}.stage-tag.s1{background:rgba(105,240,174,.14);color:#69f0ae;border:1px solid rgba(105,240,174,.4)}.stage-tag.s2{background:rgba(255,210,0,.08);color:#ffd200;border:1px solid rgba(255,210,0,.3)}.stage-tag.s3{background:rgba(255,138,101,.08);color:#ff8a65;border:1px solid rgba(255,138,101,.3)}.stage-tag.s4{background:rgba(79,195,247,.08);color:#4fc3f7;border:1px solid rgba(79,195,247,.3)}
+.stage-tag{margin:16px 0 6px;padding:6px 12px;border-radius:10px;font-size:.85em;font-weight:bold;text-align:center}.stage-tag.s1{background:rgba(105,240,174,.14);color:#69f0ae;border:1px solid rgba(105,240,174,.4)}.stage-tag.s2{background:rgba(255,210,0,.08);color:#ffd200;border:1px solid rgba(255,210,0,.3)}.stage-tag.s3{background:rgba(255,138,101,.08);color:#ff8a65;border:1px solid rgba(255,138,101,.3)}.stage-tag.s4{background:rgba(79,195,247,.08);color:#4fc3f7;border:1px solid rgba(79,195,247,.3)}.stage-tag.s5{background:rgba(206,147,216,.08);color:#ce93d8;border:1px solid rgba(206,147,216,.3)}
 
 /* 工作台 */
 .wb-stage{min-height:120px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px 0}
@@ -190,6 +190,7 @@ h1{font-size:2em;text-align:center;background:linear-gradient(135deg,#ff8a65,#ff
 <div class="flow-node locked"><div class="step">4.2</div><div class="q">多音字母特殊定音</div><div class="a">🔒</div></div>
 <div class="flow-node locked"><div class="step">4.3</div><div class="q">词缀固定发音</div><div class="a">🔒</div></div>
 <div class="flow-node locked"><div class="step">4.4</div><div class="q">定重音及弱化修正</div><div class="a">🔒</div></div>
+<div class="stage-tag s5">🟣 阶段 5 · 解码总复盘（后面学）</div>
 <div class="flow-node locked"><div class="step">5</div><div class="q">解码总结 · 见长词会读</div><div class="a">🔒</div></div>
 </div>
 </div></div>
@@ -261,7 +262,7 @@ var WORDS={
 'explain':'words/explain.mp3','mistake':'words/mistake.mp3','quickly':'words/quickly.mp3','station':'words/station.mp3',
 'table':'words/table.mp3','little':'words/little.mp3','apple':'words/apple.mp3','bottle':'words/bottle.mp3','candle':'words/candle.mp3',
 'simple':'words/simple.mp3','purple':'words/purple.mp3','middle':'words/middle.mp3','bubble':'words/bubble.mp3','puzzle':'words/puzzle.mp3','birthday':'words/birthday.mp3','cowboy':'words/cowboy.mp3','outside':'words/outside.mp3','notebook':'words/notebook.mp3','rebuild':'words/rebuild.mp3','preview':'words/preview.mp3','reheat':'words/reheat.mp3','unlock':'words/unlock.mp3','unfair':'words/unfair.mp3','preheat':'words/preheat.mp3','reuse':'words/reuse.mp3','painter':'words/painter.mp3','player':'words/player.mp3','reader':'words/reader.mp3','started':'words/started.mp3','wanted':'words/wanted.mp3','turtle':'words/turtle.mp3',
-'he':'words/he.mp3','cake':'words/cake.mp3','rain':'words/rain.mp3','car':'words/car.mp3','basket':'words/basket.mp3','banana':'words/banana.mp3','cat':'words/cat.mp3'
+'he':'words/he.mp3','cake':'words/cake.mp3','rain':'words/rain.mp3','car':'words/car.mp3','basket':'words/basket.mp3','banana':'words/banana.mp3','cat':'words/cat.mp3','mismatch':'words/mismatch.mp3','mislead':'words/mislead.mp3','submarine':'words/submarine.mp3','subway':'words/subway.mp3','telephone':'words/telephone.mp3','telescope':'words/telescope.mp3','automatic':'words/automatic.mp3','autograph':'words/autograph.mp3','bicycle':'words/bicycle.mp3','triangle':'words/triangle.mp3','semicircle':'words/semicircle.mp3','movement':'words/movement.mp3','government':'words/government.mp3','happiness':'words/happiness.mp3','kindness':'words/kindness.mp3','childish':'words/childish.mp3','colorful':'words/colorful.mp3','wonderful':'words/wonderful.mp3','dangerous':'words/dangerous.mp3','famous':'words/famous.mp3','musician':'words/musician.mp3','electrician':'words/electrician.mp3'
 };
 var audioCache={};
 function getAudio(path){var pl=audioCache[path];if(!pl){pl=new Audio(AUDIO_BASE+path);pl.preload='auto';audioCache[path]=pl;}return pl;}
@@ -282,34 +283,56 @@ function showS(n){
 
 // === Workbench data ===
 var WB=[
-{w:'rewrite',cut:2,type:'前缀 re-',a:'re',b:'write',emoji:'✍️'},
-{w:'unhappy',cut:2,type:'前缀 un-',a:'un',b:'happy',emoji:'😞'},
-{w:'dislike',cut:3,type:'前缀 dis-',a:'dis',b:'like',emoji:'👎'},
-{w:'prepay',cut:3,type:'前缀 pre-',a:'pre',b:'pay',emoji:'💳'},
-{w:'reopen',cut:2,type:'前缀 re-',a:'re',b:'open',emoji:'🚪'},
-{w:'explain',cut:2,type:'前缀 ex-',a:'ex',b:'plain',emoji:'💬'},
-{w:'mistake',cut:3,type:'前缀 mis-',a:'mis',b:'take',emoji:'❌'},
-{w:'rebuild',cut:2,type:'前缀 re-',a:'re',b:'build',emoji:'🏗️'},
-{w:'preview',cut:3,type:'前缀 pre-',a:'pre',b:'view',emoji:'👀'},
-{w:'reheat',cut:2,type:'前缀 re-',a:'re',b:'heat',emoji:'🔥'},
-{w:'unlock',cut:2,type:'前缀 un-',a:'un',b:'lock',emoji:'🔓'},
-{w:'unfair',cut:2,type:'前缀 un-',a:'un',b:'fair',emoji:'⚖️'},
-{w:'preheat',cut:3,type:'前缀 pre-',a:'pre',b:'heat',emoji:'🍳'},
+{w:'kindness',cut:4,type:'后缀 -ness',a:'kind',b:'ness',emoji:'💝'},
+{w:'happiness',cut:5,type:'后缀 -ness',a:'happi',b:'ness',emoji:'😊'},
 {w:'reuse',cut:2,type:'前缀 re-',a:'re',b:'use',emoji:'♻️'},
-{w:'hopeful',cut:4,type:'后缀 -ful',a:'hope',b:'ful',emoji:'🌟'},
-{w:'careless',cut:4,type:'后缀 -less',a:'care',b:'less',emoji:'😅'},
-{w:'payment',cut:3,type:'后缀 -ment',a:'pay',b:'ment',emoji:'💰'},
-{w:'teacher',cut:5,type:'后缀 -er',a:'teach',b:'er',emoji:'👩‍🏫'},
-{w:'jumping',cut:4,type:'后缀 -ing',a:'jump',b:'ing',emoji:'🏃'},
+{w:'reheat',cut:2,type:'前缀 re-',a:'re',b:'heat',emoji:'🔥'},
 {w:'walked',cut:4,type:'后缀 -ed',a:'walk',b:'ed',emoji:'🚶'},
-{w:'biggest',cut:3,type:'后缀 -est',a:'big',b:'gest',emoji:'🐘'},
-{w:'quickly',cut:5,type:'后缀 -ly',a:'quick',b:'ly',emoji:'⚡'},
+{w:'mislead',cut:3,type:'前缀 mis-',a:'mis',b:'lead',emoji:'🌀'},
+{w:'unhappy',cut:2,type:'前缀 un-',a:'un',b:'happy',emoji:'😞'},
+{w:'rewrite',cut:2,type:'前缀 re-',a:'re',b:'write',emoji:'✍️'},
+{w:'careless',cut:4,type:'后缀 -less',a:'care',b:'less',emoji:'😅'},
+{w:'prepay',cut:3,type:'前缀 pre-',a:'pre',b:'pay',emoji:'💳'},
+{w:'mismatch',cut:3,type:'前缀 mis-',a:'mis',b:'match',emoji:'❌'},
+{w:'unlock',cut:2,type:'前缀 un-',a:'un',b:'lock',emoji:'🔓'},
+{w:'semicircle',cut:4,type:'前缀 semi-',a:'semi',b:'circle',emoji:'⏺️'},
 {w:'station',cut:3,type:'后缀 -tion',a:'sta',b:'tion',emoji:'🚉'},
-{w:'painter',cut:5,type:'后缀 -er',a:'paint',b:'er',emoji:'🎨'},
-{w:'player',cut:4,type:'后缀 -er',a:'play',b:'er',emoji:'🎮'},
+{w:'payment',cut:3,type:'后缀 -ment',a:'pay',b:'ment',emoji:'💰'},
+{w:'wonderful',cut:6,type:'后缀 -ful',a:'wonder',b:'ful',emoji:'✨'},
+{w:'musician',cut:5,type:'后缀 -ian',a:'music',b:'ian',emoji:'🎵'},
+{w:'teacher',cut:5,type:'后缀 -er',a:'teach',b:'er',emoji:'👩‍🏫'},
 {w:'reader',cut:4,type:'后缀 -er',a:'read',b:'er',emoji:'📖'},
-{w:'started',cut:5,type:'后缀 -ed',a:'start',b:'ed',emoji:'▶️'},
+{w:'triangle',cut:3,type:'前缀 tri-',a:'tri',b:'angle',emoji:'🔺'},
+{w:'submarine',cut:3,type:'前缀 sub-',a:'sub',b:'marine',emoji:'🚢'},
+{w:'quickly',cut:5,type:'后缀 -ly',a:'quick',b:'ly',emoji:'⚡'},
+{w:'telephone',cut:4,type:'前缀 tele-',a:'tele',b:'phone',emoji:'☎️'},
+{w:'subway',cut:3,type:'前缀 sub-',a:'sub',b:'way',emoji:'🚇'},
 {w:'wanted',cut:4,type:'后缀 -ed',a:'want',b:'ed',emoji:'🎁'},
+{w:'electrician',cut:8,type:'后缀 -ian',a:'electric',b:'ian',emoji:'⚡'},
+{w:'unfair',cut:2,type:'前缀 un-',a:'un',b:'fair',emoji:'⚖️'},
+{w:'started',cut:5,type:'后缀 -ed',a:'start',b:'ed',emoji:'▶️'},
+{w:'biggest',cut:3,type:'后缀 -est',a:'big',b:'gest',emoji:'🐘'},
+{w:'telescope',cut:4,type:'前缀 tele-',a:'tele',b:'scope',emoji:'🔭'},
+{w:'preview',cut:3,type:'前缀 pre-',a:'pre',b:'view',emoji:'👀'},
+{w:'famous',cut:3,type:'后缀 -ous',a:'fam',b:'ous',emoji:'🌟'},
+{w:'mistake',cut:3,type:'前缀 mis-',a:'mis',b:'take',emoji:'❌'},
+{w:'childish',cut:5,type:'后缀 -ish',a:'child',b:'ish',emoji:'🧒'},
+{w:'dangerous',cut:6,type:'后缀 -ous',a:'danger',b:'ous',emoji:'⚠️'},
+{w:'colorful',cut:5,type:'后缀 -ful',a:'color',b:'ful',emoji:'🎨'},
+{w:'hopeful',cut:4,type:'后缀 -ful',a:'hope',b:'ful',emoji:'🌟'},
+{w:'dislike',cut:3,type:'前缀 dis-',a:'dis',b:'like',emoji:'👎'},
+{w:'reopen',cut:2,type:'前缀 re-',a:'re',b:'open',emoji:'🚪'},
+{w:'preheat',cut:3,type:'前缀 pre-',a:'pre',b:'heat',emoji:'🍳'},
+{w:'bicycle',cut:2,type:'前缀 bi-',a:'bi',b:'cycle',emoji:'🚲'},
+{w:'painter',cut:5,type:'后缀 -er',a:'paint',b:'er',emoji:'🎨'},
+{w:'movement',cut:4,type:'后缀 -ment',a:'move',b:'ment',emoji:'🏃'},
+{w:'government',cut:6,type:'后缀 -ment',a:'govern',b:'ment',emoji:'🏛️'},
+{w:'jumping',cut:4,type:'后缀 -ing',a:'jump',b:'ing',emoji:'🏃'},
+{w:'autograph',cut:4,type:'前缀 auto-',a:'auto',b:'graph',emoji:'✍️'},
+{w:'explain',cut:2,type:'前缀 ex-',a:'ex',b:'plain',emoji:'💬'},
+{w:'player',cut:4,type:'后缀 -er',a:'play',b:'er',emoji:'🎮'},
+{w:'rebuild',cut:2,type:'前缀 re-',a:'re',b:'build',emoji:'🏗️'},
+{w:'automatic',cut:4,type:'前缀 auto-',a:'auto',b:'matic',emoji:'🤖'}
 ];
 var wbIdx=0,wbCut=null,wbDone=[];
 

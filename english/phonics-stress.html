@@ -35,7 +35,7 @@ h1{font-size:2em;text-align:center;background:linear-gradient(135deg,#ff8a65,#ff
 .flow-node.done{border-color:rgba(105,240,174,.35);background:rgba(105,240,174,.04)}
 .flow-node.done .a{color:#69f0ae}
 .flow-arrow{text-align:center;color:#555;font-size:.9em;line-height:1}
-.stage-tag{margin:16px 0 6px;padding:6px 12px;border-radius:10px;font-size:.85em;font-weight:bold;text-align:center}.stage-tag.s1{background:rgba(105,240,174,.14);color:#69f0ae;border:1px solid rgba(105,240,174,.4)}.stage-tag.s2{background:rgba(255,210,0,.08);color:#ffd200;border:1px solid rgba(255,210,0,.3)}.stage-tag.s3{background:rgba(255,138,101,.08);color:#ff8a65;border:1px solid rgba(255,138,101,.3)}.stage-tag.s4{background:rgba(79,195,247,.08);color:#4fc3f7;border:1px solid rgba(79,195,247,.3)}
+.stage-tag{margin:16px 0 6px;padding:6px 12px;border-radius:10px;font-size:.85em;font-weight:bold;text-align:center}.stage-tag.s1{background:rgba(105,240,174,.14);color:#69f0ae;border:1px solid rgba(105,240,174,.4)}.stage-tag.s2{background:rgba(255,210,0,.08);color:#ffd200;border:1px solid rgba(255,210,0,.3)}.stage-tag.s3{background:rgba(255,138,101,.08);color:#ff8a65;border:1px solid rgba(255,138,101,.3)}.stage-tag.s4{background:rgba(79,195,247,.08);color:#4fc3f7;border:1px solid rgba(79,195,247,.3)}.stage-tag.s5{background:rgba(206,147,216,.08);color:#ce93d8;border:1px solid rgba(206,147,216,.3)}
 
 /* 工作台 */
 .wb-stage{min-height:120px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px 0}
@@ -154,14 +154,16 @@ h1{font-size:2em;text-align:center;background:linear-gradient(135deg,#ff8a65,#ff
 </div>
 
 <div class="story-speech"><p><b style="color:#ff8a65">怎么找重音</b>？三条小规律：</p>
-<p>① <b style="color:#ffd200">双音节名词/形容词</b> → 大多重读<b>第一</b>音节（TA·ble · HA·ppy）<br>② <b style="color:#ffd200">双音节动词</b> → 大多重读<b>第二</b>音节（be·GIN · for·GET）<br>③ <b style="color:#ffd200">前缀/后缀</b> → 不重读，词根才重读（re·WRITE · TEA·cher）</p></div>
+<p>① <b style="color:#ffd200">双音节名词/形容词</b> → 大多重读<b>第一</b>音节（TA·ble <span class="speak-btn" onclick="spk('table')">🔊</span> · HA·ppy <span class="speak-btn" onclick="spk('happy')">🔊</span>）<br>② <b style="color:#ffd200">双音节动词</b> → 大多重读<b>第二</b>音节（be·GIN <span class="speak-btn" onclick="spk('begin')">🔊</span> · for·GET <span class="speak-btn" onclick="spk('forget')">🔊</span>）<br>③ <b style="color:#ffd200">前缀/后缀</b> → 不重读，词根才重读（re·WRITE <span class="speak-btn" onclick="spk('rewrite')">🔊</span> · TEA·cher <span class="speak-btn" onclick="spk('teacher')">🔊</span>）</p></div>
 
 <div class="story-speech"><p>这就是解码地图的<b style="color:#4fc3f7">🔵 阶段 4 · 第⑩步</b>。</p></div>
 
 <h3>🔕 定完重音，紧接着「弱化修正」</h3>
 <div class="story-speech"><p>定完重音才知道——<b style="color:#ff8a65">不重读的音节，元音要「偷懒」</b>，懒懒地变成 <b style="color:#ffd200">/ə/</b>（有时是 /ɪ/）。所以定重音后紧跟着 <b style="color:#ffd200">弱化修正</b>：重读音节读完整音，非重读音节弱化。</p>
+<p>两个懒音，看例词：</p>
+<p>懒成 <b style="color:#ffd200">/ə/</b>：<span class="memo-example">ba·NA·na</span> <span class="speak-btn" onclick="spk('banana')">🔊</span> <b>/bəˈnɑːnə/</b>（重读 NA，前后两个 a 都懒成 /ə/）<br>懒成 <b style="color:#ffd200">/ɪ/</b>：<span class="memo-example">be·lieve</span> <span class="speak-btn" onclick="spk('believe')">🔊</span> <b>/bɪˈliːv/</b>（重读 LIEVE，be 懒成 /ɪ/）</p>
 <p>最神奇的是「名动异读」——同一个词，重音一变，发音也跟着变：</p>
-<p><span class="memo-example">record</span> 名词 RE·cord <b>/ˈrekɔːd/</b>（重前，re 读 /e/）　vs　动词 re·CORD <b>/rɪˈkɔːd/</b>（重后，re 弱化成 /ɪ/）<br><span class="memo-example">ba·NA·na</span> <b>/bəˈnɑːnə/</b>（重中间，前后 a 都弱化成 /ə/）</p>
+<p><span class="memo-example">record</span> <span class="speak-btn" onclick="spk('record')">🔊</span> 名词 RE·cord <b>/ˈrekɔːd/</b>（重前，re 读 /e/）　vs　动词 re·CORD <b>/rɪˈkɔːd/</b>（重后，re 弱化成 /ɪ/）</p>
 <p>这，就是<b style="color:#4fc3f7">🔵 阶段 4 · 第⑩步</b>的完整闭环——也是见词能读的<b>最后一步</b>！</p></div>
 
 </div></div>
@@ -171,13 +173,13 @@ h1{font-size:2em;text-align:center;background:linear-gradient(135deg,#ff8a65,#ff
 <h2>🗺️ 见词能读 · 解码一条线</h2>
 <p style="color:#aaa;font-size:.9em;margin-bottom:12px;text-align:center">解码一条线 · 4 个阶段。今天学 <span class="gold">🔵 阶段 4 · 定重音</span>，其余已学 ✅。</p>
 <div class="flow" style="max-width:600px">
-<div class="stage-tag s1">🟢 阶段 1 · 大块预处理</div>
+<div class="stage-tag s1">🟢 阶段 1 · 大块预处理（✅ 已学）</div>
 <div class="flow-node done"><div class="step">1.1</div><div class="q">复合词</div><div class="a">✅ 已学</div></div>
 <div class="flow-node done"><div class="step">1.2</div><div class="q">前后缀</div><div class="a">✅ 已学</div></div>
 <div class="flow-node done"><div class="step">1.3</div><div class="q">辅音-le</div><div class="a">✅ 已学</div></div>
-<div class="stage-tag s2">🟡 阶段 2 · 标记元音核</div>
+<div class="stage-tag s2">🟡 阶段 2 · 标记元音核（✅ 已学）</div>
 <div class="flow-node done"><div class="step">2</div><div class="q">圈画元音核 · 清点数量</div><div class="a">✅ 已学</div></div>
-<div class="stage-tag s3">🔴 阶段 3 · 音节边界切割</div>
+<div class="stage-tag s3">🔴 阶段 3 · 音节边界切割（✅ 已学）</div>
 <div class="flow-node done"><div class="step">3.1</div><div class="q">辅音夹心 2/3/4 辅音</div><div class="a">✅ 已学</div></div>
 <div class="flow-node done"><div class="step">3.2</div><div class="q">辅音夹心 1 辅音</div><div class="a">✅ 已学</div></div>
 <div class="flow-node done"><div class="step">3.3</div><div class="q">辅音夹心 0 辅音</div><div class="a">✅ 已学</div></div>
@@ -187,6 +189,7 @@ h1{font-size:2em;text-align:center;background:linear-gradient(135deg,#ff8a65,#ff
 <div class="flow-node done"><div class="step">4.2</div><div class="q">多音字母特殊定音</div><div class="a">✅ 已学</div></div>
 <div class="flow-node done"><div class="step">4.3</div><div class="q">词缀固定发音</div><div class="a">✅ 已学</div></div>
 <div class="memo-rule"><b>4.4 定重音及弱化修正</b>（今天）→ 先定哪个音节大声，再把不重读的元音弱化成 /ə/ 或 /ɪ/<br><span class="memo-example">名词重第一 · 动词重第二 · 前后缀不重读<br>弱化：ba·NA·na /bəˈnɑːnə/ · record 名词 /ˈrekɔːd/ vs 动词 /rɪˈkɔːd/</span></div>
+<div class="stage-tag s5">🟣 阶段 5 · 解码总复盘（后面学）</div>
 <div class="flow-node locked"><div class="step">5</div><div class="q">解码总结 · 见长词会读</div><div class="a">🔒 后面学</div></div>
 </div>
 </div></div>
@@ -271,7 +274,7 @@ var WORDS={
 'begin':'words/begin.mp3','forget':'words/forget.mp3','return':'words/return.mp3','enjoy':'words/enjoy.mp3','repeat':'words/repeat.mp3','forgive':'words/forgive.mp3',
 'rewrite':'words/rewrite.mp3','unhappy':'words/unhappy.mp3','dislike':'words/dislike.mp3','teacher':'words/teacher.mp3','hopeful':'words/hopeful.mp3','running':'words/running.mp3','jumping':'words/jumping.mp3',
 'banana':'words/banana.mp3','animal':'words/animal.mp3','computer':'words/computer.mp3','elephant':'words/elephant.mp3','tomato':'words/tomato.mp3','family':'words/family.mp3','holiday':'words/holiday.mp3','surprise':'words/surprise.mp3','present':'words/present.mp3','monkey':'words/monkey.mp3','school':'words/school.mp3','friend':'words/friend.mp3','sad':'words/sad.mp3','day':'words/day.mp3',
-'wanted':'words/wanted.mp3','pocket':'words/pocket.mp3','ticket':'words/ticket.mp3','about':'words/about.mp3'
+'wanted':'words/wanted.mp3','pocket':'words/pocket.mp3','ticket':'words/ticket.mp3','about':'words/about.mp3','ended':'words/ended.mp3','panda':'words/panda.mp3','jacket':'words/jacket.mp3','decided':'words/decided.mp3','ago':'words/ago.mp3','bucket':'words/bucket.mp3','sofa':'words/sofa.mp3','away':'words/away.mp3','today':'words/today.mp3','lemon':'words/lemon.mp3','started':'words/started.mp3','salad':'words/salad.mp3','carrot':'words/carrot.mp3','belong':'words/belong.mp3','needed':'words/needed.mp3','zebra':'words/zebra.mp3','rocket':'words/rocket.mp3','pretend':'words/pretend.mp3','record':'words/record.mp3'
 };
 var audioCache={};
 function getAudio(path){var pl=audioCache[path];if(!pl){pl=new Audio(AUDIO_BASE+path);pl.preload='auto';audioCache[path]=pl;}return pl;}
@@ -395,14 +398,36 @@ function wbNext(){
 
 // === 弱化修正工作台 ===
 var WB_WEAK=[
-{w:'banana',syl:['ba','NA','na'],weak:0,to:'/ə/',ipa:'/bəˈnɑːnə/',rule:'首 a 不重读 → 弱化成 /ə/',emoji:'🍌'},
-{w:'tomato',syl:['to','MA','to'],weak:0,to:'/ə/',ipa:'/təˈmɑːtəʊ/',rule:'首 to 的 o 不重读 → /ə/',emoji:'🍅'},
-{w:'computer',syl:['com','PU','ter'],weak:0,to:'/ə/',ipa:'/kəmˈpjuːtə/',rule:'com 的 o 不重读 → /ə/',emoji:'💻'},
-{w:'about',syl:['a','BOUT'],weak:0,to:'/ə/',ipa:'/əˈbaʊt/',rule:'首 a 不重读 → /ə/',emoji:'💬'},
-{w:'wanted',syl:['WANT','ed'],weak:1,to:'/ɪ/',ipa:'/ˈwɒntɪd/',rule:'-ed 不重读 → /ɪd/',emoji:'🙋'},
+{w:'ended',syl:['END','ed'],weak:1,to:'/ɪ/',ipa:'/ˈendɪd/',rule:'-ed 不重读 → /ɪd/',emoji:'🏁'},
+{w:'panda',syl:['PAN','da'],weak:1,to:'/ə/',ipa:'/ˈpændə/',rule:'结尾 da 不重读 → /ə/',emoji:'🐼'},
+{w:'believe',syl:['be','LIEVE'],weak:0,to:'/ɪ/',ipa:'/bɪˈliːv/',rule:'be 不重读 → /ɪ/',emoji:'🙏'},
+{w:'jacket',syl:['JACK','et'],weak:1,to:'/ɪ/',ipa:'/ˈdʒækɪt/',rule:'-et 不重读 → /ɪt/',emoji:'🧥'},
+{w:'decided',syl:['de','CID','ed'],weak:2,to:'/ɪ/',ipa:'/dɪˈsaɪdɪd/',rule:'-ed 不重读 → /ɪd/',emoji:'✅'},
 {w:'pocket',syl:['POCK','et'],weak:1,to:'/ɪ/',ipa:'/ˈpɒkɪt/',rule:'-et 不重读 → /ɪt/',emoji:'👖'},
+{w:'ago',syl:['a','GO'],weak:0,to:'/ə/',ipa:'/əˈɡəʊ/',rule:'首 a 不重读 → /ə/',emoji:'⏳'},
+{w:'wanted',syl:['WANT','ed'],weak:1,to:'/ɪ/',ipa:'/ˈwɒntɪd/',rule:'-ed 不重读 → /ɪd/',emoji:'🙋'},
+{w:'tomato',syl:['to','MA','to'],weak:0,to:'/ə/',ipa:'/təˈmɑːtəʊ/',rule:'首 to 的 o 不重读 → /ə/',emoji:'🍅'},
 {w:'ticket',syl:['TICK','et'],weak:1,to:'/ɪ/',ipa:'/ˈtɪkɪt/',rule:'-et 不重读 → /ɪt/',emoji:'🎫'},
-{w:'believe',syl:['be','LIEVE'],weak:0,to:'/ɪ/',ipa:'/bɪˈliːv/',rule:'be 的 e 不重读 → /ɪ/',emoji:'🙏'}
+{w:'doctor',syl:['DOC','tor'],weak:1,to:'/ə/',ipa:'/ˈdɒktə/',rule:'结尾 tor 不重读 → /ə/',emoji:'👨⚕️'},
+{w:'bucket',syl:['BUCK','et'],weak:1,to:'/ɪ/',ipa:'/ˈbʌkɪt/',rule:'-et 不重读 → /ɪt/',emoji:'🪣'},
+{w:'about',syl:['a','BOUT'],weak:0,to:'/ə/',ipa:'/əˈbaʊt/',rule:'首 a 不重读 → /ə/',emoji:'💬'},
+{w:'decide',syl:['de','CIDE'],weak:0,to:'/ɪ/',ipa:'/dɪˈsaɪd/',rule:'de 不重读 → /ɪ/',emoji:'🤔'},
+{w:'again',syl:['a','GAIN'],weak:0,to:'/ə/',ipa:'/əˈɡen/',rule:'首 a 不重读 → /ə/',emoji:'🔁'},
+{w:'sofa',syl:['SO','fa'],weak:1,to:'/ə/',ipa:'/ˈsəʊfə/',rule:'结尾 fa 不重读 → /ə/',emoji:'🛋️'},
+{w:'away',syl:['a','WAY'],weak:0,to:'/ə/',ipa:'/əˈweɪ/',rule:'首 a 不重读 → /ə/',emoji:'🏃'},
+{w:'today',syl:['to','DAY'],weak:0,to:'/ə/',ipa:'/təˈdeɪ/',rule:'to 不重读 → /ə/',emoji:'📅'},
+{w:'lemon',syl:['LEM','on'],weak:1,to:'/ə/',ipa:'/ˈlemən/',rule:'结尾 on 不重读 → /ə/',emoji:'🍋'},
+{w:'started',syl:['START','ed'],weak:1,to:'/ɪ/',ipa:'/ˈstɑːtɪd/',rule:'-ed 不重读 → /ɪd/',emoji:'🚀'},
+{w:'salad',syl:['SAL','ad'],weak:1,to:'/ə/',ipa:'/ˈsæləd/',rule:'结尾 ad 不重读 → /ə/',emoji:'🥗'},
+{w:'carrot',syl:['CAR','rot'],weak:1,to:'/ə/',ipa:'/ˈkærət/',rule:'结尾 rot 不重读 → /ə/',emoji:'🥕'},
+{w:'belong',syl:['be','LONG'],weak:0,to:'/ɪ/',ipa:'/bɪˈlɒŋ/',rule:'be 不重读 → /ɪ/',emoji:'🏠'},
+{w:'needed',syl:['NEED','ed'],weak:1,to:'/ɪ/',ipa:'/ˈniːdɪd/',rule:'-ed 不重读 → /ɪd/',emoji:'🆘'},
+{w:'banana',syl:['ba','NA','na'],weak:0,to:'/ə/',ipa:'/bəˈnɑːnə/',rule:'首 a 不重读 → 弱化成 /ə/',emoji:'🍌'},
+{w:'computer',syl:['com','PU','ter'],weak:0,to:'/ə/',ipa:'/kəmˈpjuːtə/',rule:'com 的 o 不重读 → /ə/',emoji:'💻'},
+{w:'begin',syl:['be','GIN'],weak:0,to:'/ɪ/',ipa:'/bɪˈɡɪn/',rule:'be 不重读 → /ɪ/',emoji:'🌅'},
+{w:'zebra',syl:['ZEB','ra'],weak:1,to:'/ə/',ipa:'/ˈzebrə/',rule:'结尾 ra 不重读 → /ə/',emoji:'🦓'},
+{w:'rocket',syl:['ROCK','et'],weak:1,to:'/ɪ/',ipa:'/ˈrɒkɪt/',rule:'-et 不重读 → /ɪt/',emoji:'🚀'},
+{w:'pretend',syl:['pre','TEND'],weak:0,to:'/ɪ/',ipa:'/prɪˈtend/',rule:'pre 不重读 → /ɪ/',emoji:'🎭'}
 ];
 var wb2Idx=0,wb2Done=[];
 function wb2Render(){
@@ -559,6 +584,6 @@ function nextP(){if(bp_cp<bp_pages.length-1){bp_cp++;renderP()}}
 function prevP(){if(bp_cp>0){bp_cp--;renderP()}}
 
 // === Init ===
-wbRender();initQ();
+wbRender();wb2Render();initQ();
 </script>
 </body></html>

@@ -33,7 +33,7 @@ h1{font-size:2em;text-align:center;background:linear-gradient(135deg,#ff8a65,#ff
 .flow-node.active .a{color:#ffd200}
 .flow-node.locked{opacity:.45}
 .flow-arrow{text-align:center;color:#555;font-size:.9em;line-height:1}
-.stage-tag{margin:16px 0 6px;padding:6px 12px;border-radius:10px;font-size:.85em;font-weight:bold;text-align:center}.stage-tag.s1{background:rgba(105,240,174,.14);color:#69f0ae;border:1px solid rgba(105,240,174,.4)}.stage-tag.s2{background:rgba(255,210,0,.08);color:#ffd200;border:1px solid rgba(255,210,0,.3)}.stage-tag.s3{background:rgba(255,138,101,.08);color:#ff8a65;border:1px solid rgba(255,138,101,.3)}.stage-tag.s4{background:rgba(79,195,247,.08);color:#4fc3f7;border:1px solid rgba(79,195,247,.3)}
+.stage-tag{margin:16px 0 6px;padding:6px 12px;border-radius:10px;font-size:.85em;font-weight:bold;text-align:center}.stage-tag.s1{background:rgba(105,240,174,.14);color:#69f0ae;border:1px solid rgba(105,240,174,.4)}.stage-tag.s2{background:rgba(255,210,0,.08);color:#ffd200;border:1px solid rgba(255,210,0,.3)}.stage-tag.s3{background:rgba(255,138,101,.08);color:#ff8a65;border:1px solid rgba(255,138,101,.3)}.stage-tag.s4{background:rgba(79,195,247,.08);color:#4fc3f7;border:1px solid rgba(79,195,247,.3)}.stage-tag.s5{background:rgba(206,147,216,.08);color:#ce93d8;border:1px solid rgba(206,147,216,.3)}
 
 /* 工作台 */
 .wb-stage{min-height:120px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px 0}
@@ -190,6 +190,7 @@ h1{font-size:2em;text-align:center;background:linear-gradient(135deg,#ff8a65,#ff
 <div class="flow-node locked"><div class="step">4.2</div><div class="q">多音字母特殊定音</div><div class="a">🔒</div></div>
 <div class="flow-node locked"><div class="step">4.3</div><div class="q">词缀固定发音</div><div class="a">🔒</div></div>
 <div class="flow-node locked"><div class="step">4.4</div><div class="q">定重音及弱化修正</div><div class="a">🔒</div></div>
+<div class="stage-tag s5">🟣 阶段 5 · 解码总复盘（后面学）</div>
 <div class="flow-node locked"><div class="step">5</div><div class="q">解码总结 · 见长词会读</div><div class="a">🔒</div></div>
 </div>
 </div></div>
@@ -261,7 +262,7 @@ var WORDS={
 'explain':'words/explain.mp3','mistake':'words/mistake.mp3','quickly':'words/quickly.mp3','station':'words/station.mp3',
 'table':'words/table.mp3','little':'words/little.mp3','apple':'words/apple.mp3','bottle':'words/bottle.mp3','candle':'words/candle.mp3',
 'simple':'words/simple.mp3','purple':'words/purple.mp3','middle':'words/middle.mp3','bubble':'words/bubble.mp3','puzzle':'words/puzzle.mp3','birthday':'words/birthday.mp3','cowboy':'words/cowboy.mp3','outside':'words/outside.mp3','notebook':'words/notebook.mp3','rebuild':'words/rebuild.mp3','preview':'words/preview.mp3','reheat':'words/reheat.mp3','unlock':'words/unlock.mp3','unfair':'words/unfair.mp3','preheat':'words/preheat.mp3','reuse':'words/reuse.mp3','painter':'words/painter.mp3','player':'words/player.mp3','reader':'words/reader.mp3','started':'words/started.mp3','wanted':'words/wanted.mp3','turtle':'words/turtle.mp3',
-'he':'words/he.mp3','cake':'words/cake.mp3','rain':'words/rain.mp3','car':'words/car.mp3','basket':'words/basket.mp3','banana':'words/banana.mp3','cat':'words/cat.mp3'
+'he':'words/he.mp3','cake':'words/cake.mp3','rain':'words/rain.mp3','car':'words/car.mp3','basket':'words/basket.mp3','banana':'words/banana.mp3','cat':'words/cat.mp3','toothbrush':'words/toothbrush.mp3','bathroom':'words/bathroom.mp3','backpack':'words/backpack.mp3','playground':'words/playground.mp3','baseball':'words/baseball.mp3','basketball':'words/basketball.mp3','sunflower':'words/sunflower.mp3','butterfly':'words/butterfly.mp3','firefighter':'words/firefighter.mp3','policeman':'words/policeman.mp3','snowflake':'words/snowflake.mp3','pancake':'words/pancake.mp3','homework':'words/homework.mp3','weekend':'words/weekend.mp3','airport':'words/airport.mp3','airplane':'words/airplane.mp3','classroom':'words/classroom.mp3','bookshelf':'words/bookshelf.mp3','moonlight':'words/moonlight.mp3','sunrise':'words/sunrise.mp3','daydream':'words/daydream.mp3','thunderstorm':'words/thunderstorm.mp3','nightlight':'words/nightlight.mp3','grandparent':'words/grandparent.mp3','understand':'words/understand.mp3','underground':'words/underground.mp3','wheelchair':'words/wheelchair.mp3','earthquake':'words/earthquake.mp3','footprint':'words/footprint.mp3','snowboard':'words/snowboard.mp3','handshake':'words/handshake.mp3','newspaper':'words/newspaper.mp3','skateboard':'words/skateboard.mp3','hairbrush':'words/hairbrush.mp3'
 };
 var audioCache={};
 function getAudio(path){var pl=audioCache[path];if(!pl){pl=new Audio(AUDIO_BASE+path);pl.preload='auto';audioCache[path]=pl;}return pl;}
@@ -282,22 +283,56 @@ function showS(n){
 
 // === Workbench data ===
 var WB=[
-{w:'cupcake',cut:3,type:'复合词',a:'cup',b:'cake',emoji:'🧁'},
-{w:'sunset',cut:3,type:'复合词',a:'sun',b:'set',emoji:'🌅'},
-{w:'rainbow',cut:4,type:'复合词',a:'rain',b:'bow',emoji:'🌈'},
-{w:'snowman',cut:4,type:'复合词',a:'snow',b:'man',emoji:'⛄'},
-{w:'starfish',cut:4,type:'复合词',a:'star',b:'fish',emoji:'⭐'},
-{w:'mailbox',cut:4,type:'复合词',a:'mail',b:'box',emoji:'📮'},
-{w:'lighthouse',cut:5,type:'复合词',a:'light',b:'house',emoji:'🗼'},
-{w:'seashell',cut:3,type:'复合词',a:'sea',b:'shell',emoji:'🐚'},
-{w:'football',cut:4,type:'复合词',a:'foot',b:'ball',emoji:'⚽'},
-{w:'birthday',cut:5,type:'复合词',a:'birth',b:'day',emoji:'🎂'},
-{w:'cowboy',cut:3,type:'复合词',a:'cow',b:'boy',emoji:'🤠'},
+{w:'policeman',cut:6,type:'复合词',a:'police',b:'man',emoji:'👮'},
+{w:'butterfly',cut:6,type:'复合词',a:'butter',b:'fly',emoji:'🦋'},
+{w:'playground',cut:4,type:'复合词',a:'play',b:'ground',emoji:'🛝'},
 {w:'outside',cut:3,type:'复合词',a:'out',b:'side',emoji:'🌳'},
+{w:'starfish',cut:4,type:'复合词',a:'star',b:'fish',emoji:'⭐'},
+{w:'snowboard',cut:4,type:'复合词',a:'snow',b:'board',emoji:'🏂'},
+{w:'snowflake',cut:4,type:'复合词',a:'snow',b:'flake',emoji:'❄️'},
+{w:'birthday',cut:5,type:'复合词',a:'birth',b:'day',emoji:'🎂'},
+{w:'weekend',cut:4,type:'复合词',a:'week',b:'end',emoji:'📅'},
+{w:'toothbrush',cut:5,type:'复合词',a:'tooth',b:'brush',emoji:'🪥'},
+{w:'airplane',cut:3,type:'复合词',a:'air',b:'plane',emoji:'✈️'},
+{w:'basketball',cut:6,type:'复合词',a:'basket',b:'ball',emoji:'🏀'},
 {w:'bedroom',cut:3,type:'复合词',a:'bed',b:'room',emoji:'🛏️'},
+{w:'snowman',cut:4,type:'复合词',a:'snow',b:'man',emoji:'⛄'},
+{w:'grandparent',cut:5,type:'复合词',a:'grand',b:'parent',emoji:'👵'},
+{w:'nightlight',cut:5,type:'复合词',a:'night',b:'light',emoji:'💡'},
+{w:'cowboy',cut:3,type:'复合词',a:'cow',b:'boy',emoji:'🤠'},
+{w:'firefighter',cut:4,type:'复合词',a:'fire',b:'fighter',emoji:'🚒'},
+{w:'sunrise',cut:3,type:'复合词',a:'sun',b:'rise',emoji:'🌅'},
+{w:'cupcake',cut:3,type:'复合词',a:'cup',b:'cake',emoji:'🧁'},
+{w:'earthquake',cut:5,type:'复合词',a:'earth',b:'quake',emoji:'🌍'},
+{w:'backpack',cut:4,type:'复合词',a:'back',b:'pack',emoji:'🎒'},
+{w:'bookshelf',cut:4,type:'复合词',a:'book',b:'shelf',emoji:'📚'},
+{w:'skateboard',cut:5,type:'复合词',a:'skate',b:'board',emoji:'🛹'},
+{w:'underground',cut:5,type:'复合词',a:'under',b:'ground',emoji:'🚇'},
+{w:'airport',cut:3,type:'复合词',a:'air',b:'port',emoji:'🛫'},
+{w:'homework',cut:4,type:'复合词',a:'home',b:'work',emoji:'📚'},
+{w:'baseball',cut:4,type:'复合词',a:'base',b:'ball',emoji:'⚾'},
+{w:'sunflower',cut:3,type:'复合词',a:'sun',b:'flower',emoji:'🌻'},
+{w:'wheelchair',cut:5,type:'复合词',a:'wheel',b:'chair',emoji:'♿'},
+{w:'handshake',cut:4,type:'复合词',a:'hand',b:'shake',emoji:'🤝'},
+{w:'daydream',cut:3,type:'复合词',a:'day',b:'dream',emoji:'💭'},
+{w:'classroom',cut:5,type:'复合词',a:'class',b:'room',emoji:'🏫'},
+{w:'footprint',cut:4,type:'复合词',a:'foot',b:'print',emoji:'👣'},
 {w:'bookmark',cut:4,type:'复合词',a:'book',b:'mark',emoji:'🔖'},
+{w:'hairbrush',cut:4,type:'复合词',a:'hair',b:'brush',emoji:'💇'},
+{w:'newspaper',cut:4,type:'复合词',a:'news',b:'paper',emoji:'📰'},
+{w:'rainbow',cut:4,type:'复合词',a:'rain',b:'bow',emoji:'🌈'},
+{w:'pancake',cut:3,type:'复合词',a:'pan',b:'cake',emoji:'🥞'},
+{w:'thunderstorm',cut:7,type:'复合词',a:'thunder',b:'storm',emoji:'⛈️'},
+{w:'mailbox',cut:4,type:'复合词',a:'mail',b:'box',emoji:'📮'},
+{w:'moonlight',cut:4,type:'复合词',a:'moon',b:'light',emoji:'🌙'},
+{w:'lighthouse',cut:5,type:'复合词',a:'light',b:'house',emoji:'🗼'},
+{w:'football',cut:4,type:'复合词',a:'foot',b:'ball',emoji:'⚽'},
 {w:'raincoat',cut:4,type:'复合词',a:'rain',b:'coat',emoji:'🧥'},
 {w:'notebook',cut:4,type:'复合词',a:'note',b:'book',emoji:'📓'},
+{w:'bathroom',cut:4,type:'复合词',a:'bath',b:'room',emoji:'🛁'},
+{w:'sunset',cut:3,type:'复合词',a:'sun',b:'set',emoji:'🌅'},
+{w:'seashell',cut:3,type:'复合词',a:'sea',b:'shell',emoji:'🐚'},
+{w:'understand',cut:5,type:'复合词',a:'under',b:'stand',emoji:'🤔'}
 ];
 var wbIdx=0,wbCut=null,wbDone=[];
 

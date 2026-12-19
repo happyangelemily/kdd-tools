@@ -35,7 +35,7 @@ h1{font-size:2em;text-align:center;background:linear-gradient(135deg,#ff8a65,#ff
 .flow-node.done{border-color:rgba(105,240,174,.35);background:rgba(105,240,174,.04)}
 .flow-node.done .a{color:#69f0ae}
 .flow-arrow{text-align:center;color:#555;font-size:.9em;line-height:1}
-.stage-tag{margin:16px 0 6px;padding:6px 12px;border-radius:10px;font-size:.85em;font-weight:bold;text-align:center}.stage-tag.s1{background:rgba(105,240,174,.14);color:#69f0ae;border:1px solid rgba(105,240,174,.4)}.stage-tag.s2{background:rgba(255,210,0,.08);color:#ffd200;border:1px solid rgba(255,210,0,.3)}.stage-tag.s3{background:rgba(255,138,101,.08);color:#ff8a65;border:1px solid rgba(255,138,101,.3)}.stage-tag.s4{background:rgba(79,195,247,.08);color:#4fc3f7;border:1px solid rgba(79,195,247,.3)}
+.stage-tag{margin:16px 0 6px;padding:6px 12px;border-radius:10px;font-size:.85em;font-weight:bold;text-align:center}.stage-tag.s1{background:rgba(105,240,174,.14);color:#69f0ae;border:1px solid rgba(105,240,174,.4)}.stage-tag.s2{background:rgba(255,210,0,.08);color:#ffd200;border:1px solid rgba(255,210,0,.3)}.stage-tag.s3{background:rgba(255,138,101,.08);color:#ff8a65;border:1px solid rgba(255,138,101,.3)}.stage-tag.s4{background:rgba(79,195,247,.08);color:#4fc3f7;border:1px solid rgba(79,195,247,.3)}.stage-tag.s5{background:rgba(206,147,216,.08);color:#ce93d8;border:1px solid rgba(206,147,216,.3)}
 
 /* 工作台 */
 .wb-stage{min-height:120px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px 0}
@@ -149,7 +149,7 @@ h1{font-size:2em;text-align:center;background:linear-gradient(135deg,#ff8a65,#ff
 <div class="story-speech"><p>这些「固定发音」的小尾巴叫<b style="color:#ffd200">词缀</b>。看到它们，不用切、不用判类型、不用试音——<b style="color:#ff8a65">整块读出来</b>就行！其中 <b style="color:#ffd200">-tion、-sion、-ture</b> 你早会啦（前面学过），今天再认识一位新朋友 <b style="color:#4fc3f7">-cient</b>。</p></div>
 
 <div class="story-speech"><p>四个词缀的固定发音，一次记住：</p>
-<p><b style="color:#ffd200">-tion</b> → /ʃən/（frac·tion）<br><b style="color:#ffd200">-sion</b> → /ʒən/ 或 /ʃən/（vi·sion / mis·sion）<br><b style="color:#ffd200">-ture</b> → /tʃə/（na·ture · pic·ture）<br><b style="color:#4fc3f7">-cient</b> → /ʃənt/（an·cient）🆕</p></div>
+<p><b style="color:#ffd200">-tion</b> → /ʃən/（frac·tion <span class="speak-btn" onclick="spk('fraction')">🔊</span>）<br><b style="color:#ffd200">-sion</b> → /ʒən/ 或 /ʃən/（vi·sion <span class="speak-btn" onclick="spk('vision')">🔊</span> / mis·sion <span class="speak-btn" onclick="spk('mission')">🔊</span>）<br><b style="color:#ffd200">-ture</b> → /tʃə/（na·ture <span class="speak-btn" onclick="spk('nature')">🔊</span> · pic·ture <span class="speak-btn" onclick="spk('picture')">🔊</span>）<br><b style="color:#4fc3f7">-cient</b> → /ʃənt/（an·cient <span class="speak-btn" onclick="spk('ancient')">🔊</span>）🆕</p></div>
 
 <div class="story-speech"><p>这就是解码地图上的<b style="color:#4fc3f7">🔵 阶段 4 · 定音（词缀篇）</b>。词缀<b>整块读</b>、<b>不套普通音节规则</b>——去「🔧 工作台」动手练！</p></div>
 
@@ -160,13 +160,13 @@ h1{font-size:2em;text-align:center;background:linear-gradient(135deg,#ff8a65,#ff
 <h2>🗺️ 见词能读 · 解码一条线</h2>
 <p style="color:#aaa;font-size:.9em;margin-bottom:12px;text-align:center">解码一条线 · 4 个阶段。今天学 <span class="gold">🔵 阶段 4 · 定音（词缀篇）</span>，其余已学 ✅。</p>
 <div class="flow" style="max-width:600px">
-<div class="stage-tag s1">🟢 阶段 1 · 大块预处理</div>
+<div class="stage-tag s1">🟢 阶段 1 · 大块预处理（✅ 已学）</div>
 <div class="flow-node done"><div class="step">1.1</div><div class="q">复合词</div><div class="a">✅ 已学</div></div>
 <div class="flow-node done"><div class="step">1.2</div><div class="q">前后缀</div><div class="a">✅ 已学</div></div>
 <div class="flow-node done"><div class="step">1.3</div><div class="q">辅音-le</div><div class="a">✅ 已学</div></div>
-<div class="stage-tag s2">🟡 阶段 2 · 标记元音核</div>
+<div class="stage-tag s2">🟡 阶段 2 · 标记元音核（✅ 已学）</div>
 <div class="flow-node done"><div class="step">2</div><div class="q">圈画元音核 · 清点数量</div><div class="a">✅ 已学</div></div>
-<div class="stage-tag s3">🔴 阶段 3 · 音节边界切割</div>
+<div class="stage-tag s3">🔴 阶段 3 · 音节边界切割（✅ 已学）</div>
 <div class="flow-node done"><div class="step">3.1</div><div class="q">辅音夹心 2/3/4 辅音</div><div class="a">✅ 已学</div></div>
 <div class="flow-node done"><div class="step">3.2</div><div class="q">辅音夹心 1 辅音</div><div class="a">✅ 已学</div></div>
 <div class="flow-node done"><div class="step">3.3</div><div class="q">辅音夹心 0 辅音</div><div class="a">✅ 已学</div></div>
@@ -176,6 +176,7 @@ h1{font-size:2em;text-align:center;background:linear-gradient(135deg,#ff8a65,#ff
 <div class="flow-node done"><div class="step">4.2</div><div class="q">多音字母特殊定音</div><div class="a">✅ 已学</div></div>
 <div class="memo-rule"><b>4.3 词缀固定发音</b>（今天）→ 词缀整块固定音<br><span class="memo-example">-tion→/ʃən/ · -sion→/ʒən/·/ʃən/ · -ture→/tʃə/ · -cient→/ʃənt/</span></div>
 <div class="flow-node locked"><div class="step">4.4</div><div class="q">定重音及弱化修正</div><div class="a">🔒 后面学</div></div>
+<div class="stage-tag s5">🟣 阶段 5 · 解码总复盘（后面学）</div>
 <div class="flow-node locked"><div class="step">5</div><div class="q">解码总结 · 见长词会读</div><div class="a">🔒 后面学</div></div>
 </div>
 </div></div>
