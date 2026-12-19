@@ -49,6 +49,8 @@ h1{font-size:2em;text-align:center;background:linear-gradient(135deg,#ff8a65,#ff
 .wb-hint{min-height:30px;text-align:center;font-size:.92em;color:#e0e0e0;margin-top:6px}
 .wb-feedback{min-height:24px;text-align:center;font-size:.95em;margin:6px 0;font-weight:bold}
 .wb-progress{display:flex;gap:4px;justify-content:center;margin:10px 0;flex-wrap:wrap}.wb-dot{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.12)}.wb-dot.done{background:#69f0ae}.wb-dot.cur{background:#ffd200;box-shadow:0 0 8px rgba(255,210,0,.5)}
+.wb-syl.weak-hl{border-color:#ffd200;color:#ffd200;background:rgba(255,210,0,.12)}
+.wb2-opts{display:flex;gap:10px;justify-content:center;margin:8px 0;flex-wrap:wrap}.wb2-opt{padding:10px 22px;border-radius:22px;border:1px solid rgba(255,255,255,.3);background:rgba(0,0,0,.3);color:#ccc;cursor:pointer;font-size:1.1em;font-weight:bold;transition:all .3s}.wb2-opt:hover{border-color:#ffd200;color:#ffd200}
 
 /* 闯关 Quiz */
 .quiz-container{max-width:600px;margin:0 auto}.quiz-progress{display:flex;gap:3px;justify-content:center;margin-bottom:12px;flex-wrap:wrap}.quiz-dot{width:14px;height:14px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.06);transition:all .3s}.quiz-dot.correct{background:#69f0ae;border-color:#69f0ae}.quiz-dot.wrong{background:#ff5252;border-color:#ff5252}.quiz-dot.current{border-color:#ffd200;box-shadow:0 0 8px rgba(255,210,0,.5)}.quiz-card{margin:12px 0;padding:16px;background:rgba(0,0,0,.2);border-radius:14px}.quiz-q-num{color:#ff8a65;font-size:.85em;margin-bottom:4px}.quiz-q{font-size:1.05em;margin-bottom:4px;line-height:1.6}.quiz-word{font-size:1.8em;font-weight:bold;color:#ffd200;text-align:center;margin:8px 0;letter-spacing:3px}.quiz-opts{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:10px}.quiz-opt{padding:9px 18px;border-radius:22px;border:1px solid rgba(255,255,255,.3);background:rgba(0,0,0,.3);color:#ccc;cursor:pointer;font-size:.9em;transition:all .3s}.quiz-opt:hover:not(.locked){border-color:#ffd200}.quiz-opt.correct{background:rgba(105,240,174,.2)!important;border-color:#69f0ae!important;color:#69f0ae!important}.quiz-opt.wrong{background:rgba(255,82,82,.2)!important;border-color:#ff5252!important;color:#ff5252!important}.quiz-opt.locked{pointer-events:none}.quiz-explain{margin-top:8px;min-height:28px;text-align:center;font-size:.9em;line-height:1.5}.quiz-nav{display:flex;gap:10px;justify-content:center;margin-top:10px;align-items:center}.quiz-nav .qi{color:#888;font-size:.9em}.quiz-final{text-align:center;padding:18px;border-radius:18px}.quiz-final.perfect{background:rgba(255,210,0,.06);border:1px solid rgba(255,210,0,.2)}
@@ -126,7 +128,7 @@ h1{font-size:2em;text-align:center;background:linear-gradient(135deg,#ff8a65,#ff
 }
 </style>
 <body><div class="stars" id="stars"></div><div class="container">
-<h1>🥁 音节定重音</h1><p class="subtitle">见词能读 · 阶段 4 · 定重音 —— 长词里，哪个音节要「大声读」？</p>
+<h1>🥁 定重音 + 弱化修正</h1><p class="subtitle">见词能读 · 阶段 4 · 定重音 · 弱化修正 —— 哪个音节大声读，不重读的怎么懒成 /ə/</p>
 <div class="nav">
 <button class="nav-btn active" onclick="showS('goal')">🎯 目标板</button>
 <button class="nav-btn" onclick="showS('flow')">🗺️ 流程图</button>
@@ -154,7 +156,13 @@ h1{font-size:2em;text-align:center;background:linear-gradient(135deg,#ff8a65,#ff
 <div class="story-speech"><p><b style="color:#ff8a65">怎么找重音</b>？三条小规律：</p>
 <p>① <b style="color:#ffd200">双音节名词/形容词</b> → 大多重读<b>第一</b>音节（TA·ble · HA·ppy）<br>② <b style="color:#ffd200">双音节动词</b> → 大多重读<b>第二</b>音节（be·GIN · for·GET）<br>③ <b style="color:#ffd200">前缀/后缀</b> → 不重读，词根才重读（re·WRITE · TEA·cher）</p></div>
 
-<div class="story-speech"><p>这就是解码地图的<b style="color:#4fc3f7">🔵 阶段 4 · 第⑩步</b>，也是见词能读的最后一步！怎么踩重点，去「🔧 工作台」练！</p></div>
+<div class="story-speech"><p>这就是解码地图的<b style="color:#4fc3f7">🔵 阶段 4 · 第⑩步</b>。</p></div>
+
+<h3>🔕 定完重音，紧接着「弱化修正」</h3>
+<div class="story-speech"><p>定完重音才知道——<b style="color:#ff8a65">不重读的音节，元音要「偷懒」</b>，懒懒地变成 <b style="color:#ffd200">/ə/</b>（有时是 /ɪ/）。所以定重音后紧跟着 <b style="color:#ffd200">弱化修正</b>：重读音节读完整音，非重读音节弱化。</p>
+<p>最神奇的是「名动异读」——同一个词，重音一变，发音也跟着变：</p>
+<p><span class="memo-example">record</span> 名词 RE·cord <b>/ˈrekɔːd/</b>（重前，re 读 /e/）　vs　动词 re·CORD <b>/rɪˈkɔːd/</b>（重后，re 弱化成 /ɪ/）<br><span class="memo-example">ba·NA·na</span> <b>/bəˈnɑːnə/</b>（重中间，前后 a 都弱化成 /ə/）</p>
+<p>这，就是<b style="color:#4fc3f7">🔵 阶段 4 · 第⑩步</b>的完整闭环——也是见词能读的<b>最后一步</b>！</p></div>
 
 </div></div>
 
@@ -164,17 +172,22 @@ h1{font-size:2em;text-align:center;background:linear-gradient(135deg,#ff8a65,#ff
 <p style="color:#aaa;font-size:.9em;margin-bottom:12px;text-align:center">解码一条线 · 4 个阶段。今天学 <span class="gold">🔵 阶段 4 · 定重音</span>，其余已学 ✅。</p>
 <div class="flow" style="max-width:600px">
 <div class="stage-tag s1">🟢 阶段 1 · 大块预处理</div>
-<div class="flow-node done"><div class="step">①</div><div class="q">复合词 · 前后缀 · 辅音 -le</div><div class="a">✅ 已学</div></div>
+<div class="flow-node done"><div class="step">1.1</div><div class="q">复合词</div><div class="a">✅ 已学</div></div>
+<div class="flow-node done"><div class="step">1.2</div><div class="q">前后缀</div><div class="a">✅ 已学</div></div>
+<div class="flow-node done"><div class="step">1.3</div><div class="q">辅音-le</div><div class="a">✅ 已学</div></div>
 <div class="stage-tag s2">🟡 阶段 2 · 标记元音核</div>
-<div class="flow-node done"><div class="step">④</div><div class="q">圈画<span class="dim">元音核</span>（静音 e 不算）</div><div class="a">✅ 已学</div></div>
-<div class="flow-node done"><div class="step">⑤</div><div class="q">清点<span class="dim">元音核数量</span></div><div class="a">✅ 已学</div></div>
+<div class="flow-node done"><div class="step">2</div><div class="q">圈画元音核 · 清点数量</div><div class="a">✅ 已学</div></div>
 <div class="stage-tag s3">🔴 阶段 3 · 音节边界切割</div>
-<div class="flow-node done"><div class="step">⑥</div><div class="q">辅音<span class="dim">夹心层</span>试切（VCCV/VCCCV/VCCCCV/VCV/V-V）</div><div class="a">✅ 已学</div></div>
-<div class="flow-node done"><div class="step">⑦</div><div class="q">切口<span class="dim">合法性校验</span></div><div class="a">✅ 已学</div></div>
+<div class="flow-node done"><div class="step">3.1</div><div class="q">辅音夹心 2/3/4 辅音</div><div class="a">✅ 已学</div></div>
+<div class="flow-node done"><div class="step">3.2</div><div class="q">辅音夹心 1 辅音</div><div class="a">✅ 已学</div></div>
+<div class="flow-node done"><div class="step">3.3</div><div class="q">辅音夹心 0 辅音</div><div class="a">✅ 已学</div></div>
+<div class="flow-node done"><div class="step">3.4</div><div class="q">多音节切割</div><div class="a">✅ 已学</div></div>
 <div class="stage-tag s4">🔵 阶段 4 · 解码发音（今天学！）</div>
-<div class="flow-node done"><div class="step">⑧</div><div class="q">类型判定 <span class="dim">短/长/r/双元音</span></div><div class="a">✅ 已学</div></div>
-<div class="flow-node done"><div class="step">⑨</div><div class="q">定音 <span class="dim">多音字母·歧义组合</span></div><div class="a">✅ 已学</div></div>
-<div class="memo-rule"><b>⑩ 定重音</b>（今天）→ 长词里哪个音节大声读<br><span class="memo-example">名词重第一 · 动词重第二 · 前后缀不重读 · 弱读变 /ə/</span><br><span style="color:#ff8a65">🥚 彩蛋：名动异读（record / object / contest）→ 见备忘卡</span></div>
+<div class="flow-node done"><div class="step">4.1</div><div class="q">普通音节定音</div><div class="a">✅ 已学</div></div>
+<div class="flow-node done"><div class="step">4.2</div><div class="q">多音字母特殊定音</div><div class="a">✅ 已学</div></div>
+<div class="flow-node done"><div class="step">4.3</div><div class="q">词缀固定发音</div><div class="a">✅ 已学</div></div>
+<div class="memo-rule"><b>4.4 定重音及弱化修正</b>（今天）→ 先定哪个音节大声，再把不重读的元音弱化成 /ə/ 或 /ɪ/<br><span class="memo-example">名词重第一 · 动词重第二 · 前后缀不重读<br>弱化：ba·NA·na /bəˈnɑːnə/ · record 名词 /ˈrekɔːd/ vs 动词 /rɪˈkɔːd/</span></div>
+<div class="flow-node locked"><div class="step">5</div><div class="q">解码总结 · 见长词会读</div><div class="a">🔒 后面学</div></div>
 </div>
 </div></div>
 
@@ -200,6 +213,20 @@ h1{font-size:2em;text-align:center;background:linear-gradient(135deg,#ff8a65,#ff
 <button class="btn btn-outline" onclick="wbHelp()">💡 帮帮我</button>
 <button class="btn btn-outline" onclick="wbNext()">➡️ 下一个</button>
 </div>
+
+<h2>🔕 弱化修正工作台</h2>
+<p style="color:#aaa;font-size:.88em;text-align:center;margin-bottom:6px">听词 → 看 <span class="gold">金色非重读音节</span> → 判断它弱化成 <span class="gold">/ə/</span> 还是 <span class="orange">/ɪ/</span></p>
+<div class="wb-progress" id="wb2Dots"></div>
+<div class="wb-stage">
+<div class="wb-word" id="wb2Word"></div>
+<div class="wb-hint" id="wb2Hint"></div>
+<div class="wb2-opts" id="wb2Opts"></div>
+<div class="wb-feedback" id="wb2Feedback"></div>
+</div>
+<div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:8px 0">
+<button class="btn btn-outline" onclick="wb2Help()">💡 帮帮我</button>
+<button class="btn btn-outline" onclick="wb2Next()">➡️ 下一个</button>
+</div>
 </div></div>
 
 <!-- ===== 闯关 ===== -->
@@ -220,12 +247,12 @@ h1{font-size:2em;text-align:center;background:linear-gradient(135deg,#ff8a65,#ff
 <div class="section" id="sec-memo"><div class="glass">
 <h2>💳 知识点备忘卡</h2>
 <div class="memo-card">
-<div style="text-align:center;font-size:1.1em;font-weight:bold;color:#ffd200">🥁 多音节重音 · 三条规律</div>
+<div style="text-align:center;font-size:1.1em;font-weight:bold;color:#ffd200">🥁 定重音 · 三条规律 + 弱化修正</div>
 <div class="memo-rule"><b>① 双音节名词 / 形容词</b> —— 大多重读<b>第一</b>音节<br><span class="memo-example">TA·ble /ˈteɪbl/ · HA·ppy /ˈhæpi/ · WIN·dow /ˈwɪndəʊ/</span></div>
 <div class="memo-rule"><b>② 双音节动词</b> —— 大多重读<b>第二</b>音节<br><span class="memo-example">be·GIN /bɪˈɡɪn/ · for·GET /fəˈɡet/ · re·TURN /rɪˈtɜːn/</span></div>
 <div class="memo-rule"><b>③ 前缀 / 后缀</b> —— 不重读，词根才重读<br><span class="memo-example">re·WRITE /ˌriːˈraɪt/ · un·HA·ppy · TEA·cher /ˈtiːtʃə/</span></div>
-<div class="memo-rule" style="border:1px dashed rgba(255,210,0,.4)"><b>弱读小秘密：</b>不重读的音节，元音常懒懒地变成 <b>/ə/</b>（ba·<b>NA</b>·na → /bə<b>ˈnɑː</b>nə/）。</div>
-<div class="memo-rule" style="border:1px dashed rgba(255,138,101,.4)"><b>🥚 彩蛋：名动异读</b> —— 同一个词，作名词 / 作动词重音不同，<b>名词重前、动词重后</b>！</div>
+<div class="memo-rule"><b>⑪ 弱化修正：</b>定完重音，不重读的音节元音弱化成 <b>/ə/</b>（ba·<b>NA</b>·na → /bə<b>ˈnɑː</b>nə/）。</div>
+<div class="memo-rule"><b>名动异读（先定重音，再定发音）：</b>同一个词，名词重前、动词重后，元音跟着变！</div>
 <div class="memo-rule"><b>record</b> <span class="speak-btn" onclick="playPos(&#39;record&#39;,&#39;n&#39;)" style="width:20px;height:20px;font-size:.55em">🔊</span> 名词 RE·cord /ˈrekɔːd/ 唱片 💿　｜　<span class="speak-btn" onclick="playPos(&#39;record&#39;,&#39;v&#39;)" style="width:20px;height:20px;font-size:.55em">🔊</span> 动词 re·CORD /rɪˈkɔːd/ 录音 🎤</div>
 <div class="memo-rule"><b>object</b> <span class="speak-btn" onclick="playPos(&#39;object&#39;,&#39;n&#39;)" style="width:20px;height:20px;font-size:.55em">🔊</span> 名词 OB·ject /ˈɒbdʒɪkt/ 物体 📦　｜　<span class="speak-btn" onclick="playPos(&#39;object&#39;,&#39;v&#39;)" style="width:20px;height:20px;font-size:.55em">🔊</span> 动词 ob·JECT /əbˈdʒekt/ 反对 🙅</div>
 <div class="memo-rule"><b>contest</b> <span class="speak-btn" onclick="playPos(&#39;contest&#39;,&#39;n&#39;)" style="width:20px;height:20px;font-size:.55em">🔊</span> 名词 CON·test /ˈkɒntest/ 比赛 🏆　｜　<span class="speak-btn" onclick="playPos(&#39;contest&#39;,&#39;v&#39;)" style="width:20px;height:20px;font-size:.55em">🔊</span> 动词 con·TEST /kənˈtest/ 竞争 ⚔️</div>
@@ -243,7 +270,8 @@ var WORDS={
 'table':'words/table.mp3','pencil':'words/pencil.mp3','tiger':'words/tiger.mp3','paper':'words/paper.mp3','music':'words/music.mp3','garden':'words/garden.mp3','market':'words/market.mp3','again':'words/again.mp3','allow':'words/allow.mp3','appear':'words/appear.mp3','arrive':'words/arrive.mp3','decide':'words/decide.mp3','receive':'words/receive.mp3','believe':'words/believe.mp3','explain':'words/explain.mp3','reopen':'words/reopen.mp3','reheat':'words/reheat.mp3','unlock':'words/unlock.mp3','unfair':'words/unfair.mp3','prepay':'words/prepay.mp3','painter':'words/painter.mp3','player':'words/player.mp3','reader':'words/reader.mp3','careless':'words/careless.mp3','payment':'words/payment.mp3','quickly':'words/quickly.mp3','kangaroo':'words/kangaroo.mp3','chocolate':'words/chocolate.mp3','potato':'words/potato.mp3','remember':'words/remember.mp3','together':'words/together.mp3','beautiful':'words/beautiful.mp3','adventure':'words/adventure.mp3','hospital':'words/hospital.mp3','important':'words/important.mp3','umbrella':'words/umbrella.mp3','happy':'words/happy.mp3','window':'words/window.mp3','doctor':'words/doctor.mp3','apple':'words/apple.mp3','kitten':'words/kitten.mp3','sunny':'words/sunny.mp3','rabbit':'words/rabbit.mp3',
 'begin':'words/begin.mp3','forget':'words/forget.mp3','return':'words/return.mp3','enjoy':'words/enjoy.mp3','repeat':'words/repeat.mp3','forgive':'words/forgive.mp3',
 'rewrite':'words/rewrite.mp3','unhappy':'words/unhappy.mp3','dislike':'words/dislike.mp3','teacher':'words/teacher.mp3','hopeful':'words/hopeful.mp3','running':'words/running.mp3','jumping':'words/jumping.mp3',
-'banana':'words/banana.mp3','animal':'words/animal.mp3','computer':'words/computer.mp3','elephant':'words/elephant.mp3','tomato':'words/tomato.mp3','family':'words/family.mp3','holiday':'words/holiday.mp3','surprise':'words/surprise.mp3','present':'words/present.mp3','monkey':'words/monkey.mp3','school':'words/school.mp3','friend':'words/friend.mp3','sad':'words/sad.mp3','day':'words/day.mp3'
+'banana':'words/banana.mp3','animal':'words/animal.mp3','computer':'words/computer.mp3','elephant':'words/elephant.mp3','tomato':'words/tomato.mp3','family':'words/family.mp3','holiday':'words/holiday.mp3','surprise':'words/surprise.mp3','present':'words/present.mp3','monkey':'words/monkey.mp3','school':'words/school.mp3','friend':'words/friend.mp3','sad':'words/sad.mp3','day':'words/day.mp3',
+'wanted':'words/wanted.mp3','pocket':'words/pocket.mp3','ticket':'words/ticket.mp3','about':'words/about.mp3'
 };
 var audioCache={};
 function getAudio(path){var pl=audioCache[path];if(!pl){pl=new Audio(AUDIO_BASE+path);pl.preload='auto';audioCache[path]=pl;}return pl;}
@@ -365,6 +393,59 @@ function wbNext(){
   wbIdx=(wbIdx+1)%WB.length;wbRender();
 }
 
+// === 弱化修正工作台 ===
+var WB_WEAK=[
+{w:'banana',syl:['ba','NA','na'],weak:0,to:'/ə/',ipa:'/bəˈnɑːnə/',rule:'首 a 不重读 → 弱化成 /ə/',emoji:'🍌'},
+{w:'tomato',syl:['to','MA','to'],weak:0,to:'/ə/',ipa:'/təˈmɑːtəʊ/',rule:'首 to 的 o 不重读 → /ə/',emoji:'🍅'},
+{w:'computer',syl:['com','PU','ter'],weak:0,to:'/ə/',ipa:'/kəmˈpjuːtə/',rule:'com 的 o 不重读 → /ə/',emoji:'💻'},
+{w:'about',syl:['a','BOUT'],weak:0,to:'/ə/',ipa:'/əˈbaʊt/',rule:'首 a 不重读 → /ə/',emoji:'💬'},
+{w:'wanted',syl:['WANT','ed'],weak:1,to:'/ɪ/',ipa:'/ˈwɒntɪd/',rule:'-ed 不重读 → /ɪd/',emoji:'🙋'},
+{w:'pocket',syl:['POCK','et'],weak:1,to:'/ɪ/',ipa:'/ˈpɒkɪt/',rule:'-et 不重读 → /ɪt/',emoji:'👖'},
+{w:'ticket',syl:['TICK','et'],weak:1,to:'/ɪ/',ipa:'/ˈtɪkɪt/',rule:'-et 不重读 → /ɪt/',emoji:'🎫'},
+{w:'believe',syl:['be','LIEVE'],weak:0,to:'/ɪ/',ipa:'/bɪˈliːv/',rule:'be 的 e 不重读 → /ɪ/',emoji:'🙏'}
+];
+var wb2Idx=0,wb2Done=[];
+function wb2Render(){
+  var it=WB_WEAK[wb2Idx];
+  var html='';
+  for(var i=0;i<it.syl.length;i++){
+    var cls='wb-syl';
+    if(i===it.weak)cls+=' weak-hl';
+    if(wb2Done[wb2Idx])cls+=' locked';
+    html+='<span class="'+cls+'">'+it.syl[i]+'</span>';
+    if(i<it.syl.length-1)html+='<span class="wb-syl-sep">·</span>';
+  }
+  html+=' <span class="speak-btn" onclick="spk(\''+it.w+'\')" style="width:34px;height:34px;font-size:.8em">🔊</span>';
+  document.getElementById('wb2Word').innerHTML=html;
+  document.getElementById('wb2Hint').innerHTML=wb2Done[wb2Idx]?'👆 已答对，点「下一个」继续':'👆 先点 🔊 听，金色音节不重读，弱化成 /ə/ 还是 /ɪ/？';
+  document.getElementById('wb2Feedback').innerHTML='';
+  document.getElementById('wb2Opts').innerHTML=wb2Done[wb2Idx]?'':'<button class="wb2-opt" onclick="wb2Pick(\'/ə/\')">/ə/</button><button class="wb2-opt" onclick="wb2Pick(\'/ɪ/\')">/ɪ/</button>';
+  var dots='';
+  for(var j=0;j<WB_WEAK.length;j++){var c='wb-dot';if(wb2Done[j])c+=' done';else if(j===wb2Idx)c+=' cur';dots+='<span class="'+c+'"></span>'}
+  document.getElementById('wb2Dots').innerHTML=dots;
+}
+function wb2Pick(v){
+  if(wb2Done[wb2Idx])return;
+  var it=WB_WEAK[wb2Idx];
+  if(v===it.to){
+    wb2Done[wb2Idx]=true;
+    wb2Render();
+    document.getElementById('wb2Feedback').innerHTML='<span class="green">✅ 对！</span> '+it.w+' = <span class="gold">'+it.ipa+'</span> '+it.emoji;
+    document.getElementById('wb2Word').style.animation='pop .35s';
+    setTimeout(function(){spk(it.w)},150);
+  }else{
+    document.getElementById('wb2Feedback').innerHTML='<span class="red">❌ 再听听</span>（可以点 💡 帮帮我）';
+  }
+}
+function wb2Help(){
+  var it=WB_WEAK[wb2Idx];
+  document.getElementById('wb2Feedback').innerHTML='💡 '+it.w+'：'+it.rule+' → <span class="gold">'+it.ipa+'</span>';
+  spk(it.w);
+}
+function wb2Next(){
+  wb2Idx=(wb2Idx+1)%WB_WEAK.length;wb2Render();
+}
+
 // === Quiz ===
 function sfxOK(){var a=new(window.AudioContext||window.webkitAudioContext)(),o=a.createOscillator(),g=a.createGain();o.connect(g);g.connect(a.destination);o.type='sine';o.frequency.setValueAtTime(880,a.currentTime);o.frequency.setValueAtTime(1100,a.currentTime+.1);g.gain.setValueAtTime(.15,a.currentTime);g.gain.exponentialRampToValueAtTime(.01,a.currentTime+.25);o.start(a.currentTime);o.stop(a.currentTime+.25)}
 function sfxNO(){var a=new(window.AudioContext||window.webkitAudioContext)(),o=a.createOscillator(),g=a.createGain();o.connect(g);g.connect(a.destination);o.type='sine';o.frequency.setValueAtTime(300,a.currentTime);g.gain.setValueAtTime(.1,a.currentTime);g.gain.exponentialRampToValueAtTime(.01,a.currentTime+.2);o.start(a.currentTime);o.stop(a.currentTime+.2)}
@@ -423,11 +504,17 @@ var quizPool=[{t:'choose',q:'table 重读哪个音节？',w:'table',o:['第 1 �
 {t:'choose',q:'adventure 重读哪个音节？',w:'adventure',o:['第 1 音节', '第 2 音节', '第 3 音节'],a:1,x:'三音节，重读中间 ven'},
 {t:'choose',q:'hospital 重读哪个音节？',w:'hospital',o:['第 1 音节', '第 2 音节', '第 3 音节'],a:0,x:'三音节，重读第一 hos'},
 {t:'choose',q:'important 重读哪个音节？',w:'important',o:['第 1 音节', '第 2 音节', '第 3 音节'],a:1,x:'三音节，重读中间 por'},
-{t:'choose',q:'umbrella 重读哪个音节？',w:'umbrella',o:['第 1 音节', '第 2 音节', '第 3 音节'],a:1,x:'三音节，重读中间 brel'}];
+{t:'choose',q:'umbrella 重读哪个音节？',w:'umbrella',o:['第 1 音节', '第 2 音节', '第 3 音节'],a:1,x:'三音节，重读中间 brel'},
+{t:'weak',q:'banana 首尾的 a 弱化成什么音？',w:'banana',o:['/ə/','/ɪ/'],a:0,x:'不重读的 a → 弱化成 /ə/'},
+{t:'weak',q:'tomato 开头的 to 弱化成什么音？',w:'tomato',o:['/ə/','/ɪ/'],a:0,x:'不重读的 o → 弱化成 /ə/'},
+{t:'weak',q:'computer 的 com 弱化成什么音？',w:'computer',o:['/ə/','/ɪ/'],a:0,x:'不重读的 o → 弱化成 /ə/'},
+{t:'weak',q:'wanted 的 -ed 弱化成什么音？',w:'wanted',o:['/ə/','/ɪ/'],a:1,x:'-ed 不重读 → /ɪd/'},
+{t:'weak',q:'pocket 的 -et 弱化成什么音？',w:'pocket',o:['/ə/','/ɪ/'],a:1,x:'-et 不重读 → /ɪt/'},
+{t:'weak',q:'believe 的 be 弱化成什么音？',w:'believe',o:['/ə/','/ɪ/'],a:1,x:'e 不重读 → /ɪ/'}];
 var qS={qs:[],cur:0,as:[]};
-function initQ(){var p=[].concat(quizPool).sort(function(){return Math.random()-0.5});qS={qs:p.slice(0,10),cur:0,as:new Array(10).fill(-1)};document.getElementById('qf').style.display='none';renderQD();renderQC()}
+function initQ(){var weakPool=quizPool.filter(function(x){return x.t==='weak'});var stressPool=quizPool.filter(function(x){return x.t!=='weak'});var picked=weakPool.sort(function(){return Math.random()-0.5}).slice(0,4).concat(stressPool.sort(function(){return Math.random()-0.5}).slice(0,6)).sort(function(){return Math.random()-0.5});qS={qs:picked,cur:0,as:new Array(10).fill(-1)};document.getElementById('qf').style.display='none';renderQD();renderQC()}
 function renderQD(){document.getElementById('qd').innerHTML=qS.qs.map(function(_,i){var c='quiz-dot';if(i===qS.cur)c+=' current';if(qS.as[i]>=0)c+=' '+(qS.as[i]===qS.qs[i].a?'correct':'wrong');return'<div class="'+c+'"></div>'}).join('')}
-function renderQC(){var q=qS.qs[qS.cur],answered=qS.as[qS.cur]>=0,chosen=qS.as[qS.cur],h='<div class="quiz-card"><div class="quiz-q-num">第'+(qS.cur+1)+'/10题 · 🥁 找重音</div><div class="quiz-q">'+q.q+'</div>';h+='<div class="quiz-word">'+q.w+' <span class="speak-btn" onclick="spk(\''+q.w+'\');event.stopPropagation()">🔊</span></div>';h+='<div class="quiz-opts">'+q.o.map(function(o,i){var cls='quiz-opt'+(answered?' locked':'');if(answered){if(i===q.a)cls+=' correct';else if(chosen===i)cls+=' wrong'}return'<button class="'+cls+'" onclick="ansQ('+i+')">'+o+'</button>'}).join('')+'</div>';var isOk=answered&&chosen===q.a;h+='<div class="quiz-explain">'+(answered?(isOk?'<span style="color:#69f0ae">✅ 正确！</span> ':'<span style="color:#ff5252">❌ 不对~</span> ')+q.x:'')+'</div></div>';document.getElementById('qc').innerHTML=h;var n='';n+='<button class="btn btn-outline" onclick="goQ(-1)"'+(qS.cur===0?' disabled':'')+'>⬅ 上一题</button>';n+='<span class="qi">'+(qS.cur+1)+' / 10</span>';n+='<button class="btn btn-outline" onclick="goQ(1)"'+(qS.cur>=9?' disabled':'')+'>下一题 ▶</button>';var allDone=qS.as.every(function(x){return x>=0});if(allDone)n+='<button class="btn btn-gold" onclick="showQR()">🏆 看成绩</button>';document.getElementById('qn').innerHTML=n}
+function renderQC(){var q=qS.qs[qS.cur],answered=qS.as[qS.cur]>=0,chosen=qS.as[qS.cur],h='<div class="quiz-card"><div class="quiz-q-num">第'+(qS.cur+1)+'/10题 · '+(q.t==='weak'?'🔕 弱化修正':'🥁 找重音')+'</div><div class="quiz-q">'+q.q+'</div>';h+='<div class="quiz-word">'+q.w+' <span class="speak-btn" onclick="spk(\''+q.w+'\');event.stopPropagation()">🔊</span></div>';h+='<div class="quiz-opts">'+q.o.map(function(o,i){var cls='quiz-opt'+(answered?' locked':'');if(answered){if(i===q.a)cls+=' correct';else if(chosen===i)cls+=' wrong'}return'<button class="'+cls+'" onclick="ansQ('+i+')">'+o+'</button>'}).join('')+'</div>';var isOk=answered&&chosen===q.a;h+='<div class="quiz-explain">'+(answered?(isOk?'<span style="color:#69f0ae">✅ 正确！</span> ':'<span style="color:#ff5252">❌ 不对~</span> ')+q.x:'')+'</div></div>';document.getElementById('qc').innerHTML=h;var n='';n+='<button class="btn btn-outline" onclick="goQ(-1)"'+(qS.cur===0?' disabled':'')+'>⬅ 上一题</button>';n+='<span class="qi">'+(qS.cur+1)+' / 10</span>';n+='<button class="btn btn-outline" onclick="goQ(1)"'+(qS.cur>=9?' disabled':'')+'>下一题 ▶</button>';var allDone=qS.as.every(function(x){return x>=0});if(allDone)n+='<button class="btn btn-gold" onclick="showQR()">🏆 看成绩</button>';document.getElementById('qn').innerHTML=n}
 function ansQ(i){if(qS.as[qS.cur]>=0)return;qS.as[qS.cur]=i;if(qS.qs[qS.cur].a===i)sfxOK();else sfxNO();renderQD();renderQC()}
 function goQ(d){var n=qS.cur+d;if(n<0||n>=10)return;qS.cur=n;renderQD();renderQC()}
 function showQR(){var s=qS.as.reduce(function(a,x,i){return a+(x===qS.qs[i].a?1:0)},0);document.getElementById('qc').innerHTML='';document.getElementById('qn').innerHTML='';var f=document.getElementById('qf');f.style.display='block';var e,m;if(s===10){e='🏆🌟';m='满分！重音小鼓手！'}else if(s>=8){e='🎉👏';m='非常棒！'}else if(s>=6){e='💪😊';m='还不错！'}else{e='📖✨';m='再练练~'}f.innerHTML='<div class="quiz-final perfect"><div style="font-size:3em">'+e+'</div><div style="font-size:1.4em;color:#ffd200;margin:8px 0">'+s+'/10</div><p>'+m+'</p><div style="margin-top:10px"><button class="btn btn-gold" onclick="initQ()">🔄 再来一次</button></div></div>'}
