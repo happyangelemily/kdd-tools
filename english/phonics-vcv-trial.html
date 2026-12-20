@@ -162,16 +162,16 @@ h1{font-size:2em;text-align:center;background:linear-gradient(135deg,#ff8a65,#ff
 <div class="stage-tag s1">🟢 阶段 1 · 大块预处理（✅ 已学）</div>
 <div class="flow-node done"><div class="step">1.1</div><div class="q">复合词</div><div class="a">✅ 已学</div></div>
 <div class="flow-node done"><div class="step">1.2</div><div class="q">前后缀</div><div class="a">✅ 已学</div></div>
-<div class="flow-node done"><div class="step">1.3</div><div class="q">辅音-le</div><div class="a">✅ 已学</div></div>
+<div class="flow-node done"><div class="step">1.3</div><div class="q">二合音</div><div class="a">✅ 已学</div></div>
+<div class="flow-node done"><div class="step">1.4</div><div class="q">辅音-le</div><div class="a">✅ 已学</div></div>
 <div class="stage-tag s2">🟡 阶段 2 · 标记元音核（✅ 已学）</div>
 <div class="flow-node done"><div class="step">2</div><div class="q">圈画元音核 · 清点数量</div><div class="a">✅ 已学</div></div>
 <div class="stage-tag s3">🔴 阶段 3 · 音节边界切割（今天学！）</div>
-<div class="memo-rule" style="margin-bottom:2px"><b>3.2 辅音夹心层试切</b>（数两元音中间的辅音）</div>
-<div class="flow-node sub"><div class="q">2 个 → VCCV 正中切 <span class="memo-example">rab|bit</span></div><div class="a">✅</div></div>
-<div class="flow-node sub"><div class="q">3 个 → VCCCV 连缀/二合音不拆 <span class="memo-example">mon|ster</span></div><div class="a">✅</div></div>
-<div class="flow-node sub"><div class="q">4 个 → VCCCCV 连缀不拆 <span class="memo-example">in|struct</span></div><div class="a">✅</div></div>
+<div class="flow-node done"><div class="step">3.1</div><div class="q">辅音夹心 2/3/4 辅音</div><div class="a">✅ 已学</div></div>
+<div class="memo-rule" style="margin-bottom:2px"><b>3.2 辅音夹心 1 辅音</b>（数两元音中间的辅音）</div>
 <div class="flow-node sub now"><div class="q">1 个 → <b>VCV 试错</b>：先 V-CV 读长音 <span class="memo-example">ti|ger</span>，读不通再 VC-V 读短音 <span class="memo-example">cam|el</span></div><div class="a">今天学</div></div>
-<div class="flow-node sub locked"><div class="q">0 个 → V-V 两元音中间切</div><div class="a">🔒</div></div>
+<div class="flow-node locked"><div class="step">3.3</div><div class="q">辅音夹心 0 辅音</div><div class="a">🔒</div></div>
+<div class="flow-node locked"><div class="step">3.4</div><div class="q">多音节切割</div><div class="a">🔒</div></div>
 <div class="memo-rule"><b>切口合法性校验</b>（0 号约束层）<br>硬黑名单：<span class="memo-example">sh · ch · th · ck · qu · ng</span> 绝不能从中间切开（二合字母两字母一音，整块留一边）</div>
 <div class="stage-tag s4">🔵 阶段 4 · 解码发音（后面学）</div>
 <div class="flow-node locked"><div class="step">4.1</div><div class="q">普通音节定音</div><div class="a">🔒</div></div>
@@ -506,14 +506,14 @@ function showQR(){var s=qS.as.reduce(function(a,x,i){return a+(x===qS.qs[i].a?1:
 // === Book ===
 var bp_cp=0,bp_pages=[
   {s:'🐯🐫',t:'Two Pals',x:'A <span class="dg-hl">tiger</span> and a <span class="dg-hl">camel</span> are best pals.<br>They live by a wide <span class="dg-hl">river</span>.<br>They play there every day.'},
-  {s:'🧺😊',t:'A Picnic',x:'They have a big picnic.<br>There is a fresh <span class="dg-hl">salad</span> and a <span class="dg-hl">lemon</span>.<br>They spread it out on the grass.'},
-  {s:'🍋😊',t:'Magic Lemon',x:'The <span class="dg-hl">lemon</span> is <span class="dg-hl">magic</span>!<br>It makes the water taste sweet.<br>What a wonderful treat!'},
+  {s:'🧺😊',t:'Picnic',x:'They have a big picnic by the <span class="dg-hl">river</span>.<br>There is fresh <span class="dg-hl">salad</span> and a yellow <span class="dg-hl">lemon</span>.'},
+  {s:'🍋✨',t:'Magic Lemon',x:'The <span class="dg-hl">lemon</span> is <span class="dg-hl">magic</span>!<br>It makes the water taste sweet.<br>What a wonderful treat!'},
   {s:'🤖🎵',t:'Music',x:'A little <span class="dg-hl">robot</span> rolls by.<br>It plays sweet <span class="dg-hl">music</span>.<br>The <span class="dg-hl">tiger</span> taps its paw.'},
   {s:'💃😊',t:'Dance',x:'The <span class="dg-hl">tiger</span> and <span class="dg-hl">camel</span> dance and spin.<br>The <span class="dg-hl">music</span> fills the air.<br>What fun they are having!'},
-  {s:'🌙😊',t:'Seven Stars',x:'<span class="dg-hl">Seven</span> stars come out to watch.<br>They twinkle over the <span class="dg-hl">river</span>.<br>It is a <span class="dg-hl">magic</span> night.'},
+  {s:'🌙✨',t:'Seven Stars',x:'<span class="dg-hl">seven</span> stars come out to watch.<br>They twinkle over the <span class="dg-hl">river</span>.<br>It is a <span class="dg-hl">magic</span> night.'},
   {s:'😊🐯',t:'Best Pal',x:'The <span class="dg-hl">tiger</span> is so glad.<br>“You are my best pal,” it tells the <span class="dg-hl">camel</span>.<br>The <span class="dg-hl">camel</span> smiles back.'},
   {s:'😊🌙',t:'Glad',x:'What a good day by the <span class="dg-hl">river</span>!<br>The <span class="dg-hl">tiger</span> and <span class="dg-hl">camel</span> are happy.<br>They will play again tomorrow.'},
-  {s:'📖✨',t:'Words We Met',x:'<div class="glossary-grid"><div class="gi"><div class="gw">tiger <span class="speak-btn" onclick="spk(&#39;tiger&#39;);event.stopPropagation()" style="width:18px;height:18px;font-size:.5em">🔊</span></div><div class="gm">VCV</div><div class="gz">老虎 🐯</div></div><div class="gi"><div class="gw">camel <span class="speak-btn" onclick="spk(&#39;camel&#39;);event.stopPropagation()" style="width:18px;height:18px;font-size:.5em">🔊</span></div><div class="gm">VCV</div><div class="gz">骆驼 🐫</div></div><div class="gi"><div class="gw">river <span class="speak-btn" onclick="spk(&#39;river&#39;);event.stopPropagation()" style="width:18px;height:18px;font-size:.5em">🔊</span></div><div class="gm">VCV</div><div class="gz">河 🏞️</div></div><div class="gi"><div class="gw">salad <span class="speak-btn" onclick="spk(&#39;salad&#39;);event.stopPropagation()" style="width:18px;height:18px;font-size:.5em">🔊</span></div><div class="gm">VCV</div><div class="gz">沙拉 🥗</div></div><div class="gi"><div class="gw">lemon <span class="speak-btn" onclick="spk(&#39;lemon&#39;);event.stopPropagation()" style="width:18px;height:18px;font-size:.5em">🔊</span></div><div class="gm">VCV</div><div class="gz">柠檬 🍋</div></div><div class="gi"><div class="gw">magic <span class="speak-btn" onclick="spk(&#39;magic&#39;);event.stopPropagation()" style="width:18px;height:18px;font-size:.5em">🔊</span></div><div class="gm">VCV</div><div class="gz">魔法 🪄</div></div><div class="gi"><div class="gw">robot <span class="speak-btn" onclick="spk(&#39;robot&#39;);event.stopPropagation()" style="width:18px;height:18px;font-size:.5em">🔊</span></div><div class="gm">VCV</div><div class="gz">机器人 🤖</div></div><div class="gi"><div class="gw">music <span class="speak-btn" onclick="spk(&#39;music&#39;);event.stopPropagation()" style="width:18px;height:18px;font-size:.5em">🔊</span></div><div class="gm">VCV</div><div class="gz">音乐 🎵</div></div><div class="gi"><div class="gw">seven <span class="speak-btn" onclick="spk(&#39;seven&#39;);event.stopPropagation()" style="width:18px;height:18px;font-size:.5em">🔊</span></div><div class="gm">VCV</div><div class="gz">七 7️⃣</div></div></div>'},
+  {s:'📖✨',t:'Words We Met',x:'<div class="glossary-grid"><div class="gi"><div class="gw">tiger <span class="speak-btn" onclick="spk(&#39;tiger&#39;);event.stopPropagation()" style="width:18px;height:18px;font-size:.5em">🔊</span></div><div class="gm">V-CV 长音</div><div class="gz">老虎 🐯</div></div><div class="gi"><div class="gw">robot <span class="speak-btn" onclick="spk(&#39;robot&#39;);event.stopPropagation()" style="width:18px;height:18px;font-size:.5em">🔊</span></div><div class="gm">V-CV 长音</div><div class="gz">机器人 🤖</div></div><div class="gi"><div class="gw">music <span class="speak-btn" onclick="spk(&#39;music&#39;);event.stopPropagation()" style="width:18px;height:18px;font-size:.5em">🔊</span></div><div class="gm">V-CV 长音</div><div class="gz">音乐 🎵</div></div><div class="gi"><div class="gw">camel <span class="speak-btn" onclick="spk(&#39;camel&#39;);event.stopPropagation()" style="width:18px;height:18px;font-size:.5em">🔊</span></div><div class="gm">VC-V 短音</div><div class="gz">骆驼 🐫</div></div><div class="gi"><div class="gw">river <span class="speak-btn" onclick="spk(&#39;river&#39;);event.stopPropagation()" style="width:18px;height:18px;font-size:.5em">🔊</span></div><div class="gm">VC-V 短音</div><div class="gz">河 🌊</div></div><div class="gi"><div class="gw">salad <span class="speak-btn" onclick="spk(&#39;salad&#39;);event.stopPropagation()" style="width:18px;height:18px;font-size:.5em">🔊</span></div><div class="gm">VC-V 短音</div><div class="gz">沙拉 🥗</div></div><div class="gi"><div class="gw">lemon <span class="speak-btn" onclick="spk(&#39;lemon&#39;);event.stopPropagation()" style="width:18px;height:18px;font-size:.5em">🔊</span></div><div class="gm">VC-V 短音</div><div class="gz">柠檬 🍋</div></div><div class="gi"><div class="gw">magic <span class="speak-btn" onclick="spk(&#39;magic&#39;);event.stopPropagation()" style="width:18px;height:18px;font-size:.5em">🔊</span></div><div class="gm">VC-V 短音</div><div class="gz">魔法 ✨</div></div><div class="gi"><div class="gw">seven <span class="speak-btn" onclick="spk(&#39;seven&#39;);event.stopPropagation()" style="width:18px;height:18px;font-size:.5em">🔊</span></div><div class="gm">VC-V 短音</div><div class="gz">七 7️⃣</div></div></div>'}
 ];;
 var bp_reading=false,bp_audio=null;
 function spkBookUK(){playBookAudio('uk')}
@@ -545,4 +545,4 @@ function prevP(){if(bp_cp>0){bp_cp--;renderP()}}
 // === Init ===
 wbRender();initQ();
 </script>
-</body></html>
+</div></body></html>
